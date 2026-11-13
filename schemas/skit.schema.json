@@ -666,6 +666,19 @@
       "type": "string",
       "minLength": 1
     },
+    "light": {
+      "type": "string",
+      "enum": [
+        "neutral",
+        "day",
+        "fluorescent",
+        "dusk",
+        "night",
+        "tense",
+        "memory",
+        "glow"
+      ]
+    },
     "speechMotion": {
       "type": "string",
       "enum": [
@@ -5605,6 +5618,300 @@
             "type": "number",
             "minimum": 0,
             "maximum": 100
+          },
+          "push": {
+            "type": "object",
+            "properties": {
+              "at": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "word": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "occurrence": {
+                        "default": 1,
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 9007199254740991
+                      }
+                    },
+                    "required": [
+                      "word"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "ms": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "ms"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "fraction": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      }
+                    },
+                    "required": [
+                      "fraction"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              "on": {
+                "type": "string",
+                "minLength": 1
+              },
+              "factor": {
+                "default": 1.15,
+                "type": "number",
+                "minimum": 1.02,
+                "maximum": 1.8
+              },
+              "durationMs": {
+                "type": "number",
+                "minimum": 300,
+                "maximum": 20000
+              }
+            },
+            "additionalProperties": false
+          },
+          "light": {
+            "type": "object",
+            "properties": {
+              "mood": {
+                "type": "string",
+                "enum": [
+                  "neutral",
+                  "day",
+                  "fluorescent",
+                  "dusk",
+                  "night",
+                  "tense",
+                  "memory",
+                  "glow"
+                ]
+              },
+              "at": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "word": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "occurrence": {
+                        "default": 1,
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 9007199254740991
+                      }
+                    },
+                    "required": [
+                      "word"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "ms": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "ms"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "fraction": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      }
+                    },
+                    "required": [
+                      "fraction"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              "fadeMs": {
+                "default": 600,
+                "type": "number",
+                "minimum": 0,
+                "maximum": 5000
+              }
+            },
+            "required": [
+              "mood"
+            ],
+            "additionalProperties": false
+          },
+          "black": {
+            "anyOf": [
+              {
+                "type": "boolean",
+                "const": true
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "at": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "word": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "occurrence": {
+                            "default": 1,
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 9007199254740991
+                          }
+                        },
+                        "required": [
+                          "word"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "ms": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "ms"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "fraction": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1
+                          }
+                        },
+                        "required": [
+                          "fraction"
+                        ],
+                        "additionalProperties": false
+                      }
+                    ]
+                  },
+                  "fadeMs": {
+                    "default": 0,
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 3000
+                  }
+                },
+                "additionalProperties": false
+              }
+            ]
+          },
+          "score": {
+            "type": "object",
+            "properties": {
+              "cue": {
+                "type": "string",
+                "minLength": 1
+              },
+              "at": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "word": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "occurrence": {
+                        "default": 1,
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 9007199254740991
+                      }
+                    },
+                    "required": [
+                      "word"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "ms": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "ms"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "fraction": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      }
+                    },
+                    "required": [
+                      "fraction"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              "fadeMs": {
+                "default": 800,
+                "type": "number",
+                "minimum": 0,
+                "maximum": 8000
+              },
+              "gain": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "ducked": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            },
+            "required": [
+              "cue"
+            ],
+            "additionalProperties": false
           }
         },
         "required": [
@@ -6154,6 +6461,19 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 60
+          },
+          "light": {
+            "type": "string",
+            "enum": [
+              "neutral",
+              "day",
+              "fluorescent",
+              "dusk",
+              "night",
+              "tense",
+              "memory",
+              "glow"
+            ]
           },
           "beats": {
             "minItems": 1,
@@ -8580,6 +8900,300 @@
                   "type": "number",
                   "minimum": 0,
                   "maximum": 100
+                },
+                "push": {
+                  "type": "object",
+                  "properties": {
+                    "at": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "word": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "occurrence": {
+                              "default": 1,
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 9007199254740991
+                            }
+                          },
+                          "required": [
+                            "word"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "ms": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "ms"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "fraction": {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 1
+                            }
+                          },
+                          "required": [
+                            "fraction"
+                          ],
+                          "additionalProperties": false
+                        }
+                      ]
+                    },
+                    "on": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "factor": {
+                      "default": 1.15,
+                      "type": "number",
+                      "minimum": 1.02,
+                      "maximum": 1.8
+                    },
+                    "durationMs": {
+                      "type": "number",
+                      "minimum": 300,
+                      "maximum": 20000
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "light": {
+                  "type": "object",
+                  "properties": {
+                    "mood": {
+                      "type": "string",
+                      "enum": [
+                        "neutral",
+                        "day",
+                        "fluorescent",
+                        "dusk",
+                        "night",
+                        "tense",
+                        "memory",
+                        "glow"
+                      ]
+                    },
+                    "at": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "word": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "occurrence": {
+                              "default": 1,
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 9007199254740991
+                            }
+                          },
+                          "required": [
+                            "word"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "ms": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "ms"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "fraction": {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 1
+                            }
+                          },
+                          "required": [
+                            "fraction"
+                          ],
+                          "additionalProperties": false
+                        }
+                      ]
+                    },
+                    "fadeMs": {
+                      "default": 600,
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 5000
+                    }
+                  },
+                  "required": [
+                    "mood"
+                  ],
+                  "additionalProperties": false
+                },
+                "black": {
+                  "anyOf": [
+                    {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "at": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "word": {
+                                  "type": "string",
+                                  "minLength": 1
+                                },
+                                "occurrence": {
+                                  "default": 1,
+                                  "type": "integer",
+                                  "minimum": 1,
+                                  "maximum": 9007199254740991
+                                }
+                              },
+                              "required": [
+                                "word"
+                              ],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "ms": {
+                                  "type": "number"
+                                }
+                              },
+                              "required": [
+                                "ms"
+                              ],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "fraction": {
+                                  "type": "number",
+                                  "minimum": 0,
+                                  "maximum": 1
+                                }
+                              },
+                              "required": [
+                                "fraction"
+                              ],
+                              "additionalProperties": false
+                            }
+                          ]
+                        },
+                        "fadeMs": {
+                          "default": 0,
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 3000
+                        }
+                      },
+                      "additionalProperties": false
+                    }
+                  ]
+                },
+                "score": {
+                  "type": "object",
+                  "properties": {
+                    "cue": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "at": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "word": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "occurrence": {
+                              "default": 1,
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 9007199254740991
+                            }
+                          },
+                          "required": [
+                            "word"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "ms": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "ms"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "fraction": {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 1
+                            }
+                          },
+                          "required": [
+                            "fraction"
+                          ],
+                          "additionalProperties": false
+                        }
+                      ]
+                    },
+                    "fadeMs": {
+                      "default": 800,
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 8000
+                    },
+                    "gain": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "ducked": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    }
+                  },
+                  "required": [
+                    "cue"
+                  ],
+                  "additionalProperties": false
                 }
               },
               "required": [

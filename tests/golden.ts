@@ -11,6 +11,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { images, library, musicLibrary, reactions, safeArea, series, sets, sfxLibrary } from "../src/data";
 import { checkSkit, compileSkit, parseSkit, SkitError, skitLines, texOfSkit } from "../src/engine";
+import { formats } from "../src/formats";
 import { typeset } from "../src/node/equations";
 import { fakeVoice } from "./director-fixtures";
 
@@ -36,7 +37,7 @@ export const goldenIds = (): string[] =>
 export const goldenEntry = (id: string): GoldenEntry => {
   const skit = JSON.parse(fs.readFileSync(path.join(SKITS, id, "skit.json"), "utf8"));
   try {
-    const result = compileSkit({ skit, voice: voiceFor(skit), lib: library, sets, sfx: sfxLibrary, music: musicLibrary, reactions, safeArea, series, figures: { equations: equationsFor(skit), images } });
+    const result = compileSkit({ skit, voice: voiceFor(skit), lib: library, sets, sfx: sfxLibrary, music: musicLibrary, reactions, safeArea, series, figures: { equations: equationsFor(skit), images }, formats });
     const check = checkSkit({ result, lib: library, sets, safeArea });
     return { program: hash(result.program), warnings: hash(result.warnings), check: hash(check) };
   } catch (e) {

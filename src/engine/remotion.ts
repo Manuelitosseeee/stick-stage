@@ -23,3 +23,4 @@ export { SkitProgram, SkitProgram as StickStageComposition, type SkitProgramProp
 export { QaOverlay } from "./director/QaOverlay";
 export * from "./director/metadata";
 export * from "./sheet/ContactSheet";
+export { Blackout, LightGrade, Overlays, Score, type OverlayView, type OverlayViewProps, type OverlayViews } from "./director/CinemaLayers";

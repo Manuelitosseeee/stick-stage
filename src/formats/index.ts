@@ -10,6 +10,9 @@
  * Published as `stickstage/formats`.
  */
 import type { FormatPlugin } from "../engine/core";
+import { series } from "./series";
 
-/** Every format the service and the scripts load. Empty until F2 adds `series`. */
-export const formats: readonly FormatPlugin[] = [];
+export { series, SeriesSchema, type Series, type Insert } from "./series";
+
+/** Every format the service and the scripts load. Their React views are in `./views` (`stickstage/formats/views`). */
+export const formats: readonly FormatPlugin[] = [series];

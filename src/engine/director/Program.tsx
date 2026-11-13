@@ -7,6 +7,7 @@ import { linearTiming, TransitionSeries, type TransitionPresentation } from "@re
 import React from "react";
 import { AbsoluteFill, Freeze, Html5Audio, Sequence, staticFile } from "remotion";
 import { Skit, type SkitProps } from "./Skit";
+import { Score } from "./CinemaLayers";
 import { WHOOSH_FALLBACK } from "../audio/mix";
 import type { Program, SceneTransition } from "./timeline";
 import type { SetDef } from "../set/schema";
@@ -123,6 +124,7 @@ export const SkitProgram: React.FC<SkitProgramProps> = ({ program, sets: catalog
     <AbsoluteFill>
       {picture}
       <Bed program={program} audio={rest.audio} />
+      <Score program={program} audio={rest.audio} />
       <Whips program={program} audio={rest.audio} />
     </AbsoluteFill>
   );

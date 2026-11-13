@@ -46,7 +46,7 @@ describe("legacy resolver names what the built-in switches already do", () => {
 });
 
 describe("format plugins", () => {
-  it("ship none until F2", () => expect(formats).toEqual([]));
+  it("ship series", () => expect(formats.map((f) => f.id)).toEqual(["series"]));
 
   it("compile exactly as before when no plugin is named", () => {
     expect(compile(base, [stamp]).program).toEqual(compile(base).program);

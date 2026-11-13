@@ -1,0 +1,102 @@
+{
+  "$schema": "../../../schemas/skit.schema.json",
+  "schemaVersion": 2,
+  "format": "series",
+  "extensions": {
+    "series": {
+      "show": "Series Lab",
+      "season": 1,
+      "episode": 2,
+      "title": "The Draft",
+      "previously": { "scenes": ["recap"] },
+      "countdown": { "beat": "d6", "atMs": 300, "durationMs": 2600, "value": "3", "label": "DAYS TO FRIDAY" },
+      "inserts": [
+        {
+          "beat": "d4",
+          "device": "laptop",
+          "app": "Ledgerline",
+          "heading": "Quarterly draft · team scores",
+          "rows": [
+            { "label": "Platform", "value": "92" },
+            { "label": "Payments", "value": "88" },
+            { "label": "Support", "value": "77" },
+            { "label": "Web tools", "value": "41", "flag": true }
+          ]
+        },
+        {
+          "beat": "d11",
+          "device": "phone",
+          "app": "Calendar",
+          "heading": "Today",
+          "rows": [
+            { "label": "Stand-up", "value": "9:30" },
+            { "label": "Lunch", "value": "12:00" }
+          ],
+          "toast": "Meeting moved: today, 4:00 pm. Attendance required.",
+          "toastMs": 500
+        }
+      ]
+    }
+  },
+  "meta": {
+    "title": "Series Lab: drama cues",
+    "description": "Lab for the series format plugin: recap, title, screen inserts, countdown, push-ins, lighting moods, score cues and a cut to black. Placeholder lines.",
+    "hashtags": ["stickstage"]
+  },
+  "set": "wide-office",
+  "cast": [
+    { "id": "dev", "character": "reed", "mark": "left" },
+    { "id": "boss", "character": "nell", "mark": "right" }
+  ],
+  "light": "day",
+  "music": "room",
+  "timing": { "leadInMs": 400, "gapMs": 350, "tailMs": 600 },
+  "scenes": [
+    {
+      "id": "recap",
+      "beats": [
+        { "id": "r1", "speaker": "boss", "line": "The new system scores every team by Friday.", "expression": "neutral" },
+        { "id": "r2", "speaker": "dev", "line": "And nobody knows how it decides.", "expression": "worried" }
+      ]
+    },
+    {
+      "id": "desk",
+      "transition": { "type": "fade", "durationMs": 700 },
+      "light": "fluorescent",
+      "beats": [
+        { "id": "d0", "silent": true, "durationMs": 2700, "score": { "cue": "room", "fadeMs": 1200 } },
+        { "id": "d1", "speaker": "boss", "line": "Morning. Did the numbers come back yet?", "expression": "neutral" },
+        { "id": "d2", "speaker": "dev", "line": "Not yet. The system is still running.", "expression": "neutral" },
+        { "id": "d2b", "speaker": "boss", "line": "The board wants a ranked list by Friday morning.", "expression": "neutral" },
+        { "id": "d2c", "speaker": "dev", "line": "Ranked by what, exactly?", "expression": "skeptical" },
+        { "id": "d2d", "speaker": "boss", "line": "By whatever the system says. That's the point of it.", "expression": "deadpan" },
+        { "id": "d3", "speaker": "boss", "line": "Tell me the moment they land.", "expression": "deadpan", "actions": [{ "who": "boss", "do": "pose", "pose": "arms-crossed" }] },
+        {
+          "id": "d4",
+          "silent": true,
+          "durationMs": 3600,
+          "sfx": [{ "id": "pop" }],
+          "score": { "cue": "mystery", "fadeMs": 1500 }
+        },
+        {
+          "id": "d5",
+          "speaker": "dev",
+          "line": "That can't be right.",
+          "expression": "shocked",
+          "shot": { "framing": "close", "on": "dev" },
+          "light": { "mood": "tense", "fadeMs": 1200 }
+        },
+        { "id": "d6", "speaker": "boss", "line": "It's a draft. Nobody sees it until Friday.", "expression": "deadpan", "shot": { "framing": "medium", "on": "boss" } },
+        { "id": "d7", "speaker": "dev", "line": "Then why is my team at the bottom of it?", "expression": "worried", "shot": { "framing": "medium", "on": "dev" }, "push": { "on": "dev", "factor": 1.22 } },
+        { "id": "d8", "speaker": "boss", "line": "Because somebody has to be.", "expression": "deadpan", "shot": { "framing": "close", "on": "boss" }, "push": { "on": "boss", "factor": 1.12 }, "score": { "cue": "build", "at": { "word": "somebody" }, "fadeMs": 2000 } },
+        { "id": "d9", "silent": true, "durationMs": 1400, "shot": { "framing": "two" }, "actions": [{ "who": "boss", "do": "walkTo", "mark": "off-right" }] },
+        { "id": "d10", "speaker": "dev", "line": "Okay. Okay. It's only a draft.", "expression": "worried", "voiceOver": true, "shot": { "framing": "medium", "on": "dev" }, "light": { "mood": "dusk", "fadeMs": 2500 } },
+        { "id": "d10b", "speaker": "dev", "line": "Forty-one. Out of a hundred.", "expression": "sad", "voiceOver": true, "push": { "on": "dev", "factor": 1.1 } },
+        { "id": "d10c", "speaker": "dev", "line": "Last quarter we shipped more than anyone.", "expression": "worried", "voiceOver": true },
+        { "id": "d11", "silent": true, "durationMs": 3400, "sfx": [{ "id": "ding", "at": { "ms": 500 } }] },
+        { "id": "d12", "speaker": "dev", "line": "Four o'clock. Attendance required.", "expression": "shocked", "shot": { "framing": "close", "on": "dev" }, "push": { "on": "dev", "factor": 1.3, "durationMs": 2400 }, "score": { "cue": "drop", "fadeMs": 400 } },
+        { "id": "d13", "silent": true, "durationMs": 3000, "black": true, "score": { "cue": "stop", "fadeMs": 1800 } }
+      ]
+    }
+  ]
+}

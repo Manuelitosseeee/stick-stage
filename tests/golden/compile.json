@@ -172,6 +172,11 @@
   "warnings": "4f53cda18c2baa0c",
   "check": "5467eed9bc39b1a1"
  },
+ "serieslab": {
+  "program": "9cb614c2a07099b2",
+  "warnings": "4f53cda18c2baa0c",
+  "check": "25e2ae56fb52cb64"
+ },
  "signlab": {
   "program": "e54cb210144aa93c",
   "warnings": "4f53cda18c2baa0c",

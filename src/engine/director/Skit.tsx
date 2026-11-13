@@ -15,6 +15,7 @@ import { CreditLine } from "../text/CreditLine";
 import { Subtitles } from "../text/Subtitles";
 import { VerdictMeter } from "../text/VerdictMeter";
 import { cameraAt, shotAt } from "./camera";
+import { Blackout, LightGrade, Overlays, type OverlayViews } from "./CinemaLayers";
 import { stageActorsAt } from "./placement";
 import { QaOverlay } from "./QaOverlay";
 import { SFX_DUCK } from "../audio/mix";
@@ -36,10 +37,12 @@ export type SkitProps = {
   finish?: Finish;
   /** Title lettering (the program's `lettering`): cards, slams and figure labels. */
   lettering?: Lettering;
+  /** Format plugin views for `timeline.overlays` (`stickstage/formats/views`). */
+  views?: OverlayViews;
 };
 
 /** Renders a compiled skit: stage under the director's camera, dialog + SFX audio, text overlays. */
-export const Skit: React.FC<SkitProps> = ({ timeline: tl, lib, set, safeArea, fontFamily, showLabels, audio = true, finish, lettering }) => {
+export const Skit: React.FC<SkitProps> = ({ timeline: tl, lib, set, safeArea, fontFamily, showLabels, audio = true, finish, lettering, views }) => {
   const frame = useCurrentFrame();
   const titleFont = letteringFont(lettering, fontFamily);
   const { width: W, height: H, fps } = tl;
@@ -53,7 +56,9 @@ export const Skit: React.FC<SkitProps> = ({ timeline: tl, lib, set, safeArea, fo
   const credits = [...new Set((tl.credits ?? []).filter((c) => frame >= c.from && frame < c.to).map((c) => c.text))];
   return (
     <AbsoluteFill style={{ background: "#ffffff" }}>
-      <Stage set={set} actors={actors} width={W} height={H} frame={frame} camera={camera} fontFamily={titleFont} labels={tl.labels} figures={tl.figures} fps={fps} finish={finish} />
+      <LightGrade keys={tl.lights} frame={frame}>
+        <Stage set={set} actors={actors} width={W} height={H} frame={frame} camera={camera} fontFamily={titleFont} labels={tl.labels} figures={tl.figures} fps={fps} finish={finish} />
+      </LightGrade>
       {audio && tl.audio.map((a) => (
         <Sequence key={`v-${a.beatId}`} from={a.frame} durationInFrames={a.durationFrames} layout="none">
           <Html5Audio src={staticFile(a.src)} />
@@ -79,6 +84,8 @@ export const Skit: React.FC<SkitProps> = ({ timeline: tl, lib, set, safeArea, fo
         <ListText key={`list-${i}`} list={l} frame={frame} width={W} height={H} safeArea={safeArea} fontFamily={titleFont} direction={direction} />
       ))}
       {tl.verdict ? <VerdictMeter verdict={tl.verdict} frame={frame} width={W} height={H} safeArea={safeArea} fontFamily={fontFamily} /> : null}
+      <Overlays events={tl.overlays} views={views} frame={frame} fps={fps} width={W} height={H} safeArea={safeArea} fontFamily={fontFamily} titleFont={titleFont} />
+      <Blackout tl={tl} frame={frame} />
       <Subtitles hidden={slamUp} {...subtitleSpec(tl.directing)} {...tl.captionSpot} pages={tl.pages} frame={frame} fps={fps} width={W} height={H} safeArea={safeArea} style={{ fontFamily }} narratorStyle={tl.narratorCaption} direction={tl.direction} />
       {tl.slams.map((s, i) => (
         <SlamText key={i} seed={`${tl.title}-${i}`} text={s.text} frame={frame} from={s.from} to={s.to} width={W} height={H} safeArea={safeArea} fontFamily={titleFont} direction={direction} />

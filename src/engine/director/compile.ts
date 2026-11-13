@@ -18,6 +18,7 @@ import { extensionOf, formatPluginDiagnostics, pluginOf, type FormatPlugin } fro
 import { pronunciationsFor, type Pronunciation } from "../voice/pronounce";
 import type { Program, SceneTransition, Timeline } from "./timeline";
 import { sfxVolume } from "../audio/mix";
+import { programScore } from "./cinema";
 
 export type { CompileInput } from "./scene";
 
@@ -80,6 +81,13 @@ export const resolveScenes = (doc: SkitDoc, diags: Diagnostic[], style = styleBy
     return { type: t.type, durationFrames: t.type === "cut" ? 0 : msToFrame(t.durationMs, fps) } satisfies SceneTransition;
   });
   const transMs = (i: number) => ((trans[i]?.durationFrames ?? 0) / fps) * 1000;
+  // The lighting mood carries into the next scene until a scene names its own.
+  let mood = doc.light;
+  const opening = doc.scenes.map((sc) => {
+    const open = sc.light ?? mood;
+    mood = [...sc.beats].reverse().find((b) => b.light)?.light?.mood ?? open;
+    return open;
+  });
   return doc.scenes.map((sc, s) => {
     const castPath = new Map<number, string>();
     // A card scene is text over the set: nobody on stage unless the scene says so.
@@ -103,6 +111,7 @@ export const resolveScenes = (doc: SkitDoc, diags: Diagnostic[], style = styleBy
       cast,
       beats,
       card: sc.card,
+      light: opening[s],
       labels: sc.labels,
       figures: sc.figures,
       overlay: {
@@ -186,6 +195,9 @@ export const compileSkit = (input: CompileInput): CompileResult => {
     return { id: sc.id, from, transitionIn: t, timeline: sc.timeline };
   });
   const musicCues = sceneBeds.flatMap((b, i) => (b && programScenes[i] ? [{ frame: programScenes[i]!.from, src: b.file, gain: b.gain, ducked: b.ducked }] : []));
+  // Beat `score` cues take over the bed: one cued track with crossfades and smooth ducking.
+  const score = programScore(programScenes, { skit: bed, scenes: sceneBeds }, input.music, doc.meta.fps, diags);
+  if (diags.some((d) => d.level === "error")) throw new SkitError(diags);
   const lastScene = programScenes[programScenes.length - 1]!;
   const durationInFrames = lastScene.from + lastScene.timeline.durationInFrames;
   const chapters = chaptersOf(doc, { scenes: programScenes, fps: doc.meta.fps, durationInFrames }, diags);
@@ -201,8 +213,9 @@ export const compileSkit = (input: CompileInput): CompileResult => {
     ...(doc.format === "explainer" ? { format: "explainer" as const } : {}),
     ...(chapters.length ? { chapters } : {}),
     ...(whoosh ? { whooshVolume: sfxVolume(whoosh, 0.75) } : {}),
-    ...(music ? { music } : {}),
-    ...(musicCues.length ? { musicCues } : {}),
+    ...(score ? { score } : {}),
+    ...(music && !score ? { music } : {}),
+    ...(musicCues.length && !score ? { musicCues } : {}),
     ...(doc.finish && doc.finish !== "flat" ? { finish: doc.finish } : {}),
     ...(doc.lettering && doc.lettering !== "sans" ? { lettering: doc.lettering } : {}),
     ...(Object.keys(placed.sets).length ? { sets: placed.sets } : {}),

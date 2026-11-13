@@ -10,6 +10,7 @@ import { cardLayout } from "../text/layout";
 import type { PreparedLine, PreparedVoice } from "../voice/schema";
 import { fontFor } from "../text/fonts";
 import { solveShots } from "./camera";
+import { cinemaEvents, cinemaTimelineFields } from "./cinema";
 import { DEFAULT_SAFE_AREA } from "./camera";
 import { SkitError, unknownId, type Diagnostic } from "./diagnostics";
 import { expandBeatGags, GAGS, type GagDef } from "./gags";
@@ -253,6 +254,7 @@ export const compileScene = (skitIn: Skit, input: CompileInput): { timeline: Tim
   if (order(0) !== order(durationInFrames))
     diags.push({ level: "warning", code: "screen-direction", path: "beats", message: "a slideTo swaps the characters' sides; screen direction breaks across cuts" });
 
+  const cine = cinemaEvents(layout.beats, skit.light, { cast, lib: input.lib, set, shots, fps, width, durationInFrames }, diags);
   const card = cardEvent(skit, layout.beats, safeArea, durationInFrames, diags);
   const verdict = verdictEvent(skit, layout.beats, fps, durationInFrames, diags);
   const topCard = verdictTopCard(skit, diags);
@@ -310,6 +312,7 @@ export const compileScene = (skitIn: Skit, input: CompileInput): { timeline: Tim
     ...(figs.credits.length ? { credits: figs.credits.map((c) => ({ ...c, to: Math.min(c.to, durationInFrames) })) } : {}),
     directing: { id: style.id, closeupBudgetMs: style.closeupBudgetMs, minPunchGapMs: style.minPunchGapMs, minCloseupMs: style.minCloseupMs, oneThingFrames: style.oneThingFrames, length: style.length, ...(style.voicePace === "fast" ? { pace: "fast" as const } : {}) },
     ...(skit.meta.language ? { language: skit.meta.language, direction: fontFor(skit.meta.language).direction } : {}),
+    ...cinemaTimelineFields(cine),
   };
   return { timeline, warnings: diags };
 };

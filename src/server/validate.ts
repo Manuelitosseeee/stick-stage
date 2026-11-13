@@ -102,7 +102,7 @@ export const validate = (p: Project, body: unknown, notes: Readonly<Record<strin
       skit = turned.skit;
       corrected = turned.warnings;
     } else if (hasPremise) skit = fromPremise(input.premise, p.lib, p.sets);
-    const d = checkDraft(skit, p, { figures: { equations: typesetForCheck(skit), images: p.images }, formats: p.formats });
+    const d = checkDraft(skit, p, { figures: { equations: typesetForCheck(skit), images: p.images }, formats: p.formats, music: p.music });
     return {
       ok: d.ok,
       catalogVersion: version,

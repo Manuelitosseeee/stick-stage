@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "lines": [
+    {
+      "id": "r1",
+      "speaker": "boss",
+      "text": "The new system scores every team by Friday.",
+      "audio": "voice/r1.wav",
+      "durationMs": 2626
+    },
+    {
+      "id": "r2",
+      "speaker": "dev",
+      "text": "And nobody knows how it decides.",
+      "audio": "voice/r2.wav",
+      "durationMs": 1998
+    },
+    {
+      "id": "d1",
+      "speaker": "boss",
+      "text": "Morning. Did the numbers come back yet?",
+      "audio": "voice/d1.wav",
+      "durationMs": 2579
+    },
+    {
+      "id": "d2",
+      "speaker": "dev",
+      "text": "Not yet. The system is still running.",
+      "audio": "voice/d2.wav",
+      "durationMs": 2279
+    },
+    {
+      "id": "d2b",
+      "speaker": "boss",
+      "text": "The board wants a ranked list by Friday morning.",
+      "audio": "voice/d2b.wav",
+      "durationMs": 2660
+    },
+    {
+      "id": "d2c",
+      "speaker": "dev",
+      "text": "Ranked by what, exactly?",
+      "audio": "voice/d2c.wav",
+      "durationMs": 1918
+    },
+    {
+      "id": "d2d",
+      "speaker": "boss",
+      "text": "By whatever the system says. That's the point of it.",
+      "audio": "voice/d2d.wav",
+      "durationMs": 2917
+    },
+    {
+      "id": "d3",
+      "speaker": "boss",
+      "text": "Tell me the moment they land.",
+      "audio": "voice/d3.wav",
+      "durationMs": 1670
+    },
+    {
+      "id": "d5",
+      "speaker": "dev",
+      "text": "That can't be right.",
+      "audio": "voice/d5.wav",
+      "durationMs": 1070
+    },
+    {
+      "id": "d6",
+      "speaker": "boss",
+      "text": "It's a draft. Nobody sees it until Friday.",
+      "audio": "voice/d6.wav",
+      "durationMs": 2952
+    },
+    {
+      "id": "d7",
+      "speaker": "dev",
+      "text": "Then why is my team at the bottom of it?",
+      "audio": "voice/d7.wav",
+      "durationMs": 2066
+    },
+    {
+      "id": "d8",
+      "speaker": "boss",
+      "text": "Because somebody has to be.",
+      "audio": "voice/d8.wav",
+      "durationMs": 1420
+    },
+    {
+      "id": "d10",
+      "speaker": "dev",
+      "text": "Okay. Okay. It's only a draft.",
+      "audio": "voice/d10.wav",
+      "durationMs": 2638
+    },
+    {
+      "id": "d10b",
+      "speaker": "dev",
+      "text": "Forty-one. Out of a hundred.",
+      "audio": "voice/d10b.wav",
+      "durationMs": 1902
+    },
+    {
+      "id": "d10c",
+      "speaker": "dev",
+      "text": "Last quarter we shipped more than anyone.",
+      "audio": "voice/d10c.wav",
+      "durationMs": 2127
+    },
+    {
+      "id": "d12",
+      "speaker": "dev",
+      "text": "Four o'clock. Attendance required.",
+      "audio": "voice/d12.wav",
+      "durationMs": 2296
+    }
+  ]
+}

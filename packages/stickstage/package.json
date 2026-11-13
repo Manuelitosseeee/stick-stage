@@ -40,6 +40,11 @@
       "import": "./dist/formats.js",
       "default": "./dist/formats.js"
     },
+    "./formats/views": {
+      "types": "./dist/types/formats/views.d.ts",
+      "import": "./dist/formats-views.js",
+      "default": "./dist/formats-views.js"
+    },
     "./package.json": "./package.json"
   },
   "files": [

@@ -7,6 +7,7 @@ import { clampCamera, faceRect, frameShot, headInStage, type Framing } from "../
 import { inside } from "../text/layout";
 import { safeRect, type Rect, type SafeArea } from "../text/safeArea";
 import type { Camera } from "../shots/Stage";
+import { pushCamera } from "./cinema";
 import { stageActorsAt } from "./placement";
 import { PUNCH_FACTOR, PUNCH_FRAMES, type ShotPlan } from "./shots";
 import type { CastTrack, FocusKey, PunchIn, Shake, ShotKey, Timeline } from "./timeline";
@@ -121,9 +122,10 @@ export const shotAt = (tl: Pick<Timeline, "shots">, frame: number): ShotKey => {
 };
 
 /** Camera at `frame`: the latest cut, plus a punch-in since that cut, plus any shake. */
-export const cameraAt = (tl: Pick<Timeline, "shots" | "punchIns" | "shakes" | "width" | "height" | "focus">, frame: number): Camera => {
+export const cameraAt = (tl: Pick<Timeline, "shots" | "punchIns" | "shakes" | "width" | "height" | "focus" | "pushes">, frame: number): Camera => {
   const shot = shotAt(tl, frame);
   let cam = focusAt(tl.focus ?? [], frame, shot.camera);
+  if (tl.pushes) cam = pushCamera(tl.pushes, shot.frame, frame, cam, tl.width, tl.height);
   let punch: PunchIn | undefined;
   for (const p of tl.punchIns) if (p.frame <= frame && p.frame >= shot.frame) punch = p;
   if (punch) {

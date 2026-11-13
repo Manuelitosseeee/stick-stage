@@ -22,7 +22,8 @@ import { DatasetSchema, SpokenNumberSchema } from "./data";
 
 export { AnchorSchema, type Anchor } from "./anchor";
 import { AnchorSchema } from "./anchor";
-import { AudioSourceSchema, TextCueSchema } from "./cues";
+import { CinemaBeatFields, SceneLightField } from "./cinemaSchema";
+import { AudioSourceSchema, TextCueSchema, TimingSchema } from "./cues";
 import { VerdictSchema } from "./verdictSchema";
 
 const who = z.string().min(1);
@@ -121,6 +122,7 @@ export const BeatSchema = z.strictObject({
   numbers: z.array(SpokenNumberSchema).max(8).optional(),
   /** Verdict meter after this line: the share (0–100) blaming the meter's left side. Needs `overlay.verdict`. */
   verdict: z.number().min(0).max(100).optional(),
+  ...CinemaBeatFields,
 });
 export type Beat = z.infer<typeof BeatSchema>;
 
@@ -197,20 +199,10 @@ export const SceneSchema = z.strictObject({
   music: z.string().min(1).optional(),
   /** Explainers: this scene starts a YouTube chapter with this title. */
   chapter: z.string().min(1).max(60).optional(),
+  ...SceneLightField,
   beats: z.array(BeatSchema).min(1),
 });
 export type Scene = z.infer<typeof SceneSchema>;
-
-const TimingSchema = z
-  .strictObject({
-    /** Before the first beat. Short: the hook plays within the first second. */
-    leadInMs: z.number().min(0).max(3000).default(300),
-    /** Default silence between beats (a beat's `pauseBeforeMs` replaces it). */
-    gapMs: z.number().min(0).max(3000).default(250),
-    /** After the last beat. */
-    tailMs: z.number().min(0).max(5000).default(700),
-  })
-  .default({ leadInMs: 300, gapMs: 250, tailMs: 700 });
 
 /** Title, frame and post text. Defined in `meta.ts` so this file stays under the line cap. */
 export { MetaSchema } from "./meta";
@@ -258,6 +250,8 @@ export const SkitSchema = z
     labels: z.array(PartLabelSchema).max(6).optional(),
     /** One bed from the music manifest. Ducked under dialog; silent on the punchline. */
     music: z.string().min(1).optional(),
+    /** The lighting mood the skit opens in (a scene's `light` replaces it). */
+    ...SceneLightField,
     /** Head beats and one gesture per line. Omitted means on. */
     speechMotion: z.enum(["auto", "off"]).optional(),
     /** How the director cuts. Omitted: the series style, else classic. */

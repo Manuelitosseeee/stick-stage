@@ -304,3 +304,14 @@ Plan: `../planning/2026-10-02-toon-characters/plan.md` (owner approved the v2 lo
 - **Golden snapshot** (`pnpm golden`, `tests/golden.test.ts`): every skit in `public/skits` compiled and self-checked on a stable fake voice (spoken text included), hashed in `tests/golden/compile.json`. Moving format code must leave it unchanged.
 - **Core size budget** in `pnpm lib:pack-test`: the root entry plus its chunks, 600 KB, warning only (566 KB at F1).
 - **Fixed on the way:** the package now declares `mathjax-full` (`stickstage/node` imported it since the science channel, so the pack test failed on a clean install). The committed JSON Schemas had drifted from the code and are regenerated.
+
+## 2026-11-13: format plugins, F2 (series format and drama cues)
+
+- **Drama cues are core beat fields, not series code.** `push`, `light`, `black` and `score` (`director/cinemaSchema.ts`, compiled in `director/cinema.ts`, drawn in `director/CinemaLayers.tsx`) work in any format. Close-ups stay the existing `shot`. Every timeline field is added only when used, so the golden snapshot is unchanged for all 73 existing skits.
+- **A beat `score` cue switches the skit to one cued track** (`Program.score`): the old bed path (`music`/`musicCues`, step ducking, silent punchline) holds for every skit that names no cue. Ducking ramps (4 frames in, 10 out). The score is offset by a cold open; the old `Bed` still isn't (unchanged on purpose).
+- **Lighting is a grade over the stage only** (CSS filter on the stage, multiply tint, vignette). Captions, cards and plugin views stay clean. A mood carries into the next scene until that scene names one.
+- **A black on a scene's last beat holds through the tail**, so a cliffhanger never cuts back to the picture.
+- **Plugins draw through `Timeline.overlays` + a `views` map.** `finish` places `{ view, from, to, props }` events; `SkitProgram` takes `views` (`OverlayViews`) and a missing view draws a red tag, never nothing. Views live in `src/formats/<id>/views.tsx`, exported as `stickstage/formats/views`, so `stickstage/formats` (compile) never loads React.
+- **`series` format** (`src/formats/series`): `extensions.series` = show, season, episode, title, `previously` (leading recap scenes: memory grade + banner), `countdown`, `inserts` (laptop / phone / monitor screens with rows and a toast). Defaults: 16:9, `story` style. Lab: `serieslab` (placeholder lines, not The List's story).
+- **Fixed on the way:** the Remotion entry's `calculateMetadata` compiled without `formats`, so no plugin skit could render; `checkDraft` / `POST /validate` never received the music manifest, so any skit with `music` failed validation at the service.
+- Not built: the self-check's comedy close-up rules (`closeup-budget`, back-to-back face shots) still apply to series skits and warn on drama coverage. That's a series-style decision for G1.

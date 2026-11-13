@@ -1,0 +1,27 @@
+import { z } from "zod";
+import { AnchorSchema } from "./anchor";
+
+/** Drama cue fields (format plugins F2). Their compile and look tables are in `cinema.ts`. */
+export const LIGHT_MOODS = ["neutral", "day", "fluorescent", "dusk", "night", "tense", "memory", "glow"] as const;
+export type LightMood = (typeof LIGHT_MOODS)[number];
+
+const at = AnchorSchema.optional();
+
+/** Beat fields. Spread into `BeatSchema`. */
+export const CinemaBeatFields = {
+  /** A slow push-in from `at` over `durationMs` (default: to the beat's end). About `on`'s head, else the shot's center. Ends at the next cut. */
+  push: z
+    .strictObject({ at, on: z.string().min(1).optional(), factor: z.number().min(1.02).max(1.8).default(1.15), durationMs: z.number().min(300).max(20000).optional() })
+    .optional(),
+  /** Change the lighting mood from `at`, crossfading over `fadeMs`. Holds into later scenes until a scene sets its own. */
+  light: z.strictObject({ mood: z.enum(LIGHT_MOODS), at, fadeMs: z.number().min(0).max(5000).default(600) }).optional(),
+  /** Cut (or fade, `fadeMs`) to black from `at` to the beat's end (the scene's end on its last beat). Sound plays on; captions show over black. */
+  black: z.union([z.literal(true), z.strictObject({ at, fadeMs: z.number().min(0).max(3000).default(0) })]).optional(),
+  /** A music cue from `at`: a bed id from the manifest, or `"stop"`. Crossfades over `fadeMs`; ducks smoothly under dialog. */
+  score: z
+    .strictObject({ cue: z.string().min(1), at, fadeMs: z.number().min(0).max(8000).default(800), gain: z.number().min(0).max(1).optional(), ducked: z.number().min(0).max(1).optional() })
+    .optional(),
+};
+
+/** Scene (and single-scene skit) field: the mood the scene opens in. */
+export const SceneLightField = { light: z.enum(LIGHT_MOODS).optional() };

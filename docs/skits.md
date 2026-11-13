@@ -255,6 +255,19 @@ The set dims and the title stacks in big words (190 → 96 px, up to 3 lines; `\
 
 Example: `public/skits/endowment-effect/skit.json` (lab: `narratorlab`). `pnpm voice:say <id> --narrator-rate=215` speeds up the dev narrator.
 
+## Drama cues: push, light, black, score
+
+These are optional beat fields any format can use. A skit without them compiles exactly as before. Close-ups are the ordinary `shot: { "framing": "close", "on": "…" }`. Lab: `serieslab`.
+
+| Field | Example | What it does |
+| --- | --- | --- |
+| `push` | `{ "on": "dev", "factor": 1.2, "durationMs": 2400 }` | A slow push-in from `at` (default: the line start) to the beat's end, or for `durationMs`. It centres on `on`'s head, else on the shot's centre, and stops at the next cut. |
+| `light` | `{ "mood": "tense", "fadeMs": 1200 }` | Crossfades the stage grade to a mood: `neutral`, `day`, `fluorescent`, `dusk`, `night`, `tense`, `memory` or `glow`. The skit's or scene's `light` sets the opening mood, and a mood carries into the next scene until that scene names its own. Captions and cards are not graded. |
+| `black` | `true` or `{ "at": { "word": "now" }, "fadeMs": 300 }` | Cuts (or fades) to black until the beat's end. On a scene's last beat it holds through the tail. Sound and captions carry on. |
+| `score` | `{ "cue": "build", "at": { "word": "somebody" }, "fadeMs": 2000 }` | A music cue: a bed id from `music.json`, or `"stop"`. Any `score` cue switches the skit to one cued track: `music` and scene `music` become its first cues, beds crossfade over `fadeMs`, and the track ducks smoothly under every line. It isn't silenced on the punchline. |
+
+Format plugins add their own views on top, for example the `series` format's screen inserts, countdown card and previously-on recap (`src/formats/series`, `extensions.series`).
+
 ## What the director does by default
 
 - **Listeners** look at the speaker, sometimes nod on longer lines, and react on the speaker's

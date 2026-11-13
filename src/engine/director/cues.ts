@@ -59,3 +59,14 @@ export const CardSchema = z.strictObject({
   at: z.union([AnchorSchema, z.array(AnchorSchema).min(1).max(3)]).optional(),
 });
 export type Card = z.infer<typeof CardSchema>;
+
+export const TimingSchema = z
+  .strictObject({
+    /** Before the first beat. Short: the hook plays within the first second. */
+    leadInMs: z.number().min(0).max(3000).default(300),
+    /** Default silence between beats (a beat's `pauseBeforeMs` replaces it). */
+    gapMs: z.number().min(0).max(3000).default(250),
+    /** After the last beat. */
+    tailMs: z.number().min(0).max(5000).default(700),
+  })
+  .default({ leadInMs: 300, gapMs: 250, tailMs: 700 });

@@ -2,6 +2,7 @@ import type { CalculateMetadataFunction } from "remotion";
 import { z } from "zod";
 import { formatDiagnostics } from "./diagnostics";
 import { compileSkit, type SeriesStyle } from "./compile";
+import type { FormatPlugin } from "./plugins";
 import type { ReactionTable, SfxManifest } from "./schema";
 import type { Program } from "./timeline";
 import type { Library } from "../rig/actorState";
@@ -41,6 +42,8 @@ export type StickStageContext = {
   series?: Readonly<Record<string, SeriesStyle>>;
   /** Credited images figures may show (`images.json`). */
   images?: Readonly<Record<string, ImageDef>>;
+  /** Format plugins a skit may name in `format` (`stickstage/formats`). */
+  formats?: readonly FormatPlugin[];
 };
 
 /**
@@ -57,7 +60,7 @@ export const calculateStickStageMetadata =
     const voice = voiceJson === undefined ? undefined : PreparedVoiceSchema.parse(voiceJson);
     const eqJson = await ctx.load(`${base}/generated/equations.json`);
     const equations = eqJson === undefined ? {} : EquationCacheSchema.parse(eqJson).equations;
-    const compiled = compileSkit({ skit, voice, lib: ctx.lib, sets: ctx.sets, sfx: ctx.sfx, music: ctx.music, reactions: ctx.reactions, safeArea: ctx.safeArea, series: ctx.series, lang: props.lang, figures: { equations, images: ctx.images } });
+    const compiled = compileSkit({ skit, voice, lib: ctx.lib, sets: ctx.sets, sfx: ctx.sfx, music: ctx.music, reactions: ctx.reactions, safeArea: ctx.safeArea, series: ctx.series, lang: props.lang, figures: { equations, images: ctx.images }, formats: ctx.formats });
     if (compiled.warnings.length) console.warn(formatDiagnostics(compiled.warnings));
     const hook = compiled.program.hook;
     const program = props.omitHook && hook ? { ...compiled.program, hook: undefined, durationInFrames: compiled.program.durationInFrames - hook.prefixFrames + hook.transitionFrames } : compiled.program;

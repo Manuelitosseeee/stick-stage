@@ -19,6 +19,7 @@ await build({
     node: path.join(ROOT, "src/node/index.ts"),
     data: path.join(ROOT, "src/data/index.ts"),
     formats: path.join(ROOT, "src/formats/index.ts"),
+    "formats-views": path.join(ROOT, "src/formats/views.ts"),
   },
   outdir: out,
   bundle: true,
