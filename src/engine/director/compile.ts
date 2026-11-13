@@ -14,6 +14,7 @@ import { styleById, type StyleId } from "./style";
 import { scienceChecks } from "./scienceChecks";
 import { chaptersOf, explainerChecks } from "./explainer";
 import { verdictAfter } from "./verdict";
+import { extensionOf, formatPluginDiagnostics, pluginOf, type FormatPlugin } from "./plugins";
 import { pronunciationsFor, type Pronunciation } from "../voice/pronounce";
 import type { Program, SceneTransition, Timeline } from "./timeline";
 import { sfxVolume } from "../audio/mix";
@@ -38,12 +39,17 @@ export type CompileResult = {
 };
 
 /** Validate the document's shape. Throws `SkitError` with path + expected + example per problem. */
-export const parseSkit = (json: unknown): SkitDoc => {
+export const parseSkit = (json: unknown, formats?: readonly FormatPlugin[]): SkitDoc => {
   const r = SkitSchema.safeParse(migrate("skit", json).doc);
   if (!r.success) throw new SkitError(fromZodIssues(r.error.issues));
+  // Plugins are checked when the caller passes its list (the compiler always does); tools that
+  // only read lines (voice, prep) pass none and accept any well-formed `format`.
+  const formatErrors = formats ? formatPluginDiagnostics(r.data, formats) : [];
+  if (formatErrors.length) throw new SkitError(formatErrors);
   // An explainer is widescreen unless the doc says otherwise (a 9:16 cut-down of the same doc).
-  const wide = r.data.format === "explainer" && !r.data.meta.aspect && r.data.meta.width === undefined;
-  const frame = frameOfMeta(wide ? { ...r.data.meta, aspect: "16:9" } : r.data.meta);
+  const unset = !r.data.meta.aspect && r.data.meta.width === undefined;
+  const aspect = !unset ? undefined : r.data.format === "explainer" ? "16:9" : pluginOf(r.data, formats)?.defaultAspect;
+  const frame = frameOfMeta(aspect ? { ...r.data.meta, aspect } : r.data.meta);
   if (!frame.ok) throw new SkitError([{ level: "error", code: "aspect", path: `meta.${frame.path}`, message: frame.message }]);
   return { ...r.data, meta: { ...r.data.meta, aspect: frame.aspect, width: frame.width, height: frame.height } };
 };
@@ -134,10 +140,12 @@ const withCharacters = (input: CompileInput, doc: SkitDoc): CompileInput => {
 };
 
 export const compileSkit = (input: CompileInput): CompileResult => {
-  const parsed = parseSkit(input.skit);
+  const parsed = parseSkit(input.skit, input.formats ?? []);
   const doc = input.lang ? applyLanguage(parsed, input.lang) : parsed;
+  const plugin = pluginOf(doc, input.formats);
+  const ext = extensionOf(doc, plugin);
   const show = doc.meta.series ? input.series?.[doc.meta.series.id] : undefined;
-  const style = styleById(doc.style ?? show?.style ?? (doc.format === "explainer" ? "explainer" : undefined));
+  const style = styleById(doc.style ?? show?.style ?? (doc.format === "explainer" ? "explainer" : plugin?.defaultStyle));
   const cold = (doc.coldOpen ?? show?.coldOpen) as HookKind | undefined;
   const placed = placeSets(doc);
   const sceneInput = withCharacters({ ...input, style, sets: { ...input.sets, ...placed.sets } }, doc);
@@ -166,6 +174,7 @@ export const compileSkit = (input: CompileInput): CompileResult => {
     return b;
   });
   diags.push(...explainerChecks(doc));
+  if (plugin?.checks) diags.push(...plugin.checks(doc, ext));
   if (diags.some((d) => d.level === "error")) throw new SkitError(diags);
   diags.push(...scienceChecks(doc, input.skit));
   const music: MusicBed | undefined = bed ? { src: bed.file, gain: bed.gain, ducked: bed.ducked } : undefined;
@@ -181,7 +190,7 @@ export const compileSkit = (input: CompileInput): CompileResult => {
   const durationInFrames = lastScene.from + lastScene.timeline.durationInFrames;
   const chapters = chaptersOf(doc, { scenes: programScenes, fps: doc.meta.fps, durationInFrames }, diags);
   const whoosh = input.sfx.sounds.find((s) => s.id === "whoosh");
-  const program: Program = {
+  const built: Program = {
     schemaVersion: 1,
     title: doc.meta.title,
     fps: doc.meta.fps,
@@ -201,6 +210,8 @@ export const compileSkit = (input: CompileInput): CompileResult => {
     ...(doc.characters?.length ? { characters: Object.fromEntries(doc.characters.map((c) => [c.id, sceneInput.lib.characters[c.id]!])) } : {}),
     ...(doc.props?.length ? { props: Object.fromEntries(doc.props.map((p) => [p.id, p])) } : {}),
   };
+  const program = plugin?.finish ? plugin.finish(built, doc, ext) : built;
+  if (plugin?.review) diags.push(...plugin.review(doc, ext, program));
   const covered = { ...program, cover: coverOf(program, doc.meta.series) };
   const hooked = cold && cold !== "pov" ? applyHook(covered, cold) : covered;
   return { timeline: scenes[0]!.timeline, skit: scenes[0]!.skit, scenes, program: hooked, doc, warnings: diags };

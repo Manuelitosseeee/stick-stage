@@ -227,8 +227,10 @@ export const SkitSchema = z
     /** A described place instead of `set` (story kit, `set/compose.ts`); scenes may each have their own. */
     place: PlaceSchema.optional(),
     ...lookFields,
-    /** `explainer`: a narrated 16:9 data story (`docs/explainer.md`): 16:9 by default, cast optional, variety checks. */
-    format: z.enum(["skit", "explainer"]).optional(),
+    /** `explainer`: a narrated 16:9 data story (`docs/explainer.md`). Any other value names a format plugin (`src/formats`). */
+    format: z.union([z.enum(["skit", "explainer"]), z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "lowercase words joined by hyphens")]).optional(),
+    /** Data for the named format plugin, keyed by its id; the plugin validates it. */
+    extensions: z.record(z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/), z.unknown()).optional(),
     /** Explainers: tables figures and spoken numbers reference as `"@id.column"` (`director/data.ts`). */
     datasets: z.record(z.string().regex(/^[A-Za-z0-9_-]+$/), DatasetSchema).optional(),
     /** Who is on stage. An explainer with a narrator may have nobody. */

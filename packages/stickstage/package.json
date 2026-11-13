@@ -35,6 +35,11 @@
       "import": "./dist/data.js",
       "default": "./dist/data.js"
     },
+    "./formats": {
+      "types": "./dist/types/formats/index.d.ts",
+      "import": "./dist/formats.js",
+      "default": "./dist/formats.js"
+    },
     "./package.json": "./package.json"
   },
   "files": [
@@ -42,6 +47,7 @@
     "README.md"
   ],
   "dependencies": {
+    "mathjax-full": "3.2.2",
     "simplex-noise": "4.0.1"
   },
   "peerDependencies": {

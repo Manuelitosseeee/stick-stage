@@ -35,6 +35,12 @@
             "type": "number",
             "exclusiveMinimum": 0
           },
+          "loudnessDb": {
+            "type": "number"
+          },
+          "peakDb": {
+            "type": "number"
+          },
           "words": {
             "type": "array",
             "items": {

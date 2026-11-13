@@ -33,7 +33,8 @@
         "space",
         "lab",
         "story",
-        "night"
+        "night",
+        "crew"
       ]
     },
     "description": {
@@ -45,6 +46,9 @@
       "items": {
         "type": "string"
       }
+    },
+    "retired": {
+      "type": "string"
     },
     "palette": {
       "type": "string"

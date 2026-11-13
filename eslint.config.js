@@ -9,6 +9,7 @@ const engineRules = {
       patterns: [
         { group: ["node:*"], message: "engine/ must not use Node built-ins." },
         { group: ["fs", "fs/*", "path", "child_process", "os"], message: "engine/ must not touch the filesystem or OS." },
+        { group: ["**/formats", "**/formats/**"], message: "The core never imports format plugins; callers pass them in `formats`." },
       ],
       paths: [
         { name: "remotion", importNames: ["registerRoot"], message: "Only src/app may call registerRoot." },
@@ -36,6 +37,24 @@ export default [
   { ignores: ["out/**", "node_modules/**", "public/**"] },
   ...remotion,
   { files: ["src/engine/**/*.{ts,tsx}"], rules: engineRules },
+  // Format plugins: same purity as the core, and only the core's public entries.
+  {
+    files: ["src/formats/**/*.{ts,tsx}"],
+    rules: {
+      ...engineRules,
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            ...engineRules["no-restricted-imports"][1].patterns.filter((p) => !p.group.includes("**/formats")),
+            { group: ["**/engine/**", "!**/engine/core", "!**/engine/schemas", "!**/engine/remotion"], message: "Formats import only the core's public entries: engine/core, engine/schemas, engine/remotion." },
+            { group: ["**/node", "**/node/**", "**/server/**", "**/app/**", "**/data", "**/data/**"], message: "Formats are pure: no Node adapters, service, app or bundled data." },
+          ],
+          paths: engineRules["no-restricted-imports"][1].paths,
+        },
+      ],
+    },
+  },
   // Tests and scripts build skit data, whose `transition` fields aren't CSS animations.
   { files: ["tests/**", "scripts/**"], rules: { "@remotion/non-pure-animation": "off" } },
 ];

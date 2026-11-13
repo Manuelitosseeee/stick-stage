@@ -1,5 +1,6 @@
 /** Compile one resolved scene (a single-scene skit is one scene). */
 import { sfxVolume } from "../audio/mix";
+import type { FormatPlugin } from "./plugins";
 import type { MusicManifest } from "../audio/music";
 import type { Library } from "../rig/actorState";
 import type { SetDef } from "../set/schema";
@@ -46,6 +47,8 @@ export type CompileInput = {
   series?: Readonly<Record<string, { style?: string; coldOpen?: string }>>;
   /** Typeset equations and the image manifest, for figures. */
   figures?: FigureLib;
+  /** Format plugins (`src/formats`) a skit may name in `format`. Omitted: built-in formats only. */
+  formats?: readonly FormatPlugin[];
 };
 
 

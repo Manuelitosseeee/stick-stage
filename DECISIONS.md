@@ -293,3 +293,14 @@ Plan: `../planning/2026-10-02-toon-characters/plan.md` (owner approved the v2 lo
 - **Variety tightens to 4 s under `finish: "night"`**, and act tags (`hook`, `promise`, `rehook`, `reveal`) gate the story (`qa/acts.ts`).
 - **Every long case ships a 30 s short** for Thin Lines Theory with `meta.links` backlinks (owner rule, 2026-10-30).
 - Not built: `stacks` and neon `line` (Case 001 has no comparison or time series), AI background plates (owner's call), real voices (local Tamtree).
+
+## 2026-11-13: format plugins, F1 seams (plan: planning/2026-11-13-format-plugins)
+
+- **Formats are passed in, not registered.** `CompileInput.formats` (and `checkDraft`'s `formats`, `Project.formats`) carries the plugins, like `lib` or `sets`. The core keeps no global registry, and a caller that passes none compiles exactly as before.
+- **A plugin (`defineFormat`)** names itself in `format`, keeps its data in `extensions.<id>` (validated by its `schema`), and may set `defaultAspect` / `defaultStyle`, add `checks` (before the error gate), `finish` the program, and `review` it (warnings).
+- **`format` accepts any slug.** `skit` and `explainer` stay built in; any other value must be a plugin the compiler was given (`unknown-format`). `parseSkit` without a list (voice, prep and other line-only tools) accepts any well-formed value; `compileSkit` always checks.
+- **Legacy resolver** `legacyFormatsOf(doc)` names what `format: "explainer"`, `claims`/myth-flip and `overlay.verdict` already switch on. Documents are never rewritten. The built-ins still live in the director until F3.
+- **Plugins live in `src/formats/`** (same repo), published as `stickstage/formats`. ESLint: `src/engine` may not import them; they may import only `engine/core`, `/schemas`, `/remotion`, and nothing from node, server, app or data.
+- **Golden snapshot** (`pnpm golden`, `tests/golden.test.ts`): every skit in `public/skits` compiled and self-checked on a stable fake voice (spoken text included), hashed in `tests/golden/compile.json`. Moving format code must leave it unchanged.
+- **Core size budget** in `pnpm lib:pack-test`: the root entry plus its chunks, 600 KB, warning only (566 KB at F1).
+- **Fixed on the way:** the package now declares `mathjax-full` (`stickstage/node` imported it since the science channel, so the pack test failed on a clean install). The committed JSON Schemas had drifted from the code and are regenerated.

@@ -50,7 +50,8 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "viz:lab": "tsx scripts/viz-lab.ts",
-    "approve": "tsx scripts/approve.ts"
+    "approve": "tsx scripts/approve.ts",
+    "golden": "tsx scripts/golden.ts"
   },
   "engines": {
     "node": ">=22"

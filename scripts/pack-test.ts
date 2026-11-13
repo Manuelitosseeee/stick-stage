@@ -17,6 +17,25 @@ const deps = JSON.parse(fs.readFileSync(path.join(ROOT, "package.json"), "utf8")
 const v = (name: string) => deps.dependencies[name] ?? deps.devDependencies[name];
 
 run(path.join(ROOT, "node_modules/.bin/tsx"), ["scripts/build-lib.ts"], ROOT);
+
+/**
+ * Size budget for the lean core (planning/2026-11-13-format-plugins): the `stickstage` root entry
+ * plus every chunk it pulls in. Warns for now; becomes a hard fail once it has held for a while.
+ */
+const CORE_BUDGET_KB = 600;
+const entryKb = (entry: string): number => {
+  const dist = path.join(pkgDir, "dist");
+  const seen = new Set<string>();
+  const walk = (f: string) => {
+    if (seen.has(f)) return;
+    seen.add(f);
+    for (const m of fs.readFileSync(f, "utf8").matchAll(/(?:from|import)\s*"(\.{1,2}\/[^"]+)"/g)) walk(path.resolve(path.dirname(f), m[1]!));
+  };
+  walk(path.join(dist, `${entry}.js`));
+  return [...seen].reduce((n, f) => n + fs.statSync(f).size, 0) / 1024;
+};
+const coreKb = entryKb("index");
+if (coreKb > CORE_BUDGET_KB) console.warn(`WARNING: core entry is ${coreKb.toFixed(0)} KB, over its ${CORE_BUDGET_KB} KB budget. Move format code to src/formats.`);
 const packDir = path.join(ROOT, "out/pack");
 fs.rmSync(packDir, { recursive: true, force: true });
 run("pnpm", ["pack", "--pack-destination", packDir], pkgDir);
@@ -133,7 +152,9 @@ w(
   `import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
-import { compileSkit, checkSkit, createLibrary, createSets, formatReport } from "stickstage";
+import { compileSkit, checkSkit, createLibrary, createSets, formatReport, defineFormat, SkitError } from "stickstage";
+import { formats } from "stickstage/formats";
+import { z } from "zod";
 import { jsonSchemaFor, SkitSchema, SafeAreaSchema, ReactionTableSchema, SfxManifestSchema, migrate } from "stickstage/schema";
 import { workspace, remotionBackend } from "stickstage/node";
 
@@ -165,6 +186,14 @@ const report = checkSkit({ result, lib, sets, safeArea: SafeAreaSchema.parse(rea
 console.log(formatReport(report, result.program.fps));
 assert.equal(report.ok, true);
 
+// A consumer's own format plugin: named by "format", data in "extensions", applied by "finish".
+assert.ok(Array.isArray(formats));
+const toy = defineFormat({ id: "toy", schema: z.string().min(1), finish: (p, _doc, ext) => ({ ...p, title: ext }) });
+const base = { sfx: SfxManifestSchema.parse(read("src/data/sfx.json")), reactions: ReactionTableSchema.parse(read("src/data/reactions.json")), lib, sets };
+const toyResult = compileSkit({ ...base, skit: { ...skit, format: "toy", extensions: { toy: "from the plugin" } }, formats: [toy] });
+assert.equal(toyResult.program.title, "from the plugin");
+assert.throws(() => compileSkit({ ...base, skit: { ...skit, format: "toy" } }), (e) => e instanceof SkitError && e.diagnostics[0].code === "unknown-format");
+
 const ws = workspace(process.cwd());
 assert.equal(ws.publicPath(ws.skitDir("demo")), "skits/demo");
 const backend = remotionBackend({ entryPoint: path.resolve("src/index.ts"), browserExecutable: process.env.BROWSER || undefined });
@@ -182,4 +211,4 @@ execFileSync("node", ["check.mjs"], { cwd: fx, stdio: "inherit", env: { ...proce
 const png = path.join(ROOT, "out/pack/consumer-demo.png");
 fs.copyFileSync(path.join(fx, "out/demo.png"), png);
 if (!process.argv.includes("--keep")) fs.rmSync(fx, { recursive: true, force: true });
-console.log(`pack test passed: ${path.relative(ROOT, tgz)} (${(fs.statSync(tgz).size / 1024).toFixed(0)} KB); still: ${path.relative(ROOT, png)}${process.argv.includes("--keep") ? `; fixture kept at ${fx}` : ""}`);
+console.log(`pack test passed: ${path.relative(ROOT, tgz)} (${(fs.statSync(tgz).size / 1024).toFixed(0)} KB; core entry ${coreKb.toFixed(0)} of ${CORE_BUDGET_KB} KB); still: ${path.relative(ROOT, png)}${process.argv.includes("--keep") ? `; fixture kept at ${fx}` : ""}`);

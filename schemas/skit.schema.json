@@ -240,11 +240,27 @@
       ]
     },
     "format": {
-      "type": "string",
-      "enum": [
-        "skit",
-        "explainer"
+      "anyOf": [
+        {
+          "type": "string",
+          "enum": [
+            "skit",
+            "explainer"
+          ]
+        },
+        {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        }
       ]
+    },
+    "extensions": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+      },
+      "additionalProperties": {}
     },
     "datasets": {
       "type": "object",
@@ -2955,7 +2971,11 @@
               "nickel",
               "maya",
               "evidence",
-              "phone"
+              "phone",
+              "globe",
+              "clock",
+              "growth",
+              "earthmoon"
             ]
           },
           "at": {
@@ -6000,7 +6020,11 @@
                     "nickel",
                     "maya",
                     "evidence",
-                    "phone"
+                    "phone",
+                    "globe",
+                    "clock",
+                    "growth",
+                    "earthmoon"
                   ]
                 },
                 "at": {

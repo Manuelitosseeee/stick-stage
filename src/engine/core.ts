@@ -61,6 +61,7 @@ export * from "./director/shots";
 export * from "./director/camera";
 export * from "./director/scene";
 export * from "./director/compile";
+export * from "./director/plugins";
 export * from "./director/post";
 export * from "./qa";
 export * from "./qa/pace";
