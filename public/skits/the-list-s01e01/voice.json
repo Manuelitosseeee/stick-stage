@@ -1,0 +1,257 @@
+{
+  "schemaVersion": 1,
+  "lines": [
+    {
+      "id": "h1",
+      "speaker": "ceo",
+      "text": "Brightwell is starting an exciting new chapter.",
+      "audio": "voice/h1.wav",
+      "durationMs": 2526
+    },
+    {
+      "id": "h2",
+      "speaker": "ceo",
+      "text": "Over the next eight weeks, we'll restructure around what we do best. We're calling it Horizon.",
+      "audio": "voice/h2.wav",
+      "durationMs": 6458
+    },
+    {
+      "id": "h3",
+      "speaker": "jonah",
+      "text": "Exciting new chapter. That's never good.",
+      "audio": "voice/h3.wav",
+      "durationMs": 2749
+    },
+    {
+      "id": "h4",
+      "speaker": "theo",
+      "text": "Not now, Jonah.",
+      "audio": "voice/h4.wav",
+      "durationMs": 1295
+    },
+    {
+      "id": "h5",
+      "speaker": "ceo",
+      "text": "And so every team can see clearly, Clarity is live from today.",
+      "audio": "voice/h5.wav",
+      "durationMs": 5164
+    },
+    {
+      "id": "i1",
+      "speaker": "jonah",
+      "text": "Come on. Not today.",
+      "audio": "voice/i1.wav",
+      "durationMs": 1440
+    },
+    {
+      "id": "i2",
+      "speaker": "theo",
+      "text": "It's been not today for three months.",
+      "audio": "voice/i2.wav",
+      "durationMs": 1833
+    },
+    {
+      "id": "i3",
+      "speaker": "jonah",
+      "text": "It responds to respect.",
+      "audio": "voice/i3.wav",
+      "durationMs": 1358
+    },
+    {
+      "id": "i4",
+      "speaker": "jonah",
+      "text": "See? Respect.",
+      "audio": "voice/i4.wav",
+      "durationMs": 1525
+    },
+    {
+      "id": "i5",
+      "speaker": "theo",
+      "text": "What do you think Horizon is?",
+      "audio": "voice/i5.wav",
+      "durationMs": 1199
+    },
+    {
+      "id": "i6",
+      "speaker": "jonah",
+      "text": "A word they paid a consultant forty grand to pick.",
+      "audio": "voice/i6.wav",
+      "durationMs": 2993
+    },
+    {
+      "id": "i7",
+      "speaker": "theo",
+      "text": "And Clarity?",
+      "audio": "voice/i7.wav",
+      "durationMs": 806
+    },
+    {
+      "id": "i8",
+      "speaker": "jonah",
+      "text": "Another dashboard nobody opens.",
+      "audio": "voice/i8.wav",
+      "durationMs": 2183
+    },
+    {
+      "id": "i10",
+      "speaker": "jonah",
+      "text": "Friday I sign the mortgage. Thirty years, Theo.",
+      "audio": "voice/i10.wav",
+      "durationMs": 4378
+    },
+    {
+      "id": "i11",
+      "speaker": "theo",
+      "text": "You got the house?",
+      "audio": "voice/i11.wav",
+      "durationMs": 839
+    },
+    {
+      "id": "i12",
+      "speaker": "jonah",
+      "text": "The one with the yellow door. Sam cried at the yellow door.",
+      "audio": "voice/i12.wav",
+      "durationMs": 4375
+    },
+    {
+      "id": "i13",
+      "speaker": "theo",
+      "text": "Then nobody's restructuring you.",
+      "audio": "voice/i13.wav",
+      "durationMs": 1409
+    },
+    {
+      "id": "i14",
+      "speaker": "jonah",
+      "text": "To nobody restructuring me.",
+      "audio": "voice/i14.wav",
+      "durationMs": 1852
+    },
+    {
+      "id": "o1",
+      "speaker": "theo",
+      "text": "You wanted me?",
+      "audio": "voice/o1.wav",
+      "durationMs": 759
+    },
+    {
+      "id": "o2",
+      "speaker": "helen",
+      "text": "Close the door.",
+      "audio": "voice/o2.wav",
+      "durationMs": 677
+    },
+    {
+      "id": "o3",
+      "speaker": "theo",
+      "text": "Is this about the all-hands?",
+      "audio": "voice/o3.wav",
+      "durationMs": 1486
+    },
+    {
+      "id": "o4",
+      "speaker": "helen",
+      "text": "It's about the Clarity import. It's failing on our data.",
+      "audio": "voice/o4.wav",
+      "durationMs": 2862
+    },
+    {
+      "id": "o5",
+      "speaker": "theo",
+      "text": "I'll look at it this week.",
+      "audio": "voice/o5.wav",
+      "durationMs": 1011
+    },
+    {
+      "id": "o6",
+      "speaker": "helen",
+      "text": "Tonight. Leadership reads it at eight tomorrow.",
+      "audio": "voice/o6.wav",
+      "durationMs": 2727
+    },
+    {
+      "id": "o7",
+      "speaker": "theo",
+      "text": "Reads what?",
+      "audio": "voice/o7.wav",
+      "durationMs": 532
+    },
+    {
+      "id": "o8",
+      "speaker": "helen",
+      "text": "The data, Theo. It's an import.",
+      "audio": "voice/o8.wav",
+      "durationMs": 3218
+    },
+    {
+      "id": "o9",
+      "speaker": "theo",
+      "text": "Okay. Tonight.",
+      "audio": "voice/o9.wav",
+      "durationMs": 1397
+    },
+    {
+      "id": "o10",
+      "speaker": "helen",
+      "text": "And Theo. Just the import.",
+      "audio": "voice/o10.wav",
+      "durationMs": 2299
+    },
+    {
+      "id": "j1",
+      "speaker": "jonah",
+      "text": "You're not staying late for an import.",
+      "audio": "voice/j1.wav",
+      "durationMs": 1808
+    },
+    {
+      "id": "j2",
+      "speaker": "theo",
+      "text": "Helen wants it by eight.",
+      "audio": "voice/j2.wav",
+      "durationMs": 1156
+    },
+    {
+      "id": "j3",
+      "speaker": "jonah",
+      "text": "Helen wants everything by eight. Don't fix the whole company.",
+      "audio": "voice/j3.wav",
+      "durationMs": 3612
+    },
+    {
+      "id": "j4",
+      "speaker": "theo",
+      "text": "Just the import.",
+      "audio": "voice/j4.wav",
+      "durationMs": 909
+    },
+    {
+      "id": "j5",
+      "speaker": "jonah",
+      "text": "Yellow door. Friday. You're coming.",
+      "audio": "voice/j5.wav",
+      "durationMs": 3032
+    },
+    {
+      "id": "m1",
+      "speaker": "theo",
+      "text": "This isn't a dashboard.",
+      "audio": "voice/m1.wav",
+      "durationMs": 1138
+    },
+    {
+      "id": "c1",
+      "speaker": "helen",
+      "text": "You're here late.",
+      "audio": "voice/c1.wav",
+      "durationMs": 850
+    },
+    {
+      "id": "e1",
+      "speaker": "helen",
+      "text": "There's a tech lead role opening. If Horizon goes well.",
+      "audio": "voice/e1.wav",
+      "durationMs": 2996
+    }
+  ]
+}

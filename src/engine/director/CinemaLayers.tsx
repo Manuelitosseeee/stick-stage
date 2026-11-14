@@ -40,6 +40,14 @@ export const LightGrade: React.FC<{ keys: readonly LightKey[] | undefined; frame
           }}
         />
       ) : null}
+      {l.stripes && l.stripes.alpha > 0.001 ? (
+        <AbsoluteFill
+          style={{
+            background: `repeating-linear-gradient(${90 + l.stripes.angle}deg, rgba(20,16,30,0) 0px, rgba(20,16,30,0) ${(l.stripes.period * 52).toFixed(2)}%, rgba(20,16,30,${l.stripes.alpha.toFixed(3)}) ${(l.stripes.period * 62).toFixed(2)}%, rgba(20,16,30,${l.stripes.alpha.toFixed(3)}) ${(l.stripes.period * 100).toFixed(2)}%)`,
+            mixBlendMode: "multiply",
+          }}
+        />
+      ) : null}
       {l.vignette > 0.001 ? <AbsoluteFill style={{ background: `radial-gradient(ellipse at center, rgba(0,0,0,0) 52%, rgba(0,0,0,${l.vignette.toFixed(3)}) 100%)` }} /> : null}
     </>
   );

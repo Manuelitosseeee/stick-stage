@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "id": "jonah",
+  "displayName": "Jonah",
+  "aspect": "16:9",
+  "proportions": {
+    "height": 1.0,
+    "headRadius": 0.155,
+    "neck": 0.016,
+    "torso": 0.29,
+    "upperArm": 0.15,
+    "forearm": 0.14,
+    "thigh": 0.17,
+    "shin": 0.17
+  },
+  "style": {
+    "stroke": "#1b1b1f",
+    "strokeWidth": 12,
+    "headFill": "#f6e3cf",
+    "torso": { "style": "bean", "fill": "#6d8f7c", "width": 0.16 },
+    "limbCurve": 0.26,
+    "hands": "nub",
+    "feet": "oval",
+    "footFill": "#2a2a30"
+  },
+  "face": {
+    "eyes": "dot",
+    "brows": true,
+    "mouthSet": "default",
+    "offsetX": 0.12,
+    "eyeSpacing": 0.42,
+    "eyeY": -0.02,
+    "mouthY": 0.4
+  },
+  "accessories": [
+    { "slot": "hair", "id": "crop-01", "color": "#5a3b26" },
+    { "slot": "body", "id": "cardigan-01", "color": "#b47a45" },
+    { "slot": "neck", "id": "lanyard-01", "color": "#2f5fa8" }
+  ],
+  "energy": 0.55,
+  "voice": { "say": "Daniel" }
+}

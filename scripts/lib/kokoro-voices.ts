@@ -13,6 +13,7 @@ export const KOKORO_VOICES: Readonly<Record<string, string>> = {
   lila: "af_bella",
   nell: "bf_emma",
   reed: "am_adam",
+  jonah: "am_michael",
   pip: "af_sarah",
   moss: "bm_george",
   theo: "am_liam",

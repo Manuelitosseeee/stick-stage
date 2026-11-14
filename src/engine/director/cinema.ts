@@ -29,6 +29,8 @@ export type LightLook = {
   vignette: number;
   /** A soft pool of key light on screen (fractions of the frame) lifting that side; the rest falls off. */
   key?: { x: number; y: number; alpha: number };
+  /** Venetian-blind shadows across the frame: band darkness, tilt in degrees, band period (fraction of H). */
+  stripes?: { alpha: number; angle: number; period: number };
 };
 
 export const LIGHT_LOOKS: Record<LightMood, LightLook> = {
@@ -43,6 +45,8 @@ export const LIGHT_LOOKS: Record<LightMood, LightLook> = {
   /** Hard drama: a warm practical key from frame left, deep falloff, crushed corners. */
   lowkey: { tint: [255, 186, 124], tintAlpha: 0.28, saturate: 0.7, brightness: 0.68, contrast: 1.3, vignette: 0.85, key: { x: 0.3, y: 0.32, alpha: 0.48 } },
   /** Grey daylight through a window on frame right: cool, contrasty, faces half lit. */
+  /** Afternoon through venetian blinds (a glass office): warm, striped, faces cut by shadow. */
+  blinds: { tint: [255, 226, 180], tintAlpha: 0.16, saturate: 0.85, brightness: 0.88, contrast: 1.18, vignette: 0.55, key: { x: 0.78, y: 0.3, alpha: 0.3 }, stripes: { alpha: 0.13, angle: -14, period: 0.05 } },
   window: { tint: [150, 184, 240], tintAlpha: 0.32, saturate: 0.6, brightness: 0.8, contrast: 1.24, vignette: 0.7, key: { x: 0.74, y: 0.28, alpha: 0.42 } },
 };
 
@@ -68,6 +72,9 @@ const blendLook = (a: LightLook, b: LightLook, u: number): LightLook => {
     // A key fades in or out where it is; between two keys it slides across.
     ...(a.key || b.key
       ? { key: { x: m((a.key ?? b.key)!.x, (b.key ?? a.key)!.x), y: m((a.key ?? b.key)!.y, (b.key ?? a.key)!.y), alpha: m(a.key?.alpha ?? 0, b.key?.alpha ?? 0) } }
+      : {}),
+    ...(a.stripes || b.stripes
+      ? { stripes: { alpha: m(a.stripes?.alpha ?? 0, b.stripes?.alpha ?? 0), angle: (b.stripes ?? a.stripes)!.angle, period: (b.stripes ?? a.stripes)!.period } }
       : {}),
   };
 };

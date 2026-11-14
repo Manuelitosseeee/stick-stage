@@ -2,7 +2,7 @@ import { z } from "zod";
 import { AnchorSchema } from "./anchor";
 
 /** Drama cue fields (format plugins F2). Their compile and look tables are in `cinema.ts`. */
-export const LIGHT_MOODS = ["neutral", "day", "fluorescent", "dusk", "night", "tense", "memory", "glow", "lowkey", "window"] as const;
+export const LIGHT_MOODS = ["neutral", "day", "fluorescent", "dusk", "night", "tense", "memory", "glow", "lowkey", "window", "blinds"] as const;
 export type LightMood = (typeof LIGHT_MOODS)[number];
 
 const at = AnchorSchema.optional();

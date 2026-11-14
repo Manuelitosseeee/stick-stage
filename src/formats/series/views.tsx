@@ -3,6 +3,7 @@ import { AbsoluteFill, Easing, interpolate } from "remotion";
 import type { OverlayView, OverlayViews } from "../../engine/remotion";
 import type { Insert } from "./schema";
 import { typedAt } from "./typing";
+import { CountdownCard, Panels, TitleCard } from "./cards";
 
 /** Frame-pure ramp: 0 → 1 over `[a, b]`, clamped. */
 const ramp = (f: number, a: number, b: number, ease = Easing.out(Easing.cubic)) => interpolate(f, [a, b], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: ease });
@@ -20,6 +21,7 @@ const SCREEN: Record<Insert["device"], { w: number; h: number; bezel: number; ra
   laptop: { w: 0.52, h: 0.56, bezel: 0.016, radius: 0.018, tilt: -7 },
   monitor: { w: 0.54, h: 0.58, bezel: 0.012, radius: 0.008, tilt: 6 },
   phone: { w: 0.3, h: 0.84, bezel: 0.014, radius: 0.045, tilt: -4 },
+  tv: { w: 0.66, h: 0.66, bezel: 0.01, radius: 0.006, tilt: 0 },
 };
 
 /**
@@ -53,8 +55,9 @@ const ScreenInsert: OverlayView = ({ frame, durationInFrames, fps, width: W, fon
       <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", perspective: W * 1.2 }}>
         <div style={{ position: "relative", transform: `translate(${sway.x}px, ${sway.y - lift}px) scale(${zoom}) rotateY(${dev.tilt}deg) rotateX(3deg) rotateZ(${sway.r}deg)` }}>
           <div style={{ width: sw + 2 * bez, height: sh + 2 * bez, padding: bez, background: "#15181e", borderRadius: u * dev.radius, boxShadow: "0 40px 90px rgba(0,0,0,0.65)" }}>
-            <div style={{ position: "relative", width: sw, height: sh, background: "#11151c", borderRadius: u * dev.radius * 0.6, overflow: "hidden" }}>
-              <div style={{ height: fs * 2.1, background: "#1b2330", display: "flex", alignItems: "center", padding: `0 ${fs}px`, gap: fs * 0.6, color: INK, fontSize: fs * 0.9, fontWeight: 700, letterSpacing: 0.5 }}>
+            <div style={{ position: "relative", width: sw, height: sh, background: "#11151c", borderRadius: u * dev.radius * 0.6, overflow: "hidden", fontFamily: p.mono ? "Menlo, Consolas, monospace" : undefined }}>
+              {p.device === "tv" ? <TvVideo p={p} frame={frame} sw={sw} sh={sh} /> : null}
+              <div style={{ height: fs * 2.1, background: "#1b2330", display: p.device === "tv" ? "none" : "flex", alignItems: "center", padding: `0 ${fs}px`, gap: fs * 0.6, color: INK, fontSize: fs * 0.9, fontWeight: 700, letterSpacing: 0.5 }}>
                 <div style={{ width: fs * 0.7, height: fs * 0.7, borderRadius: "50%", background: ACCENT }} />
                 {p.app}
               </div>
@@ -103,10 +106,31 @@ const Body: React.FC<{ p: InsertProps; frame: number; fps: number; fs: number }>
   );
 };
 
+/**
+ * A recorded video on a wall screen: a soft, slowly breathing figure (an off-screen speaker never
+ * gets a drawn face) and a lower third with `heading` (who) and `body` (the caption line).
+ */
+const TvVideo: React.FC<{ p: InsertProps; frame: number; sw: number; sh: number }> = ({ p, frame, sw, sh }) => {
+  const breath = 1 + 0.01 * Math.sin(frame / 18);
+  return (
+    <div style={{ position: "absolute", inset: 0, zIndex: 1, background: "linear-gradient(160deg, #3a4a66 0%, #1d2638 70%)" }}>
+      <div style={{ position: "absolute", left: "50%", top: "22%", transform: `translateX(-50%) scale(${breath})`, filter: `blur(${sh * 0.012}px)` }}>
+        <div style={{ width: sh * 0.26, height: sh * 0.26, borderRadius: "50%", background: "#c9b9a8", margin: "0 auto" }} />
+        <div style={{ width: sh * 0.62, height: sh * 0.5, borderRadius: `${sh * 0.2}px ${sh * 0.2}px 0 0`, background: "#26324a", marginTop: sh * 0.02 }} />
+      </div>
+      <div style={{ position: "absolute", left: sw * 0.05, bottom: sh * 0.08, background: "rgba(10,14,22,0.82)", padding: `${sh * 0.02}px ${sw * 0.02}px`, borderLeft: `${sw * 0.006}px solid ${ACCENT}` }}>
+        {p.heading ? <div style={{ color: INK, fontWeight: 700, fontSize: sh * 0.05 }}>{p.heading}</div> : null}
+        {p.body ? <div style={{ color: MUTED, fontSize: sh * 0.036, marginTop: sh * 0.006 }}>{p.body}</div> : null}
+      </div>
+    </div>
+  );
+};
+
 /** What the screen stands on or is held by. */
 const DeviceBase: React.FC<{ device: Insert["device"]; sw: number; sh: number; u: number }> = ({ device, sw, sh, u }) => {
   if (device === "laptop")
     return <div style={{ width: sw * 1.12, marginLeft: -sw * 0.06, height: sh * 0.07, background: "linear-gradient(#2a2f38, #1a1d23)", clipPath: "polygon(4% 0, 96% 0, 100% 100%, 0 100%)", borderRadius: `0 0 ${u * 0.01}px ${u * 0.01}px` }} />;
+  if (device === "tv") return null;
   if (device === "monitor")
     return (
       <>
@@ -183,4 +207,4 @@ const NameCard: OverlayView = ({ frame, durationInFrames, width: W, height: H, t
   );
 };
 
-export const seriesViews: OverlayViews = { "series/name": NameCard, "series/insert": ScreenInsert, "series/countdown": Countdown, "series/previously": Previously, "series/title": Title };
+export const seriesViews: OverlayViews = { "series/countdown-card": CountdownCard, "series/titlecard": TitleCard, "series/panels": Panels, "series/name": NameCard, "series/insert": ScreenInsert, "series/countdown": Countdown, "series/previously": Previously, "series/title": Title };

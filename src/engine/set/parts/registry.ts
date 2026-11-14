@@ -1,3 +1,4 @@
+import { CoffeeMachine, SeatedCrowd } from "./workplace";
 import { CityAerial } from "./aerial";
 import type { SetDef } from "../schema";
 import { Floor, PlainWall, Wall } from "./room";
@@ -60,6 +61,8 @@ export const PART_INFO: Record<string, PartInfo> = {
   sidewalk: { draw: Sidewalk, kits: ["street"], backdrop: true },
   shopfront: { draw: Shopfront, kits: ["street"] },
   "city-aerial": { draw: CityAerial, kits: ["street"], backdrop: true },
+  "coffee-machine": { draw: CoffeeMachine, kits: ["office", "interior"] },
+  "seated-crowd": { draw: SeatedCrowd, kits: ["office"] },
   hydrant: { draw: Hydrant, kits: ["street"] },
   curtain: { draw: Curtain, kits: ["plain"], backdrop: true },
   counter: { draw: Counter, kits: ["interior"] },

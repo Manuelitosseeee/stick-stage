@@ -173,7 +173,7 @@
   "check": "5467eed9bc39b1a1"
  },
  "serieslab": {
-  "program": "20c352a48bdf5a42",
+  "program": "5e3c469839d404a4",
   "warnings": "4f53cda18c2baa0c",
   "check": "e0ee8ffe9efefbd1"
  },
@@ -221,6 +221,11 @@
   "program": "f8141bc2d08f9921",
   "warnings": "4f53cda18c2baa0c",
   "check": "85243ecbd14aae63"
+ },
+ "the-list-s01e01": {
+  "program": "ffff483c4e224287",
+  "warnings": "4f53cda18c2baa0c",
+  "check": "6a2b8703ba9830c5"
  },
  "thoughtlab": {
   "program": "21d870c54a341750",

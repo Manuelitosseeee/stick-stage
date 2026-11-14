@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "brightwell-allhands",
+  "aspect": "16:9",
+  "kit": "office",
+  "palette": "mint",
+  "description": "A company all-hands room: a big screen on the far wall, seated extras from behind, standing room at the back on the left and by the screen on the right.",
+  "tags": ["widescreen", "office", "meeting", "all-hands", "company", "announcement", "crowd", "drama"],
+  "groundY": 900,
+  "figureHeightPx": 620,
+  "layers": [
+    { "part": "wall", "pattern": "stripes" },
+    { "part": "floor" },
+    { "part": "whiteboard", "x": 0.62, "y": 0.08, "size": 1.35 },
+    { "part": "window", "x": 0.95, "y": 0.14, "size": 0.7, "variant": "blinds" },
+    { "part": "seated-crowd", "x": 0.6, "size": 1.0, "seed": "allhands" }
+  ],
+  "marks": { "left": 0.13, "center": 0.27, "right": 0.88 }
+}

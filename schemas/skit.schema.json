@@ -693,7 +693,8 @@
         "memory",
         "glow",
         "lowkey",
-        "window"
+        "window",
+        "blinds"
       ]
     },
     "speechMotion": {
@@ -5736,7 +5737,8 @@
                   "memory",
                   "glow",
                   "lowkey",
-                  "window"
+                  "window",
+                  "blinds"
                 ]
               },
               "at": {
@@ -6508,7 +6510,8 @@
               "memory",
               "glow",
               "lowkey",
-              "window"
+              "window",
+              "blinds"
             ]
           },
           "beats": {
@@ -9037,7 +9040,8 @@
                         "memory",
                         "glow",
                         "lowkey",
-                        "window"
+                        "window",
+                        "blinds"
                       ]
                     },
                     "at": {

@@ -606,6 +606,40 @@
         "snap",
         "comedy"
       ]
+    },
+    {
+      "id": "clarity-chime",
+      "file": "sfx/clarity-chime.wav",
+      "durationMs": 900,
+      "gain": 0.6,
+      "loudnessDb": -11.2,
+      "peakDb": -1,
+      "truePeakDb": -1,
+      "license": "CC0-1.0",
+      "source": "synthesized in code by scripts/sfx-gen.ts (StickStage, original)",
+      "tags": [
+        "notification",
+        "app",
+        "chime",
+        "drama"
+      ]
+    },
+    {
+      "id": "sting",
+      "file": "sfx/sting.wav",
+      "durationMs": 2200,
+      "gain": 0.9,
+      "loudnessDb": -10.1,
+      "peakDb": -1.4,
+      "truePeakDb": -1,
+      "license": "CC0-1.0",
+      "source": "synthesized in code by scripts/sfx-gen.ts (StickStage, original)",
+      "tags": [
+        "cliffhanger",
+        "hit",
+        "drama",
+        "end"
+      ]
     }
   ]
 }

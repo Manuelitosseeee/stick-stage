@@ -76,13 +76,16 @@ export const solveShots = (
     }
     return { ...best!, note: best!.framing === c.framing ? "" : ` (${best!.framing}: face wouldn't fit ${c.framing})` };
   };
-  const banded = (cam: Camera, actors: readonly StageActor[]) => (pictureHeight < height ? letterboxShot(cam, actors, width, height, pictureHeight, set.groundY) : cam);
+  // A cast scene whose group shot has nobody on stage yet (an entrance) frames where heads will be.
+  const standing = cast.length ? set.groundY - set.figureHeightPx * 1.05 : undefined;
+  const banded = (cam: Camera, actors: readonly StageActor[] | "face") =>
+    pictureHeight >= height ? cam : actors === "face" ? letterboxShot(cam, [], width, height, pictureHeight, set.groundY) : letterboxShot(cam, actors, width, height, pictureHeight, set.groundY, standing);
   const shots = plan.cuts.map((c, i) => {
     const next = plan.cuts[i + 1]?.frame ?? Infinity;
     const end = Number.isFinite(next) ? next : (durationInFrames ?? Math.max(c.frame + 1, ...cast.flatMap((x) => x.moveKeys.map((k) => k.frame + k.durationFrames))));
     if (c.on) {
       const f = faceCamera(c, end);
-      return { frame: c.frame, framing: f.framing, on: c.on, ...(c.over ? { over: c.over } : {}), reason: c.reason + f.note, camera: banded(f.camera, []) };
+      return { frame: c.frame, framing: f.framing, on: c.on, ...(c.over ? { over: c.over } : {}), reason: c.reason + f.note, camera: banded(f.camera, "face") };
     }
     const group = c.framing === "two" ? groupActors(c.frame, end) : actorsAt(c.frame);
     const camera = frameShot({ framing: c.framing, on: c.on }, group, width, height, set.groundY, c.framing === "two" ? keepInFrame(c.frame, end) : []);
@@ -104,11 +107,11 @@ export const pictureHeightOf = (tl: Pick<Timeline, "width" | "height" | "letterb
  * under the top bar: a knees-up two-shot, the way a scope frame cuts it. Every shot is then
  * clamped to the picture band, so the bars may cover stage past the set's top and bottom edges.
  */
-export const letterboxShot = (cam: Camera, actors: readonly StageActor[], width: number, height: number, pictureHeight: number, groundY: number): Camera => {
+export const letterboxShot = (cam: Camera, actors: readonly StageActor[], width: number, height: number, pictureHeight: number, groundY: number, standingTop?: number): Camera => {
   const s = Math.max(1, cam.scale);
   let cy = cam.cy;
-  if (actors.length) {
-    const top = Math.min(...actors.map((a) => { const h = headInStage(a, width, groundY); return h.head.y - 1.45 * h.R; }));
+  const top = actors.length ? Math.min(...actors.map((a) => { const h = headInStage(a, width, groundY); return h.head.y - 1.45 * h.R; })) : standingTop;
+  if (top !== undefined) {
     const bandTop = (height - pictureHeight) / 2;
     // Screen y of `top` = H/2 + s·(top − cy) = bandTop + 4% of the band.
     cy = top - (bandTop + 0.04 * pictureHeight - height / 2) / s;

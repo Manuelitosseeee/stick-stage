@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "city-dusk-brightwell",
+  "aspect": "16:9",
+  "kit": "street",
+  "palette": "city-dusk",
+  "description": "The Brightwell tower at dusk from above: low sun, hazy skyline, lit windows. Establishing shot, no cast.",
+  "tags": ["widescreen", "city", "exterior", "establishing", "b-roll", "office", "dusk", "evening", "aerial"],
+  "groundY": 1000,
+  "figureHeightPx": 620,
+  "layers": [{ "part": "city-aerial", "x": 0.5, "text": "BRIGHTWELL" }],
+  "marks": { "left": 0.3, "center": 0.5, "right": 0.7 }
+}

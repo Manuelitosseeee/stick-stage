@@ -54,6 +54,42 @@
       "ducked": 0.07,
       "license": "CC0-1.0",
       "source": "synthesized in code by scripts/music-gen.ts (StickStage, original)"
+    },
+    {
+      "id": "theme",
+      "file": "music/theme.wav",
+      "durationMs": 10667,
+      "gain": 0.22,
+      "ducked": 0.08,
+      "license": "CC0-1.0",
+      "source": "synthesized in code by scripts/music-gen.ts (StickStage, original)"
+    },
+    {
+      "id": "tension",
+      "file": "music/tension.wav",
+      "durationMs": 7500,
+      "gain": 0.24,
+      "ducked": 0.1,
+      "license": "CC0-1.0",
+      "source": "synthesized in code by scripts/music-gen.ts (StickStage, original)"
+    },
+    {
+      "id": "warm",
+      "file": "music/warm.wav",
+      "durationMs": 11429,
+      "gain": 0.18,
+      "ducked": 0.06,
+      "license": "CC0-1.0",
+      "source": "synthesized in code by scripts/music-gen.ts (StickStage, original)"
+    },
+    {
+      "id": "tick",
+      "file": "music/tick.wav",
+      "durationMs": 12000,
+      "gain": 0.3,
+      "ducked": 0.16,
+      "license": "CC0-1.0",
+      "source": "synthesized in code by scripts/music-gen.ts (StickStage, original)"
     }
   ]
 }

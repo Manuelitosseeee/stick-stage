@@ -21,6 +21,10 @@ const checks = (doc: SkitDoc, ext: Series | undefined): Diagnostic[] => {
   ext.inserts.forEach((x, i) => needBeat(x.beat, `extensions.series.inserts[${i}].beat`));
   if (ext.countdown) needBeat(ext.countdown.beat, "extensions.series.countdown.beat");
   ext.names.forEach((x, i) => needBeat(x.beat, `extensions.series.names[${i}].beat`));
+  ext.titles.forEach((x, i) => needBeat(x.beat, `extensions.series.titles[${i}].beat`));
+  if (ext.titleScene && !(doc.scenes ?? []).some((s) => s.id === ext.titleScene))
+    out.push({ level: "error", code: "series-title-scene", path: "extensions.series.titleScene", message: `no scene "${ext.titleScene}"`, expected: (doc.scenes ?? []).map((s) => s.id).join(", ") });
+  ext.panels.forEach((x, i) => needBeat(x.beat, `extensions.series.panels[${i}].beat`));
   if (ext.previously) {
     const ids = (doc.scenes ?? []).map((s) => s.id);
     if (!doc.scenes) out.push({ level: "error", code: "series-previously", path: "extensions.series.previously", message: `a recap needs "scenes" (the recap scenes, then the episode)` });
@@ -57,19 +61,22 @@ const finish = (program: Program, doc: SkitDoc, ext: Series | undefined): Progra
   };
   for (const { beat, atMs, durationMs, ...screen } of ext.inserts) place(beat, atMs, durationMs, "series/insert", { ...screen, toastFrames: msToFrame(screen.toastMs, fps), staggerFrames: msToFrame(screen.staggerMs, fps) });
   for (const { beat, atMs, durationMs, name, role } of ext.names) place(beat, atMs, durationMs, "series/name", { name, role: role ?? "" });
+  for (const { beat, atMs, durationMs, text } of ext.titles) place(beat, atMs, durationMs, "series/titlecard", { text });
+  for (const { beat, atMs, durationMs, onMs, xs } of ext.panels) place(beat, atMs, durationMs, "series/panels", { onFrames: onMs.map((m) => msToFrame(m, fps)), xs: xs ?? onMs.map((_, i) => 0.92 - i * 0.2) });
   if (ext.countdown) {
-    const { beat, atMs, durationMs, value, label } = ext.countdown;
-    place(beat, atMs, durationMs, "series/countdown", { value, label });
+    const { beat, atMs, durationMs, value, label, style } = ext.countdown;
+    place(beat, atMs, durationMs, style === "card" ? "series/countdown-card" : "series/countdown", { value, label });
   }
   const recap = ext.previously ? ext.previously.scenes.length : 0;
   for (let s = 0; s < recap; s++) {
     add[s]!.lights.push({ frame: 0, mood: "memory", durationFrames: 0 });
     add[s]!.overlays.push({ view: "series/previously", from: 0, to: program.scenes[s]!.timeline.durationInFrames, props: { label: ext.previously!.label ?? `Previously on ${ext.show}`, first: s === 0 } });
   }
-  const opener = program.scenes[recap];
+  const at = ext.titleScene ? program.scenes.findIndex((sc) => sc.id === ext.titleScene) : recap;
+  const opener = program.scenes[at];
   if (opener) {
     const tag = `S${ext.season} · E${ext.episode}`;
-    add[recap]!.overlays.push({ view: "series/title", from: 0, to: Math.min(opener.timeline.durationInFrames, msToFrame(TITLE_MS, fps)), props: { show: ext.show, tag, title: ext.title ?? "" } });
+    add[at]!.overlays.push({ view: "series/title", from: 0, to: Math.min(opener.timeline.durationInFrames, msToFrame(TITLE_MS, fps)), props: { show: ext.show, tag, title: ext.title ?? "" } });
   }
   return {
     ...program,
