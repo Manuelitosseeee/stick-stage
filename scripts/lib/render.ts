@@ -4,6 +4,7 @@ import { needsPrep, prepSkit as prepIn, remotionFfmpeg, rhubarb, wavProbe } from
 import { DOCTOR_HINT, rhubarbStatus } from "./doctor";
 import { prepSkit } from "./prep";
 import { BACKEND, ROOT, WS } from "./tools";
+import { defaultRenderOut } from "./episodePath";
 
 /** Prep the voice / clips if there are any (cached). Returns warnings. */
 export const prepIfVoiced = (id: string, log: (s: string) => void = console.log): string[] => {
@@ -28,7 +29,7 @@ export const prepLocal = (id: string, log: (s: string) => void = console.log) =>
 export type RenderOptions = { debug?: boolean; frames?: [number, number]; out?: string; quiet?: boolean; lang?: string; quality?: "draft" };
 
 export const renderSkitMp4 = async (id: string, o: RenderOptions = {}): Promise<string> => {
-  const out = path.resolve(o.out ?? path.join(ROOT, "out", `${id}${o.debug ? "-debug" : ""}.mp4`));
+  const out = path.resolve(o.out ?? defaultRenderOut(ROOT, id, { debug: o.debug, partial: !!o.frames }));
   let last = -1;
   await BACKEND.renderSkit(id, out, {
     debug: o.debug,

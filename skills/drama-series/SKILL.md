@@ -139,7 +139,7 @@ once per episode near the end.
 ```
 pnpm compile <id>                              # fields, shots and why
 pnpm voice:tts <id> --tts=chatterbox           # local, free; ~10 s per line on the CPU
-pnpm render <id>                               # out/<id>.mp4
+pnpm render <id>                               # out/episodes/<show>/s01e01-<title>.mp4
 ```
 No Gemini or other paid TTS unless the owner says so. Clear old `voice/*.wav` when you rewrite
 lines (ids change). Watch the render, not stills. Then run the stranger test on the video: mute

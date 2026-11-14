@@ -3,6 +3,8 @@
  *   --post: refuse a science skit the owner hasn't approved (or that changed since).
  *   prepare (voice → mouths + word timings, cached) → compile (diagnostics) → render MP4.
  *   Default output: out/<skitId>.mp4 (`--debug` burns in beat/shot labels: out/<skitId>-debug.mp4).
+ *   A series episode (`format: "series"`) goes to out/episodes/<show>/s01e01-<title>.mp4 instead
+ *   (a `--frames` range still goes to out/<skitId>.mp4, so it never overwrites the episode).
  * Anything that isn't a skit id is passed through to `remotion render` (labs):
  *   pnpm render TalkLabClean out/TalkLabClean.mp4
  */

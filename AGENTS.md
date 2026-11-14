@@ -20,7 +20,7 @@ Comedy-skit and science-short engine on Remotion. Open source (MIT); Tamtree use
 - `pnpm still <Comp> out/x.png --frame=N`: single still (layout checks only)
 - `pnpm sheet <Comp> <from> <to> <step> [--cols=6] [--scale=0.25]`: contact sheet PNG in `out/`
 - `pnpm story prompt|draft|assets|prop|promote`: story episodes (shape cast): writer prompt, reply → skit, missing-asset report, draw a prop, promote a prop (`docs/stories.md`)
-- `pnpm render <skitId> [out.mp4] [--debug] [--frames=a-b]`: prep → compile → `out/<skitId>.mp4` for `public/skits/<id>/skit.json`
+- `pnpm render <skitId> [out.mp4] [--debug] [--frames=a-b]`: prep → compile → `out/<skitId>.mp4` for `public/skits/<id>/skit.json`; a series episode (`format: "series"`) goes to `out/episodes/<show>/s01e01-<title>.mp4` (a `--frames` range still goes to `out/<skitId>.mp4`)
 - `pnpm render <Comp> out/x.mp4 [--frames=a-b]`: any other composition (labs) passes through to `remotion render`. **Motion is reviewed as video, not stills.**
 - `pnpm compile <skitId>`: validate a skit, print diagnostics or the director's choices (beats, cuts and why, punch-ins, SFX), write `generated/timeline.json`
 - `pnpm sfx`: regenerate the synthesized SFX library (`public/sfx/`, `src/data/sfx.json`); `pnpm render SfxLab out/SfxLab.mp4` plays them all
