@@ -11,7 +11,17 @@ const at = AnchorSchema.optional();
 export const CinemaBeatFields = {
   /** A slow push-in from `at` over `durationMs` (default: to the beat's end). About `on`'s head, else the shot's center. Ends at the next cut. */
   push: z
-    .strictObject({ at, on: z.string().min(1).optional(), factor: z.number().min(1.02).max(1.8).default(1.15), durationMs: z.number().min(300).max(20000).optional() })
+    .strictObject({
+      at,
+      on: z.string().min(1).optional(),
+      /** Zoom over the move: above 1 pushes in, below 1 pulls back (never wider than the full frame). */
+      factor: z.number().min(0.4).max(2.5).default(1.15),
+      durationMs: z.number().min(300).max(20000).optional(),
+      /** Drift sideways while pushing (a dolly): fraction of the frame width, + is right. With `factor: 1`, a pure pan. */
+      pan: z.number().min(-0.5).max(0.5).optional(),
+      /** Drift up (+) or down (−) while pushing (a crane): fraction of the frame height. */
+      rise: z.number().min(-0.5).max(0.5).optional(),
+    })
     .optional(),
   /** Change the lighting mood from `at`, crossfading over `fadeMs`. Holds into later scenes until a scene sets its own. */
   light: z.strictObject({ mood: z.enum(LIGHT_MOODS), at, fadeMs: z.number().min(0).max(5000).default(600) }).optional(),
@@ -39,4 +49,6 @@ export const FrameOverlayFields = {
     .optional(),
   /** Black bars to this picture aspect (2.39 = scope). The camera keeps heads inside the picture band. */
   letterbox: z.number().min(1.5).max(3).optional(),
+  /** A long lens: in face and over-the-shoulder shots the set behind the cast goes soft. */
+  depthOfField: z.boolean().optional(),
 };

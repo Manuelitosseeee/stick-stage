@@ -77,3 +77,18 @@ describe("low-key moods", () => {
     expect(lightAt([{ frame: 0, mood: "day", durationFrames: 0 }], 5).key).toBeUndefined();
   });
 });
+
+describe("camera moves and lens", () => {
+  it("drifts a push sideways and up, and pulls back", () => {
+    const tl = compile(withBeat(1, { shot: { framing: "wide" }, push: { factor: 1.2, pan: 0.05, rise: 0.1 } })).program.scenes[0]!.timeline;
+    const p = tl.pushes![0]!;
+    expect(p.panX).toBeCloseTo(0.05 * tl.width);
+    expect(p.panY).toBeCloseTo(0.1 * tl.height);
+    const back = compile(withBeat(1, { shot: { framing: "close", on: "lila" }, push: { on: "lila", factor: 0.5 } })).program.scenes[0]!.timeline;
+    expect(back.pushes![0]!.factor).toBe(0.5);
+  });
+  it("records depth of field only when asked", () => {
+    expect(compile(base).program.scenes[0]!.timeline.depthOfField).toBeUndefined();
+    expect(compile({ ...base, overlay: { subtitles: true, depthOfField: true } }).program.scenes[0]!.timeline.depthOfField).toBe(true);
+  });
+});

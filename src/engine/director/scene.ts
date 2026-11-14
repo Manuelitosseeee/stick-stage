@@ -10,7 +10,7 @@ import { cardLayout } from "../text/layout";
 import type { PreparedLine, PreparedVoice } from "../voice/schema";
 import { fontFor } from "../text/fonts";
 import { DEFAULT_SAFE_AREA, pictureHeightOf, solveShots } from "./camera";
-import { cinemaEvents, cinemaTimelineFields, otsChecks } from "./cinema";
+import { cinemaEvents, cinemaTimelineFields, frameTimelineFields, otsChecks } from "./cinema";
 import { SkitError, unknownId, type Diagnostic } from "./diagnostics";
 import { expandBeatGags, GAGS, type GagDef } from "./gags";
 import { anchorFrame, layoutBeats, msToFrame, reactorFor, type LaidBeat } from "./layout";
@@ -253,7 +253,7 @@ export const compileScene = (skitIn: Skit, input: CompileInput): { timeline: Tim
   if (order(0) !== order(durationInFrames))
     diags.push({ level: "warning", code: "screen-direction", path: "beats", message: "a slideTo swaps the characters' sides; screen direction breaks across cuts" });
 
-  const cine = cinemaEvents(layout.beats, skit.light, { cast, lib: input.lib, set, shots, fps, width, durationInFrames }, diags);
+  const cine = cinemaEvents(layout.beats, skit.light, { cast, lib: input.lib, set, shots, fps, width, height, durationInFrames }, diags);
   const card = cardEvent(skit, layout.beats, safeArea, durationInFrames, diags);
   const verdict = verdictEvent(skit, layout.beats, fps, durationInFrames, diags);
   const topCard = verdictTopCard(skit, diags);
@@ -305,8 +305,7 @@ export const compileScene = (skitIn: Skit, input: CompileInput): { timeline: Tim
     pages: skit.overlay.subtitles ? captionPages : [],
     // Subtitles off (key-phrase cards on screen): the full captions still go to the `.srt`.
     ...(skit.overlay.subtitles ? {} : { srtPages: captionPages }),
-    ...(skit.overlay.captions ? { captionSpot: skit.overlay.captions } : {}),
-    ...(skit.overlay.letterbox ? { letterbox: skit.overlay.letterbox } : {}),
+    ...frameTimelineFields(skit.overlay),
     ...(skit.narrator ? { narratorCaption: skit.narrator.captionStyle } : {}),
     ...(figs.tracks.length ? { figures: figs.tracks } : {}),
     ...(figs.credits.length ? { credits: figs.credits.map((c) => ({ ...c, to: Math.min(c.to, durationInFrames) })) } : {}),

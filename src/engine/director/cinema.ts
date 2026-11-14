@@ -46,7 +46,8 @@ export const LIGHT_LOOKS: Record<LightMood, LightLook> = {
   window: { tint: [176, 200, 236], tintAlpha: 0.22, saturate: 0.68, brightness: 0.82, contrast: 1.22, vignette: 0.66, key: { x: 0.74, y: 0.28, alpha: 0.36 } },
 };
 
-export type PushKey = { frame: number; durationFrames: number; factor: number; cx: number; cy: number };
+/** `panX` / `panY`: stage px the view centre drifts over the push (absent: none). */
+export type PushKey = { frame: number; durationFrames: number; factor: number; cx: number; cy: number; panX?: number; panY?: number };
 export type LightKey = { frame: number; mood: LightMood; durationFrames: number };
 export type BlackEvent = { from: number; to: number; fadeFrames: number };
 /** A scene-local score cue; `compileSkit` lifts them into `Program.score`. */
@@ -96,8 +97,11 @@ export const pushCamera = (pushes: readonly PushKey[], shotFrame: number, frame:
   let p: PushKey | undefined;
   for (const k of pushes) if (k.frame <= frame && k.frame >= shotFrame) p = k;
   if (!p) return cam;
-  const s = cam.scale * (1 + (p.factor - 1) * easeInOutSine((frame - p.frame) / Math.max(1, p.durationFrames)));
-  return clampCamera({ scale: s, cx: p.cx - (cam.scale / s) * (p.cx - cam.cx), cy: p.cy - (cam.scale / s) * (p.cy - cam.cy) }, width, height, pictureHeight);
+  const u = easeInOutSine(clamp((frame - p.frame) / Math.max(1, p.durationFrames), 0, 1));
+  const s = cam.scale * (1 + (p.factor - 1) * u);
+  const cx = p.cx - (cam.scale / s) * (p.cx - cam.cx) + (p.panX ?? 0) * u;
+  const cy = p.cy - (cam.scale / s) * (p.cy - cam.cy) - (p.panY ?? 0) * u;
+  return clampCamera({ scale: s, cx, cy }, width, height, pictureHeight);
 };
 
 export type CinemaEvents = { pushes: PushKey[]; lights: LightKey[]; blackouts: BlackEvent[]; score: SceneScoreCue[] };
@@ -106,7 +110,7 @@ export type CinemaEvents = { pushes: PushKey[]; lights: LightKey[]; blackouts: B
 export const cinemaEvents = (
   laid: readonly LaidBeat[],
   opening: LightMood | undefined,
-  ctx: { cast: readonly CastTrack[]; lib: Library; set: SetDef; shots: readonly ShotKey[]; fps: number; width: number; durationInFrames: number },
+  ctx: { cast: readonly CastTrack[]; lib: Library; set: SetDef; shots: readonly ShotKey[]; fps: number; width: number; height: number; durationInFrames: number },
   diags: Diagnostic[],
 ): CinemaEvents => {
   const { fps, width } = ctx;
@@ -131,7 +135,9 @@ export const cinemaEvents = (
           ({ x: cx, y: cy } = headInStage(actor, width, ctx.set.groundY).head);
         }
         const durationFrames = push.durationMs ? msToFrame(push.durationMs, fps) : Math.max(1, end - frame);
-        out.pushes.push({ frame, durationFrames, factor: push.factor, cx, cy });
+        // A drift is a fraction of what the shot shows, so it reads the same on a wide and a close.
+        const drift = { ...(push.pan ? { panX: (push.pan * width) / shot.camera.scale } : {}), ...(push.rise ? { panY: (push.rise * ctx.height) / shot.camera.scale } : {}) };
+        out.pushes.push({ frame, durationFrames, factor: push.factor, cx, cy, ...drift });
       }
     }
     if (light) {
@@ -237,3 +243,10 @@ export const otsChecks = (shot: { framing: string; on?: string; over?: string },
     },
   ];
 };
+
+/** The skit's film framing on each scene timeline: subtitle spot and look, letterbox, depth of field (only when set). */
+export const frameTimelineFields = (o: { captions?: { y?: number; fontSize?: number; look?: "bold" | "plain" }; letterbox?: number; depthOfField?: boolean }) => ({
+  ...(o.captions ? { captionSpot: o.captions } : {}),
+  ...(o.letterbox ? { letterbox: o.letterbox } : {}),
+  ...(o.depthOfField ? { depthOfField: true } : {}),
+});

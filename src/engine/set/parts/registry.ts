@@ -1,3 +1,4 @@
+import { CityAerial } from "./aerial";
 import type { SetDef } from "../schema";
 import { Floor, PlainWall, Wall } from "./room";
 import { Plant, PictureFrame, Shelf, Window } from "./decor";
@@ -58,6 +59,7 @@ export const PART_INFO: Record<string, PartInfo> = {
   buildings: { draw: Buildings, kits: ["street"], backdrop: true },
   sidewalk: { draw: Sidewalk, kits: ["street"], backdrop: true },
   shopfront: { draw: Shopfront, kits: ["street"] },
+  "city-aerial": { draw: CityAerial, kits: ["street"], backdrop: true },
   hydrant: { draw: Hydrant, kits: ["street"] },
   curtain: { draw: Curtain, kits: ["plain"], backdrop: true },
   counter: { draw: Counter, kits: ["interior"] },

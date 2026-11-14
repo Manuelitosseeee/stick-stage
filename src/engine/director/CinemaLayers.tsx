@@ -15,6 +15,8 @@ export type OverlayViewProps = {
   safeArea: SafeArea;
   fontFamily: string;
   titleFont: string;
+  /** The picture band (inside letterbox bars, else the whole frame), px from the top. */
+  picture: { top: number; height: number };
   props: Record<string, unknown>;
 };
 export type OverlayView = React.FC<OverlayViewProps>;

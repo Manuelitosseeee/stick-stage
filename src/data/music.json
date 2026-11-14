@@ -45,6 +45,15 @@
       "ducked": 0.08,
       "license": "CC0-1.0",
       "source": "synthesized in code by scripts/music-gen.ts (StickStage, original)"
+    },
+    {
+      "id": "calm",
+      "file": "music/calm.wav",
+      "durationMs": 13333,
+      "gain": 0.2,
+      "ducked": 0.07,
+      "license": "CC0-1.0",
+      "source": "synthesized in code by scripts/music-gen.ts (StickStage, original)"
     }
   ]
 }

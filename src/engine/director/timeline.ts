@@ -161,6 +161,8 @@ export type Timeline = {
   captionSpot?: { y?: number; fontSize?: number; look?: "bold" | "plain" };
   /** Picture aspect inside black bars (`overlay.letterbox`). */
   letterbox?: number;
+  /** Soft set behind the cast in face shots (`overlay.depthOfField`). */
+  depthOfField?: boolean;
   /** How narrator caption pages are drawn (skits with a narrator). */
   narratorCaption?: "italic" | "boxed";
   /** The style's targets, so QA checks the cut it was directed with. */

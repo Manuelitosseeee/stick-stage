@@ -62,7 +62,25 @@ Scene length 60–120 s; an episode is 4–6 scenes with a recap and a countdown
 
 ## 4. Staging
 
-**Look (whole show):** `overlay: { "letterbox": 2.39, "captions": { "look": "plain", "y": 0.936, "fontSize": 38 } }`.
+**Look (whole show):** `overlay: { "letterbox": 2.39, "depthOfField": true, "captions": { "look": "plain", "y": 0.936, "fontSize": 38 } }`.
+
+**Episode shape:** hook (recap, ≤ 15 s) → title over an establishing B-roll (an exterior with
+`calm`, 6–9 s) → interior B-roll (the empty room, a face in screen light, 3–4 s each) → the scene
+→ cliffhanger. The B-roll is the breath before the tension; the music only turns when the scene does.
+
+**B-roll and camera moves** (`push` on a silent beat):
+
+| Shot | Recipe |
+|---|---|
+| Aerial push to a building | scene with `"set": "city-dusk-aerial"`, `"cast": []`, one silent beat: `"push": { "factor": 2.3, "pan": 0.035, "rise": 0.145 }` ends on the lit window |
+| Slow dolly across a room | `"shot": { "framing": "wide" }`, `"push": { "factor": 1.1, "pan": 0.05 }` |
+| Face in screen light | `"shot": { "framing": "close", "on": "…" }`, `"push": { "factor": 1.06, "rise": 0.02 }` |
+| Creep in during an argument | two-shot, `"push": { "factor": 1.15, "pan": 0.03 }` |
+| Pull back to leave someone alone | `"shot": { "framing": "medium", "on": "…" }`, `"push": { "factor": 0.45 }` |
+
+**Screens are in the scene, never a cutaway:** an insert draws the device over the current shot
+(blurred and dimmed behind it), so give the insert's beat a shot that belongs there: the reader in
+`medium` or `close` (the screen is between them and us).
 
 **Coverage:**
 

@@ -57,13 +57,15 @@ export const Skit: React.FC<SkitProps> = ({ timeline: tl, lib, set, safeArea, fo
   const ots = shot.framing === "ots" ? { over: actors.find((a) => a.id === shot.over), on: actors.find((a) => a.id === shot.on) } : undefined;
   const staged = ots?.over ? actors.filter((a) => a !== ots.over) : actors;
   const bar = tl.letterbox ? (H - pictureHeightOf(tl)) / 2 : 0;
+  // A long lens: the tighter the face shot, the softer the room behind it.
+  const blur = tl.depthOfField && faceShot ? Math.min(H, W) * (shot.framing === "medium" ? 0.004 : 0.007) : 0;
   const direction = tl.direction ?? "ltr";
   // Credits up at once share one line (an image credit and a data source, two charts side by side).
   const credits = [...new Set((tl.credits ?? []).filter((c) => frame >= c.from && frame < c.to).map((c) => c.text))];
   return (
     <AbsoluteFill style={{ background: "#ffffff" }}>
       <LightGrade keys={tl.lights} frame={frame}>
-        <Stage set={set} actors={staged} width={W} height={H} frame={frame} camera={camera} fontFamily={titleFont} labels={tl.labels} figures={tl.figures} fps={fps} finish={finish} />
+        <Stage set={set} actors={staged} width={W} height={H} frame={frame} camera={camera} fontFamily={titleFont} labels={tl.labels} figures={tl.figures} fps={fps} finish={finish} backgroundBlur={blur} />
         {ots?.over && ots.on ? <OtsShoulder over={ots.over} on={ots.on} camera={camera} width={W} height={H} groundY={set.groundY} frame={frame} fontFamily={titleFont} /> : null}
       </LightGrade>
       {audio && tl.audio.map((a) => (
@@ -92,7 +94,7 @@ export const Skit: React.FC<SkitProps> = ({ timeline: tl, lib, set, safeArea, fo
       ))}
       {tl.verdict ? <VerdictMeter verdict={tl.verdict} frame={frame} width={W} height={H} safeArea={safeArea} fontFamily={fontFamily} /> : null}
       {bar > 0 ? <Letterbox bar={bar} /> : null}
-      <Overlays events={tl.overlays} views={views} frame={frame} fps={fps} width={W} height={H} safeArea={safeArea} fontFamily={fontFamily} titleFont={titleFont} />
+      <Overlays events={tl.overlays} views={views} frame={frame} fps={fps} width={W} height={H} safeArea={safeArea} fontFamily={fontFamily} titleFont={titleFont} picture={{ top: bar, height: H - 2 * bar }} />
       <Blackout tl={tl} frame={frame} />
       <Subtitles hidden={slamUp} {...subtitleSpec(tl.directing)} {...tl.captionSpot} pages={tl.pages} frame={frame} fps={fps} width={W} height={H} safeArea={safeArea} style={{ fontFamily }} narratorStyle={tl.narratorCaption} direction={tl.direction} />
       {tl.slams.map((s, i) => (

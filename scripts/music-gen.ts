@@ -2,13 +2,14 @@
  * Original music beds: pnpm music
  *
  * Synthesized in code (deterministic, CC0), ducked under dialog: `room` (a quiet pentatonic loop)
- * and The Catch's four act beds (`lib/music-night.ts`).
+ * The Catch's four act beds (`lib/music-night.ts`) and the drama beds (`lib/music-drama.ts`: `calm`).
  */
 import fs from "node:fs";
 import path from "node:path";
 import { MusicManifestSchema, type MusicManifest } from "../src/engine";
 import { env, mix, osc, writeWav, type Sig } from "./lib/synth";
 import { NIGHT_BEDS } from "./lib/music-night";
+import { calm } from "./lib/music-drama";
 import { ROOT } from "./lib/tools";
 
 const SOURCE = "synthesized in code by scripts/music-gen.ts (StickStage, original)";
@@ -32,6 +33,7 @@ const BEDS: { id: string; make: () => Sig; gain: number; ducked: number }[] = [
   { id: "build", make: NIGHT_BEDS.build, gain: 0.24, ducked: 0.09 },
   { id: "drop", make: NIGHT_BEDS.drop, gain: 0.3, ducked: 0.1 },
   { id: "resolve", make: NIGHT_BEDS.resolve, gain: 0.22, ducked: 0.08 },
+  { id: "calm", make: calm, gain: 0.2, ducked: 0.07 },
 ];
 
 const outDir = path.join(ROOT, "public/music");

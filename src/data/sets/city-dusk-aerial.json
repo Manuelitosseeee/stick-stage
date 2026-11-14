@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "city-dusk-aerial",
+  "aspect": "16:9",
+  "kit": "street",
+  "palette": "city-dusk",
+  "description": "A high view over a city at dusk: low sun, hazy skyline, one glass tower in the middle with a sign. For establishing shots with no cast; push in toward the lit window high on the tower.",
+  "tags": ["widescreen", "city", "exterior", "establishing", "b-roll", "office", "company", "dusk", "evening", "aerial"],
+  "groundY": 1000,
+  "figureHeightPx": 620,
+  "layers": [{ "part": "city-aerial", "x": 0.5, "text": "HALDEN" }],
+  "marks": { "left": 0.3, "center": 0.5, "right": 0.7 }
+}

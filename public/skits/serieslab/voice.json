@@ -37,11 +37,25 @@
       "durationMs": 619
     },
     {
+      "id": "a2b",
+      "speaker": "boss",
+      "text": "Go home, Reed.",
+      "audio": "voice/a2b.wav",
+      "durationMs": 1335
+    },
+    {
+      "id": "a2c",
+      "speaker": "dev",
+      "text": "I will. When it finishes.",
+      "audio": "voice/a2c.wav",
+      "durationMs": 1790
+    },
+    {
       "id": "a3",
       "speaker": "boss",
-      "text": "Tally finished the ranking.",
+      "text": "It finished.",
       "audio": "voice/a3.wav",
-      "durationMs": 1347
+      "durationMs": 1900
     },
     {
       "id": "c3",
@@ -136,9 +150,23 @@
     },
     {
       "id": "e10",
+      "speaker": "dev",
+      "text": "Does she know?",
+      "audio": "voice/e10.wav",
+      "durationMs": 669
+    },
+    {
+      "id": "e11",
+      "speaker": "boss",
+      "text": "Nobody knows. Not till Friday.",
+      "audio": "voice/e11.wav",
+      "durationMs": 2284
+    },
+    {
+      "id": "e12",
       "speaker": "boss",
       "text": "Two names, Reed. I'm sorry.",
-      "audio": "voice/e10.wav",
+      "audio": "voice/e12.wav",
       "durationMs": 2630
     }
   ]

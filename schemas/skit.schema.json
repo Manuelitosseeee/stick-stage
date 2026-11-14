@@ -616,6 +616,9 @@
           "type": "number",
           "minimum": 1.5,
           "maximum": 3
+        },
+        "depthOfField": {
+          "type": "boolean"
         }
       },
       "additionalProperties": false
@@ -5697,13 +5700,23 @@
               "factor": {
                 "default": 1.15,
                 "type": "number",
-                "minimum": 1.02,
-                "maximum": 1.8
+                "minimum": 0.4,
+                "maximum": 2.5
               },
               "durationMs": {
                 "type": "number",
                 "minimum": 300,
                 "maximum": 20000
+              },
+              "pan": {
+                "type": "number",
+                "minimum": -0.5,
+                "maximum": 0.5
+              },
+              "rise": {
+                "type": "number",
+                "minimum": -0.5,
+                "maximum": 0.5
               }
             },
             "additionalProperties": false
@@ -8988,13 +9001,23 @@
                     "factor": {
                       "default": 1.15,
                       "type": "number",
-                      "minimum": 1.02,
-                      "maximum": 1.8
+                      "minimum": 0.4,
+                      "maximum": 2.5
                     },
                     "durationMs": {
                       "type": "number",
                       "minimum": 300,
                       "maximum": 20000
+                    },
+                    "pan": {
+                      "type": "number",
+                      "minimum": -0.5,
+                      "maximum": 0.5
+                    },
+                    "rise": {
+                      "type": "number",
+                      "minimum": -0.5,
+                      "maximum": 0.5
                     }
                   },
                   "additionalProperties": false

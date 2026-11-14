@@ -93,6 +93,7 @@ import widePlain from "./sets/wide-plain.json";
 import wideLiving from "./sets/wide-living.json";
 import wideLounge from "./sets/wide-lounge.json";
 import wideOffice from "./sets/wide-office.json";
+import cityDuskAerial from "./sets/city-dusk-aerial.json";
 import widePark from "./sets/wide-park.json";
 import wideStreet from "./sets/wide-street.json";
 import wideCafe from "./sets/wide-cafe.json";
@@ -163,7 +164,7 @@ const STORY_SETS: SetDef[] = [
 
 export const sets: Record<string, SetDef> = createSets([
   plain1, living1, lounge1, office1, park1, street1, kitchen1, bedroom1, cafe1, classroom1, meeting1, living2, park2, streetNight1, beach1, stage1,
-  widePlain, wideLiving, wideLounge, wideOffice, widePark, wideStreet, wideCafe, wideClassroom,
+  widePlain, wideLiving, wideLounge, wideOffice, cityDuskAerial, widePark, wideStreet, wideCafe, wideClassroom,
   explainerPaper, explainerNight, explainerGrid, explainerDrafting, explainerDraftingIndigo,
   kitchenNight, cardVault, ledgerRoom, cafeNight, lostAndFound, evidenceBoard, bookshopMorning,
   void1, blueprint1, space1, space2, lab1,
