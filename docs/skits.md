@@ -262,9 +262,14 @@ These are optional beat fields any format can use. A skit without them compiles 
 | Field | Example | What it does |
 | --- | --- | --- |
 | `push` | `{ "on": "dev", "factor": 1.2, "durationMs": 2400 }` | A slow push-in from `at` (default: the line start) to the beat's end, or for `durationMs`. It centres on `on`'s head, else on the shot's centre, and stops at the next cut. |
-| `light` | `{ "mood": "tense", "fadeMs": 1200 }` | Crossfades the stage grade to a mood: `neutral`, `day`, `fluorescent`, `dusk`, `night`, `tense`, `memory` or `glow`. The skit's or scene's `light` sets the opening mood, and a mood carries into the next scene until that scene names its own. Captions and cards are not graded. |
+| `light` | `{ "mood": "tense", "fadeMs": 1200 }` | Crossfades the stage grade to a mood: `neutral`, `day`, `fluorescent`, `dusk`, `night`, `tense`, `memory`, `glow`, or the two hard ones, `lowkey` (warm key from frame left, deep falloff) and `window` (cool daylight from frame right). Those two add a soft pool of key light. The skit's or scene's `light` sets the opening mood, and a mood carries into the next scene until that scene names its own. Captions and cards are not graded. |
 | `black` | `true` or `{ "at": { "word": "now" }, "fadeMs": 300 }` | Cuts (or fades) to black until the beat's end. On a scene's last beat it holds through the tail. Sound and captions carry on. |
 | `score` | `{ "cue": "build", "at": { "word": "somebody" }, "fadeMs": 2000 }` | A music cue: a bed id from `music.json`, or `"stop"`. Any `score` cue switches the skit to one cued track: `music` and scene `music` become its first cues, beds crossfade over `fadeMs`, and the track ducks smoothly under every line. It isn't silenced on the punchline. |
+
+Film framing (skit `overlay`, any format):
+
+- `"letterbox": 2.39`: black bars to that picture aspect. The camera keeps shots inside the picture band, and two-shots drop to knees-up so heads clear the top bar.
+- `"captions": { "look": "plain", "y": 0.936, "fontSize": 38 }`: film subtitles (the whole line, off-white, soft shadow, no word highlight or pop). A `plain` caption isn't clamped to the social safe area, so `y` can put it on the bottom bar.
 
 Format plugins add their own views on top, for example the `series` format's screen inserts, countdown card and previously-on recap (`src/formats/series`, `extensions.series`).
 
@@ -279,7 +284,9 @@ Format plugins add their own views on top, for example the `series` format's scr
   - A strong emotion (`closeup` hint in the expression) on a silent or reaction beat shows in the two-shot first, then cuts to the face ~10 frames later and holds ≥ 1 s.
   - Budget: at most one emotion close-up per 3 s, and at least 1.5 s between punch-ins.
 - **Overrides:** `"shot": { "framing": "close", "on": "milo", "at": {…}, "punchIn": { "on": "june", "at": {…} }, "shake": { "at": {…} } }`.
-  Framings are `wide`, `two`, `medium`, `close` and `extreme`; the face framings need `on`.
+  Framings are `wide`, `two`, `medium`, `close`, `extreme` and `ots`; the face framings need `on`.
+  `ots` (over the shoulder) also needs `over`: `{ "framing": "ots", "on": "boss", "over": "dev" }` puts `boss` on the far third
+  at about a medium-close, and draws `dev` as a big, blurred, dark shoulder on the near edge (`shots/OtsShoulder.tsx`).
 
 Errors say where the problem is, what was expected, and show an example:
 

@@ -4,114 +4,184 @@
     {
       "id": "r1",
       "speaker": "boss",
-      "text": "The new system scores every team by Friday.",
+      "text": "Every team gets a score. Friday, the board sees the list.",
       "audio": "voice/r1.wav",
-      "durationMs": 2626
+      "durationMs": 3749
     },
     {
       "id": "r2",
       "speaker": "dev",
-      "text": "And nobody knows how it decides.",
+      "text": "And who decides the score?",
       "audio": "voice/r2.wav",
-      "durationMs": 1998
+      "durationMs": 1283
     },
     {
-      "id": "d1",
+      "id": "r3",
       "speaker": "boss",
-      "text": "Morning. Did the numbers come back yet?",
-      "audio": "voice/d1.wav",
-      "durationMs": 2579
+      "text": "Not us.",
+      "audio": "voice/r3.wav",
+      "durationMs": 651
     },
     {
-      "id": "d2",
+      "id": "a1",
+      "speaker": "boss",
+      "text": "You're still here.",
+      "audio": "voice/a1.wav",
+      "durationMs": 779
+    },
+    {
+      "id": "a2",
       "speaker": "dev",
-      "text": "Not yet. The system is still running.",
-      "audio": "voice/d2.wav",
-      "durationMs": 2279
+      "text": "So are you.",
+      "audio": "voice/a2.wav",
+      "durationMs": 619
     },
     {
-      "id": "d2b",
+      "id": "a3",
       "speaker": "boss",
-      "text": "The board wants a ranked list by Friday morning.",
-      "audio": "voice/d2b.wav",
-      "durationMs": 2660
+      "text": "I'm paid to be.",
+      "audio": "voice/a3.wav",
+      "durationMs": 872
     },
     {
-      "id": "d2c",
+      "id": "a4",
       "speaker": "dev",
-      "text": "Ranked by what, exactly?",
-      "audio": "voice/d2c.wav",
-      "durationMs": 1918
+      "text": "So am I. Allegedly.",
+      "audio": "voice/a4.wav",
+      "durationMs": 1673
     },
     {
-      "id": "d2d",
-      "speaker": "boss",
-      "text": "By whatever the system says. That's the point of it.",
-      "audio": "voice/d2d.wav",
-      "durationMs": 2917
-    },
-    {
-      "id": "d3",
-      "speaker": "boss",
-      "text": "Tell me the moment they land.",
-      "audio": "voice/d3.wav",
-      "durationMs": 1670
-    },
-    {
-      "id": "d5",
+      "id": "a6",
       "speaker": "dev",
-      "text": "That can't be right.",
-      "audio": "voice/d5.wav",
-      "durationMs": 1070
+      "text": "You didn't come over to say goodnight.",
+      "audio": "voice/a6.wav",
+      "durationMs": 1335
     },
     {
-      "id": "d6",
+      "id": "a7",
       "speaker": "boss",
-      "text": "It's a draft. Nobody sees it until Friday.",
-      "audio": "voice/d6.wav",
-      "durationMs": 2952
+      "text": "No.",
+      "audio": "voice/a7.wav",
+      "durationMs": 467
     },
     {
-      "id": "d7",
-      "speaker": "dev",
-      "text": "Then why is my team at the bottom of it?",
-      "audio": "voice/d7.wav",
-      "durationMs": 2066
-    },
-    {
-      "id": "d8",
+      "id": "c1",
       "speaker": "boss",
-      "text": "Because somebody has to be.",
-      "audio": "voice/d8.wav",
-      "durationMs": 1420
+      "text": "You've seen the draft.",
+      "audio": "voice/c1.wav",
+      "durationMs": 1022
     },
     {
-      "id": "d10",
-      "speaker": "dev",
-      "text": "Okay. Okay. It's only a draft.",
-      "audio": "voice/d10.wav",
-      "durationMs": 2638
-    },
-    {
-      "id": "d10b",
+      "id": "c3",
       "speaker": "dev",
       "text": "Forty-one. Out of a hundred.",
-      "audio": "voice/d10b.wav",
-      "durationMs": 1902
+      "audio": "voice/c3.wav",
+      "durationMs": 2350
     },
     {
-      "id": "d10c",
+      "id": "c4",
       "speaker": "dev",
-      "text": "Last quarter we shipped more than anyone.",
-      "audio": "voice/d10c.wav",
-      "durationMs": 2127
+      "text": "We shipped more than anyone last quarter.",
+      "audio": "voice/c4.wav",
+      "durationMs": 1743
     },
     {
-      "id": "d12",
+      "id": "c5",
+      "speaker": "boss",
+      "text": "It doesn't count shipping.",
+      "audio": "voice/c5.wav",
+      "durationMs": 1312
+    },
+    {
+      "id": "c6",
       "speaker": "dev",
-      "text": "Four o'clock. Attendance required.",
-      "audio": "voice/d12.wav",
-      "durationMs": 2296
+      "text": "Then what does it count?",
+      "audio": "voice/c6.wav",
+      "durationMs": 783
+    },
+    {
+      "id": "c7",
+      "speaker": "boss",
+      "text": "Honestly? I don't know.",
+      "audio": "voice/c7.wav",
+      "durationMs": 1879
+    },
+    {
+      "id": "c8",
+      "speaker": "dev",
+      "text": "Then tell them that.",
+      "audio": "voice/c8.wav",
+      "durationMs": 1081
+    },
+    {
+      "id": "c9",
+      "speaker": "boss",
+      "text": "I did.",
+      "audio": "voice/c9.wav",
+      "durationMs": 568
+    },
+    {
+      "id": "c10",
+      "speaker": "boss",
+      "text": "They said the system doesn't need me to understand it.",
+      "audio": "voice/c10.wav",
+      "durationMs": 2141
+    },
+    {
+      "id": "e1",
+      "speaker": "dev",
+      "text": "How many?",
+      "audio": "voice/e1.wav",
+      "durationMs": 556
+    },
+    {
+      "id": "e2",
+      "speaker": "boss",
+      "text": "Reed...",
+      "audio": "voice/e2.wav",
+      "durationMs": 123
+    },
+    {
+      "id": "e3",
+      "speaker": "dev",
+      "text": "How many of mine?",
+      "audio": "voice/e3.wav",
+      "durationMs": 790
+    },
+    {
+      "id": "e5",
+      "speaker": "boss",
+      "text": "Two.",
+      "audio": "voice/e5.wav",
+      "durationMs": 657
+    },
+    {
+      "id": "e6",
+      "speaker": "dev",
+      "text": "Out of five.",
+      "audio": "voice/e6.wav",
+      "durationMs": 689
+    },
+    {
+      "id": "e7",
+      "speaker": "boss",
+      "text": "And they want the names from you. Not from me.",
+      "audio": "voice/e7.wav",
+      "durationMs": 2450
+    },
+    {
+      "id": "e8",
+      "speaker": "dev",
+      "text": "And if I don't give them any?",
+      "audio": "voice/e8.wav",
+      "durationMs": 1068
+    },
+    {
+      "id": "e9",
+      "speaker": "boss",
+      "text": "Then it's three.",
+      "audio": "voice/e9.wav",
+      "durationMs": 710
     }
   ]
 }

@@ -6,7 +6,7 @@ import type { SetDef } from "../set/schema";
 import { clampCamera, headInStage } from "../shots/framing";
 import type { Camera } from "../shots/Stage";
 import type { LightMood } from "./cinemaSchema";
-import type { Diagnostic } from "./diagnostics";
+import { unknownId, type Diagnostic } from "./diagnostics";
 import { anchorFrame, msToFrame, type LaidBeat } from "./layout";
 import { stageActorsAt } from "./placement";
 import type { CastTrack, ProgramScene, ShotKey } from "./timeline";
@@ -20,7 +20,16 @@ import type { CastTrack, ProgramScene, ShotKey } from "./timeline";
 export { CinemaBeatFields, LIGHT_MOODS, SceneLightField, type LightMood } from "./cinemaSchema";
 
 /** A colour grade over the stage: multiply tint, CSS filter, vignette. Captions and cards are not graded. */
-export type LightLook = { tint: [number, number, number]; tintAlpha: number; saturate: number; brightness: number; contrast: number; vignette: number };
+export type LightLook = {
+  tint: [number, number, number];
+  tintAlpha: number;
+  saturate: number;
+  brightness: number;
+  contrast: number;
+  vignette: number;
+  /** A soft pool of key light on screen (fractions of the frame) lifting that side; the rest falls off. */
+  key?: { x: number; y: number; alpha: number };
+};
 
 export const LIGHT_LOOKS: Record<LightMood, LightLook> = {
   neutral: { tint: [255, 255, 255], tintAlpha: 0, saturate: 1, brightness: 1, contrast: 1, vignette: 0 },
@@ -31,6 +40,10 @@ export const LIGHT_LOOKS: Record<LightMood, LightLook> = {
   tense: { tint: [190, 70, 60], tintAlpha: 0.12, saturate: 0.55, brightness: 0.85, contrast: 1.15, vignette: 0.6 },
   memory: { tint: [240, 215, 170], tintAlpha: 0.26, saturate: 0.35, brightness: 1.02, contrast: 0.9, vignette: 0.45 },
   glow: { tint: [90, 140, 220], tintAlpha: 0.36, saturate: 0.6, brightness: 0.66, contrast: 1.1, vignette: 0.65 },
+  /** Hard drama: a warm practical key from frame left, deep falloff, crushed corners. */
+  lowkey: { tint: [255, 196, 140], tintAlpha: 0.2, saturate: 0.72, brightness: 0.7, contrast: 1.28, vignette: 0.82, key: { x: 0.3, y: 0.32, alpha: 0.42 } },
+  /** Grey daylight through a window on frame right: cool, contrasty, faces half lit. */
+  window: { tint: [176, 200, 236], tintAlpha: 0.22, saturate: 0.68, brightness: 0.82, contrast: 1.22, vignette: 0.66, key: { x: 0.74, y: 0.28, alpha: 0.36 } },
 };
 
 export type PushKey = { frame: number; durationFrames: number; factor: number; cx: number; cy: number };
@@ -51,6 +64,10 @@ const blendLook = (a: LightLook, b: LightLook, u: number): LightLook => {
     brightness: m(a.brightness, b.brightness),
     contrast: m(a.contrast, b.contrast),
     vignette: m(a.vignette, b.vignette),
+    // A key fades in or out where it is; between two keys it slides across.
+    ...(a.key || b.key
+      ? { key: { x: m((a.key ?? b.key)!.x, (b.key ?? a.key)!.x), y: m((a.key ?? b.key)!.y, (b.key ?? a.key)!.y), alpha: m(a.key?.alpha ?? 0, b.key?.alpha ?? 0) } }
+      : {}),
   };
 };
 
@@ -75,12 +92,12 @@ export const blackAt = (events: readonly BlackEvent[], frame: number): number =>
 };
 
 /** The camera after a push that started inside the current cut. */
-export const pushCamera = (pushes: readonly PushKey[], shotFrame: number, frame: number, cam: Camera, width: number, height: number): Camera => {
+export const pushCamera = (pushes: readonly PushKey[], shotFrame: number, frame: number, cam: Camera, width: number, height: number, pictureHeight: number = height): Camera => {
   let p: PushKey | undefined;
   for (const k of pushes) if (k.frame <= frame && k.frame >= shotFrame) p = k;
   if (!p) return cam;
   const s = cam.scale * (1 + (p.factor - 1) * easeInOutSine((frame - p.frame) / Math.max(1, p.durationFrames)));
-  return clampCamera({ scale: s, cx: p.cx - (cam.scale / s) * (p.cx - cam.cx), cy: p.cy - (cam.scale / s) * (p.cy - cam.cy) }, width, height);
+  return clampCamera({ scale: s, cx: p.cx - (cam.scale / s) * (p.cx - cam.cx), cy: p.cy - (cam.scale / s) * (p.cy - cam.cy) }, width, height, pictureHeight);
 };
 
 export type CinemaEvents = { pushes: PushKey[]; lights: LightKey[]; blackouts: BlackEvent[]; score: SceneScoreCue[] };
@@ -200,3 +217,23 @@ export const cinemaTimelineFields = (c: CinemaEvents) => ({
   ...(c.blackouts.length ? { blackouts: c.blackouts } : {}),
   ...(c.score.length ? { score: c.score } : {}),
 });
+
+/** `shot.over` belongs to `ots`, and `ots` needs an `over` that isn't `on`. */
+export const otsChecks = (shot: { framing: string; on?: string; over?: string }, castIds: string[], at: (string | number)[]): Diagnostic[] => {
+  if (shot.over !== undefined && !castIds.includes(shot.over)) return [unknownId("cast member", shot.over, castIds, at)];
+  const path = at.join(".").replace(/\.(\d+)/g, "[$1]");
+  if (shot.over !== undefined && shot.framing !== "ots")
+    return [{ level: "error", code: "shot-over-not-ots", path, message: `"over" is for the "ots" framing (got "${shot.framing}")`, expected: `"framing": "ots", or remove "over"` }];
+  if (shot.framing !== "ots" || (shot.over && shot.over !== shot.on)) return [];
+  const on = shot.on ?? castIds[0] ?? "milo";
+  return [
+    {
+      level: "error",
+      code: "ots-needs-over",
+      path,
+      message: `an over-the-shoulder shot needs "over": the cast member whose shoulder is in the foreground, not "on" itself`,
+      expected: `one of ${castIds.filter((c) => c !== shot.on).join(", ")}`,
+      example: `"shot": { "framing": "ots", "on": "${on}", "over": "${castIds.find((c) => c !== on) ?? "june"}" }`,
+    },
+  ];
+};

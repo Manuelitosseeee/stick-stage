@@ -4,7 +4,7 @@ import { headTop } from "../rig/shape/reach";
 import type { Rect } from "../text/safeArea";
 import type { Camera, StageActor } from "./Stage";
 
-export const FRAMINGS = ["wide", "two", "medium", "close", "extreme"] as const;
+export const FRAMINGS = ["wide", "two", "medium", "close", "extreme", "ots"] as const;
 export type Framing = (typeof FRAMINGS)[number];
 
 /**
@@ -34,7 +34,18 @@ export const faceFraming = (width: number, height: number) => (width > height ? 
 /** Lead room: the subject sits this fraction of frame width *behind* center, looking into space. */
 export const LEAD_ROOM = 0.03;
 
-export type ShotSpec = { framing: Framing; on?: string };
+export type ShotSpec = { framing: Framing; on?: string; over?: string };
+
+/**
+ * Over-the-shoulder single: `on` sits on the far third at about a medium-close, and the director
+ * draws `over` as a big, soft, dark shoulder on the near edge (`OtsShoulder`). Head width is a
+ * fraction of frame width (landscape and portrait), `third` the subject's head x as a fraction.
+ */
+export const OTS_FRAMING = { headWidth: 0.2, portraitHeadWidth: 0.5, eyeLine: 0.4, third: 0.64 } as const;
+
+/** Which side of `on` the `over` actor stands: the foreground shoulder goes on that edge. */
+export const otsSide = (on: StageActor, over: StageActor | undefined): "left" | "right" =>
+  over ? (over.x < on.x ? "left" : "right") : on.facing === "right" ? "left" : "right";
 
 type Pt = { x: number; y: number };
 
@@ -57,11 +68,14 @@ export const headInStage = (
   return { head, eyes: { x: head.x + sign * ex, y: head.y + ey }, R };
 };
 
-/** Keep the view inside the stage so a zoomed camera never shows past the set's edges. */
-export const clampCamera = (cam: Camera, width: number, height: number): Camera => {
+/**
+ * Keep the view inside the stage so a zoomed camera never shows past the set's edges.
+ * `pictureHeight` (letterbox): only that band around the middle must stay on the set; the bars hide the rest.
+ */
+export const clampCamera = (cam: Camera, width: number, height: number, pictureHeight: number = height): Camera => {
   const s = Math.max(1, cam.scale);
   const hw = width / (2 * s);
-  const hh = height / (2 * s);
+  const hh = pictureHeight / (2 * s);
   return { scale: s, cx: clamp(cam.cx, hw, width - hw), cy: clamp(cam.cy, hh, height - hh) };
 };
 
@@ -81,6 +95,17 @@ const faceShot = (
   const cy = eyes.y - ((spec.eyeLine - 0.5) * height) / scale;
   // Horizontally center the head (not the eyes, which sit forward) so hair and bun stay in frame.
   return clampCamera({ scale, cx: head.x + lead, cy }, width, height);
+};
+
+/** Over-the-shoulder: the subject's head on the third away from `over`, eyes on the eye line. */
+const otsShot = (a: StageActor, over: StageActor | undefined, width: number, height: number, groundY: number): Camera => {
+  const { head, eyes, R } = headInStage(a, width, groundY);
+  const scale = ((width > height ? OTS_FRAMING.headWidth : OTS_FRAMING.portraitHeadWidth) * width) / (2 * R);
+  // Screen x of the head: W/2 + scale·(head.x − cx) = third·W, mirrored when the shoulder is on the right.
+  const third = otsSide(a, over) === "left" ? OTS_FRAMING.third : 1 - OTS_FRAMING.third;
+  const cx = head.x - ((third - 0.5) * width) / scale;
+  const cy = eyes.y - ((OTS_FRAMING.eyeLine - 0.5) * height) / scale;
+  return clampCamera({ scale, cx, cy }, width, height);
 };
 
 /** Fit every actor head-to-feet with some padding; never zooms out past full frame. */
@@ -131,6 +156,7 @@ export const frameShot = (
     throw new Error(
       `Shot "${shot.framing}" needs "on" to name a cast member (got "${shot.on ?? ""}")`,
     );
+  if (shot.framing === "ots") return otsShot(subject, actors.find((a) => a.id === shot.over), width, height, groundY);
   return faceShot(subject, shot.framing, width, height, groundY);
 };
 

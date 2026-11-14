@@ -68,7 +68,7 @@ The **engine and the render service never call a TTS or an LLM.** In production 
 - `src/engine/director/explainer.ts` / `data.ts`, `src/engine/qa/variety.ts`, `src/engine/viz/slots.ts` / `paramsData.ts` / `map.ts`: explainers (`format: "explainer"`): datasets and `"@id.column"` binding, spoken-number checks, chapters, slots, the data kinds, variety rules and fingerprints. Guide: `docs/explainer.md`. Long renders fan out over Lambdas (`lambda/fanout.ts`)
 - `src/engine/director/science.ts` / `scienceChecks.ts`: claims, simplifications, approval hash, myth-flip roles and checks, `sources.txt`. Workflow: `docs/science-channel.md`
 - `src/engine/shots/Stage.tsx`: set background, back figures, actors, front figures, set foreground, under one camera
-- `src/engine/shots/framing.ts`: `frameShot({ framing, on })` → camera for `wide | two | medium | close | extreme`
+- `src/engine/shots/framing.ts`: `frameShot({ framing, on, over })` → camera for `wide | two | medium | close | extreme | ots` (`OtsShoulder.tsx` draws the foreground shoulder)
 - `src/engine/director`: skit schema (`schema.ts`), diagnostics (path + expected + example), anchors, beat layout (`layout.ts`, inserts the punchline reaction beat), actions + listener auto-reactions → cast tracks (`tracks.ts`), default shot policy (`shots.ts`), cameras / punch-ins / shake (`camera.ts`), `compileSkit` → `Timeline`, `<Skit>`. Authoring guide: `docs/skits.md`
 - `src/data`: JSON library + `index.ts` loader (validates on import), `safe-area.json`, `reactions.json` (listener reaction defaults), `sfx.json` (SFX manifest with licenses)
 - `scripts/`: `sheet.ts`, `voice-say.ts`, `prep.ts`, `compile.ts`, `render.ts`, `sfx-gen.ts`, `lib/` (prep, skit loading, Rhubarb + bundled ffmpeg, WAV reading, `synth.ts` DSP)

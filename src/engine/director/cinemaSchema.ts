@@ -2,7 +2,7 @@ import { z } from "zod";
 import { AnchorSchema } from "./anchor";
 
 /** Drama cue fields (format plugins F2). Their compile and look tables are in `cinema.ts`. */
-export const LIGHT_MOODS = ["neutral", "day", "fluorescent", "dusk", "night", "tense", "memory", "glow"] as const;
+export const LIGHT_MOODS = ["neutral", "day", "fluorescent", "dusk", "night", "tense", "memory", "glow", "lowkey", "window"] as const;
 export type LightMood = (typeof LIGHT_MOODS)[number];
 
 const at = AnchorSchema.optional();
@@ -25,3 +25,18 @@ export const CinemaBeatFields = {
 
 /** Scene (and single-scene skit) field: the mood the scene opens in. */
 export const SceneLightField = { light: z.enum(LIGHT_MOODS).optional() };
+
+/** `overlay` fields: the subtitle spot and look, and the letterbox. */
+export const FrameOverlayFields = {
+  /** Subtitle spot: y (fraction of height) and px size, clamped to the safe area (`plain`: not clamped). Omitted: the style's. */
+  captions: z
+    .strictObject({
+      y: z.number().min(0).max(1).optional(),
+      fontSize: z.number().int().min(24).max(140).optional(),
+      /** `plain`: film subtitles (white, medium weight, soft shadow, no word highlight or pop). Default `bold`. */
+      look: z.enum(["bold", "plain"]).optional(),
+    })
+    .optional(),
+  /** Black bars to this picture aspect (2.39 = scope). The camera keeps heads inside the picture band. */
+  letterbox: z.number().min(1.5).max(3).optional(),
+};

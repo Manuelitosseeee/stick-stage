@@ -6,6 +6,7 @@ import type { SetDef } from "../set/schema";
 import type { Finish } from "../shots/finishKinds";
 import { letteringFont, type Lettering } from "../text/fonts";
 import { Stage } from "../shots/Stage";
+import { OtsShoulder } from "../shots/OtsShoulder";
 import { CastLabels } from "../text/CastLabels";
 import { CardText, ListText } from "../text/ExplainerText";
 import { PovCard } from "../text/PovCard";
@@ -14,14 +15,14 @@ import { SlamText } from "../text/SlamText";
 import { CreditLine } from "../text/CreditLine";
 import { Subtitles } from "../text/Subtitles";
 import { VerdictMeter } from "../text/VerdictMeter";
-import { cameraAt, shotAt } from "./camera";
+import { cameraAt, pictureHeightOf, shotAt } from "./camera";
 import { Blackout, LightGrade, Overlays, type OverlayViews } from "./CinemaLayers";
 import { stageActorsAt } from "./placement";
 import { QaOverlay } from "./QaOverlay";
 import { SFX_DUCK } from "../audio/mix";
 import type { Timeline } from "./timeline";
 
-const FACE_FRAMINGS: readonly string[] = ["medium", "close", "extreme"];
+const FACE_FRAMINGS: readonly string[] = ["medium", "close", "extreme", "ots"];
 
 export type SkitProps = {
   timeline: Timeline;
@@ -48,16 +49,22 @@ export const Skit: React.FC<SkitProps> = ({ timeline: tl, lib, set, safeArea, fo
   const { width: W, height: H, fps } = tl;
   const actors = stageActorsAt(lib, tl.cast, set, frame, fps, W);
   const camera = cameraAt(tl, frame);
+  const shot = shotAt(tl, frame);
   const slamUp = tl.slams.some((s) => frame >= s.from - 4 && frame < s.to);
   // The POV card sits where a face close-up puts the head, so it steps aside on face shots.
-  const faceShot = FACE_FRAMINGS.includes(shotAt(tl, frame).framing);
+  const faceShot = FACE_FRAMINGS.includes(shot.framing);
+  // Over the shoulder: the listener leaves the stage and comes back as the foreground shoulder.
+  const ots = shot.framing === "ots" ? { over: actors.find((a) => a.id === shot.over), on: actors.find((a) => a.id === shot.on) } : undefined;
+  const staged = ots?.over ? actors.filter((a) => a !== ots.over) : actors;
+  const bar = tl.letterbox ? (H - pictureHeightOf(tl)) / 2 : 0;
   const direction = tl.direction ?? "ltr";
   // Credits up at once share one line (an image credit and a data source, two charts side by side).
   const credits = [...new Set((tl.credits ?? []).filter((c) => frame >= c.from && frame < c.to).map((c) => c.text))];
   return (
     <AbsoluteFill style={{ background: "#ffffff" }}>
       <LightGrade keys={tl.lights} frame={frame}>
-        <Stage set={set} actors={actors} width={W} height={H} frame={frame} camera={camera} fontFamily={titleFont} labels={tl.labels} figures={tl.figures} fps={fps} finish={finish} />
+        <Stage set={set} actors={staged} width={W} height={H} frame={frame} camera={camera} fontFamily={titleFont} labels={tl.labels} figures={tl.figures} fps={fps} finish={finish} />
+        {ots?.over && ots.on ? <OtsShoulder over={ots.over} on={ots.on} camera={camera} width={W} height={H} groundY={set.groundY} frame={frame} fontFamily={titleFont} /> : null}
       </LightGrade>
       {audio && tl.audio.map((a) => (
         <Sequence key={`v-${a.beatId}`} from={a.frame} durationInFrames={a.durationFrames} layout="none">
@@ -84,6 +91,7 @@ export const Skit: React.FC<SkitProps> = ({ timeline: tl, lib, set, safeArea, fo
         <ListText key={`list-${i}`} list={l} frame={frame} width={W} height={H} safeArea={safeArea} fontFamily={titleFont} direction={direction} />
       ))}
       {tl.verdict ? <VerdictMeter verdict={tl.verdict} frame={frame} width={W} height={H} safeArea={safeArea} fontFamily={fontFamily} /> : null}
+      {bar > 0 ? <Letterbox bar={bar} /> : null}
       <Overlays events={tl.overlays} views={views} frame={frame} fps={fps} width={W} height={H} safeArea={safeArea} fontFamily={fontFamily} titleFont={titleFont} />
       <Blackout tl={tl} frame={frame} />
       <Subtitles hidden={slamUp} {...subtitleSpec(tl.directing)} {...tl.captionSpot} pages={tl.pages} frame={frame} fps={fps} width={W} height={H} safeArea={safeArea} style={{ fontFamily }} narratorStyle={tl.narratorCaption} direction={tl.direction} />
@@ -96,6 +104,14 @@ export const Skit: React.FC<SkitProps> = ({ timeline: tl, lib, set, safeArea, fo
     </AbsoluteFill>
   );
 };
+
+/** Scope bars: the picture band in the middle, black above and below (captions sit on them). */
+const Letterbox: React.FC<{ bar: number }> = ({ bar }) => (
+  <>
+    <div style={{ position: "absolute", left: 0, right: 0, top: 0, height: Math.ceil(bar), background: "#000" }} />
+    <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: Math.ceil(bar), background: "#000" }} />
+  </>
+);
 
 const SkitLabel: React.FC<{ tl: Timeline; frame: number }> = ({ tl, frame }) => {
   const beat = [...tl.beats].reverse().find((b) => b.from <= frame);

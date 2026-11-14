@@ -30,6 +30,14 @@ export const LightGrade: React.FC<{ keys: readonly LightKey[] | undefined; frame
     <>
       <AbsoluteFill style={{ filter: `saturate(${l.saturate.toFixed(3)}) brightness(${l.brightness.toFixed(3)}) contrast(${l.contrast.toFixed(3)})` }}>{children}</AbsoluteFill>
       {l.tintAlpha > 0.001 ? <AbsoluteFill style={{ background: `rgba(${r},${g},${b},${l.tintAlpha.toFixed(3)})`, mixBlendMode: "multiply" }} /> : null}
+      {l.key && l.key.alpha > 0.001 ? (
+        <AbsoluteFill
+          style={{
+            background: `radial-gradient(ellipse 55% 75% at ${(l.key.x * 100).toFixed(1)}% ${(l.key.y * 100).toFixed(1)}%, rgba(255,240,215,${l.key.alpha.toFixed(3)}) 0%, rgba(255,240,215,0) 70%)`,
+            mixBlendMode: "screen",
+          }}
+        />
+      ) : null}
       {l.vignette > 0.001 ? <AbsoluteFill style={{ background: `radial-gradient(ellipse at center, rgba(0,0,0,0) 52%, rgba(0,0,0,${l.vignette.toFixed(3)}) 100%)` }} /> : null}
     </>
   );

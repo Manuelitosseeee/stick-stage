@@ -18,14 +18,14 @@ export const PUNCH_FACTOR = 1.28;
 
 /** Planned shots before cameras are solved (framing needs actor positions at the cut frame). */
 export type ShotPlan = {
-  cuts: { frame: number; framing: Framing; on?: string; reason: string }[];
+  cuts: { frame: number; framing: Framing; on?: string; over?: string; reason: string }[];
   punchIns: { frame: number; on: string; reason: string }[];
   shakes: { frame: number; durationFrames: number; intensity: number }[];
 };
 
-type Cam = { framing: Framing; on?: string; since: number; punched: boolean };
+type Cam = { framing: Framing; on?: string; over?: string; since: number; punched: boolean };
 
-const FACE: readonly Framing[] = ["medium", "close", "extreme"];
+const FACE: readonly Framing[] = ["medium", "close", "extreme", "ots"];
 const strength = (h: Expression["closeup"]) => (h === "extreme" ? 2 : h === "close" ? 1 : 0);
 
 /**
@@ -52,9 +52,9 @@ export const planShots = (
   const budgetMs = style.closeupBudgetMs;
   const punchGap = msToFrame(style.minPunchGapMs, fps);
 
-  const cut = (frame: number, framing: Framing, on: string | undefined, reason: string) => {
-    plan.cuts.push({ frame, framing, on, reason });
-    cam = { framing, on, since: frame, punched: false };
+  const cut = (frame: number, framing: Framing, on: string | undefined, reason: string, over?: string) => {
+    plan.cuts.push({ frame, framing, on, ...(over ? { over } : {}), reason });
+    cam = { framing, on, ...(over ? { over } : {}), since: frame, punched: false };
   };
   const punch = (frame: number, on: string, reason: string) => {
     plan.punchIns.push({ frame, on, reason });
@@ -86,7 +86,7 @@ export const planShots = (
     const where = `${b.path.join(".").replace(/\.(\d+)/g, "[$1]")}.shot`;
     if (s) {
       const at = anchorFrame(b, s.at, `${where}.at`, fps, diags) ?? from;
-      if (s.framing !== cam.framing || s.on !== cam.on || s.cut) cut(at, s.framing, s.on, "skit shot");
+      if (s.framing !== cam.framing || s.on !== cam.on || s.over !== cam.over || s.cut) cut(at, s.framing, s.on, "skit shot", s.over);
       if (FACE.includes(s.framing)) lastCloseup = at;
       if (s.punchIn) {
         const pf = anchorFrame(b, s.punchIn.at, `${where}.punchIn.at`, fps, diags) ?? from;

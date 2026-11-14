@@ -315,3 +315,17 @@ Plan: `../planning/2026-10-02-toon-characters/plan.md` (owner approved the v2 lo
 - **`series` format** (`src/formats/series`): `extensions.series` = show, season, episode, title, `previously` (leading recap scenes: memory grade + banner), `countdown`, `inserts` (laptop / phone / monitor screens with rows and a toast). Defaults: 16:9, `story` style. Lab: `serieslab` (placeholder lines, not The List's story).
 - **Fixed on the way:** the Remotion entry's `calculateMetadata` compiled without `formats`, so no plugin skit could render; `checkDraft` / `POST /validate` never received the music manifest, so any skit with `music` failed validation at the service.
 - Not built: the self-check's comedy close-up rules (`closeup-budget`, back-to-back face shots) still apply to series skits and warn on drama coverage. That's a series-style decision for G1.
+
+## 2026-11-14: cinematic pass on the series lab (OTS, letterbox, plain subtitles, low-key light)
+
+- `ots` is a core framing, not a series view: any format can cut over a shoulder. The stage is one
+  plane, so a real OTS is impossible; the listener is drawn again as a foreground layer (1.75× the
+  subject, blurred, dark) and hidden on the stage for that cut. `shot.over` is required, so the
+  director never guesses whose shoulder it is.
+- `overlay.letterbox` changes the camera, not just the picture: the clamp uses the picture band's
+  height, and two-shots aim the highest head under the top bar. Without that, scope bars cut every
+  wide-office head (the heads sit ~45 px from the top of the stage).
+- `overlay.captions.look: "plain"` skips the safe-area clamp so a subtitle can sit on a bar.
+- New moods `lowkey` and `window` carry a screen-space key-light pool; existing moods are unchanged.
+- Every new field is optional and absent from old timelines: the golden snapshot is unchanged for
+  every skit but `serieslab`, which was rewritten.

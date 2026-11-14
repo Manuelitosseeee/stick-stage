@@ -7,12 +7,12 @@
       "show": "Series Lab",
       "season": 1,
       "episode": 2,
-      "title": "The Draft",
+      "title": "Names",
       "previously": { "scenes": ["recap"] },
-      "countdown": { "beat": "d6", "atMs": 300, "durationMs": 2600, "value": "3", "label": "DAYS TO FRIDAY" },
+      "countdown": { "beat": "z3", "atMs": 400, "durationMs": 2600, "value": "3", "label": "DAYS TO FRIDAY" },
       "inserts": [
         {
-          "beat": "d4",
+          "beat": "c2",
           "device": "laptop",
           "app": "Ledgerline",
           "heading": "Quarterly draft · team scores",
@@ -24,23 +24,23 @@
           ]
         },
         {
-          "beat": "d11",
+          "beat": "z2",
           "device": "phone",
           "app": "Calendar",
-          "heading": "Today",
+          "heading": "Tomorrow",
           "rows": [
             { "label": "Stand-up", "value": "9:30" },
-            { "label": "Lunch", "value": "12:00" }
+            { "label": "1:1 with Nell", "value": "8:00" }
           ],
-          "toast": "Meeting moved: today, 4:00 pm. Attendance required.",
-          "toastMs": 500
+          "toast": "Nell: Bring the two names. Nobody else sees this.",
+          "toastMs": 700
         }
       ]
     }
   },
   "meta": {
-    "title": "Series Lab: drama cues",
-    "description": "Lab for the series format plugin: recap, title, screen inserts, countdown, push-ins, lighting moods, score cues and a cut to black. Placeholder lines.",
+    "title": "Series Lab: Names",
+    "description": "Lab for the series format plugin: a written two-hander with blocking, over-the-shoulder coverage, scope letterbox, plain subtitles, low-key light, recap, inserts, countdown and score cues. Placeholder characters.",
     "hashtags": ["stickstage"]
   },
   "set": "wide-office",
@@ -48,54 +48,60 @@
     { "id": "dev", "character": "reed", "mark": "left" },
     { "id": "boss", "character": "nell", "mark": "right" }
   ],
+  "overlay": { "subtitles": true, "letterbox": 2.39, "captions": { "look": "plain", "y": 0.936, "fontSize": 38 } },
   "light": "day",
   "music": "room",
-  "timing": { "leadInMs": 400, "gapMs": 350, "tailMs": 600 },
+  "timing": { "leadInMs": 400, "gapMs": 420, "tailMs": 700 },
   "scenes": [
     {
       "id": "recap",
       "beats": [
-        { "id": "r1", "speaker": "boss", "line": "The new system scores every team by Friday.", "expression": "neutral" },
-        { "id": "r2", "speaker": "dev", "line": "And nobody knows how it decides.", "expression": "worried" }
+        { "id": "r1", "speaker": "boss", "line": "Every team gets a score. Friday, the board sees the list.", "expression": "deadpan" },
+        { "id": "r2", "speaker": "dev", "line": "And who decides the score?", "expression": "skeptical" },
+        { "id": "r3", "speaker": "boss", "line": "Not us.", "expression": "deadpan", "delivery": "quiet, slow", "shot": { "framing": "close", "on": "boss" } }
       ]
     },
     {
-      "id": "desk",
-      "transition": { "type": "fade", "durationMs": 700 },
-      "light": "fluorescent",
+      "id": "late",
+      "transition": { "type": "fade", "durationMs": 900 },
+      "light": "lowkey",
+      "cast": [
+        { "id": "dev", "mark": "left", "facing": "right", "pose": "think", "expression": "thinking" },
+        { "id": "boss", "mark": "off-right", "facing": "left" }
+      ],
       "beats": [
-        { "id": "d0", "silent": true, "durationMs": 2700, "score": { "cue": "room", "fadeMs": 1200 } },
-        { "id": "d1", "speaker": "boss", "line": "Morning. Did the numbers come back yet?", "expression": "neutral" },
-        { "id": "d2", "speaker": "dev", "line": "Not yet. The system is still running.", "expression": "neutral" },
-        { "id": "d2b", "speaker": "boss", "line": "The board wants a ranked list by Friday morning.", "expression": "neutral" },
-        { "id": "d2c", "speaker": "dev", "line": "Ranked by what, exactly?", "expression": "skeptical" },
-        { "id": "d2d", "speaker": "boss", "line": "By whatever the system says. That's the point of it.", "expression": "deadpan" },
-        { "id": "d3", "speaker": "boss", "line": "Tell me the moment they land.", "expression": "deadpan", "actions": [{ "who": "boss", "do": "pose", "pose": "arms-crossed" }] },
-        {
-          "id": "d4",
-          "silent": true,
-          "durationMs": 3600,
-          "sfx": [{ "id": "pop" }],
-          "score": { "cue": "mystery", "fadeMs": 1500 }
-        },
-        {
-          "id": "d5",
-          "speaker": "dev",
-          "line": "That can't be right.",
-          "expression": "shocked",
-          "shot": { "framing": "close", "on": "dev" },
-          "light": { "mood": "tense", "fadeMs": 1200 }
-        },
-        { "id": "d6", "speaker": "boss", "line": "It's a draft. Nobody sees it until Friday.", "expression": "deadpan", "shot": { "framing": "medium", "on": "boss" } },
-        { "id": "d7", "speaker": "dev", "line": "Then why is my team at the bottom of it?", "expression": "worried", "shot": { "framing": "medium", "on": "dev" }, "push": { "on": "dev", "factor": 1.22 } },
-        { "id": "d8", "speaker": "boss", "line": "Because somebody has to be.", "expression": "deadpan", "shot": { "framing": "close", "on": "boss" }, "push": { "on": "boss", "factor": 1.12 }, "score": { "cue": "build", "at": { "word": "somebody" }, "fadeMs": 2000 } },
-        { "id": "d9", "silent": true, "durationMs": 1400, "shot": { "framing": "two" }, "actions": [{ "who": "boss", "do": "walkTo", "mark": "off-right" }] },
-        { "id": "d10", "speaker": "dev", "line": "Okay. Okay. It's only a draft.", "expression": "worried", "voiceOver": true, "shot": { "framing": "medium", "on": "dev" }, "light": { "mood": "dusk", "fadeMs": 2500 } },
-        { "id": "d10b", "speaker": "dev", "line": "Forty-one. Out of a hundred.", "expression": "sad", "voiceOver": true, "push": { "on": "dev", "factor": 1.1 } },
-        { "id": "d10c", "speaker": "dev", "line": "Last quarter we shipped more than anyone.", "expression": "worried", "voiceOver": true },
-        { "id": "d11", "silent": true, "durationMs": 3400, "sfx": [{ "id": "ding", "at": { "ms": 500 } }] },
-        { "id": "d12", "speaker": "dev", "line": "Four o'clock. Attendance required.", "expression": "shocked", "shot": { "framing": "close", "on": "dev" }, "push": { "on": "dev", "factor": 1.3, "durationMs": 2400 }, "score": { "cue": "drop", "fadeMs": 400 } },
-        { "id": "d13", "silent": true, "durationMs": 3000, "black": true, "score": { "cue": "stop", "fadeMs": 1800 } }
+        { "id": "a0", "silent": true, "durationMs": 3000, "shot": { "framing": "wide" }, "score": { "cue": "room", "fadeMs": 1500 }, "actions": [{ "who": "boss", "do": "walkTo", "mark": "right", "at": { "ms": 1200 } }] },
+        { "id": "a1", "speaker": "boss", "line": "You're still here.", "expression": "neutral", "delivery": "quiet", "shot": { "framing": "two" } },
+        { "id": "a2", "speaker": "dev", "line": "So are you.", "expression": "deadpan", "delivery": "flat", "shot": { "framing": "medium", "on": "dev" } },
+        { "id": "a3", "speaker": "boss", "line": "I'm paid to be.", "expression": "deadpan", "shot": { "framing": "ots", "on": "boss", "over": "dev" } },
+        { "id": "a4", "speaker": "dev", "line": "So am I. Allegedly.", "expression": "sarcastic", "shot": { "framing": "ots", "on": "dev", "over": "boss" }, "actions": [{ "who": "dev", "do": "pose", "pose": "idle", "at": { "word": "Allegedly" } }] },
+        { "id": "a5", "silent": true, "durationMs": 1600, "shot": { "framing": "two" }, "actions": [{ "who": "boss", "do": "pose", "pose": "arms-crossed", "at": { "ms": 300 } }] },
+        { "id": "a6", "speaker": "dev", "line": "You didn't come over to say goodnight.", "expression": "skeptical", "delivery": "quiet", "shot": { "framing": "ots", "on": "dev", "over": "boss" } },
+        { "id": "a7", "speaker": "boss", "line": "No.", "expression": "sad", "shot": { "framing": "close", "on": "boss" } },
+        { "id": "c1", "speaker": "boss", "line": "You've seen the draft.", "expression": "deadpan", "delivery": "quiet", "shot": { "framing": "ots", "on": "boss", "over": "dev" } },
+        { "id": "c2", "silent": true, "durationMs": 3400, "sfx": [{ "id": "pop", "at": { "ms": 200 } }], "score": { "cue": "mystery", "fadeMs": 1800 } },
+        { "id": "c3", "speaker": "dev", "line": "Forty-one. Out of a hundred.", "expression": "worried", "delivery": "slow", "shot": { "framing": "medium", "on": "dev" }, "push": { "on": "dev", "factor": 1.12 } },
+        { "id": "c4", "speaker": "dev", "line": "We shipped more than anyone last quarter.", "expression": "annoyed", "shot": { "framing": "ots", "on": "dev", "over": "boss" } },
+        { "id": "c5", "speaker": "boss", "line": "It doesn't count shipping.", "expression": "deadpan", "shot": { "framing": "ots", "on": "boss", "over": "dev" } },
+        { "id": "c6", "speaker": "dev", "line": "Then what does it count?", "expression": "annoyed", "shot": { "framing": "ots", "on": "dev", "over": "boss" } },
+        { "id": "c7", "speaker": "boss", "line": "Honestly? I don't know.", "expression": "sad", "delivery": "quiet, slow", "shot": { "framing": "medium", "on": "boss" }, "push": { "on": "boss", "factor": 1.1 }, "actions": [{ "who": "boss", "do": "pose", "pose": "idle", "at": { "ms": 0 } }] },
+        { "id": "c8", "speaker": "dev", "line": "Then tell them that.", "expression": "angry", "shot": { "framing": "two" }, "actions": [{ "who": "dev", "do": "walkTo", "mark": "center", "at": { "ms": 0 } }] },
+        { "id": "c9", "speaker": "boss", "line": "I did.", "expression": "deadpan", "shot": { "framing": "close", "on": "boss" } },
+        { "id": "c10", "speaker": "boss", "line": "They said the system doesn't need me to understand it.", "expression": "sad", "delivery": "quiet", "shot": { "framing": "ots", "on": "boss", "over": "dev" }, "push": { "on": "boss", "factor": 1.12 }, "light": { "mood": "window", "fadeMs": 3500 } },
+        { "id": "e0", "silent": true, "durationMs": 1700, "shot": { "framing": "close", "on": "dev" }, "actions": [{ "who": "dev", "do": "expression", "expression": "worried", "at": { "ms": 400 } }] },
+        { "id": "e1", "speaker": "dev", "line": "How many?", "expression": "worried", "delivery": "quiet", "shot": { "framing": "ots", "on": "dev", "over": "boss" } },
+        { "id": "e2", "speaker": "boss", "line": "Reed...", "expression": "sad", "shot": { "framing": "close", "on": "boss" } },
+        { "id": "e3", "speaker": "dev", "line": "How many of mine?", "expression": "angry", "delivery": "slow", "shot": { "framing": "close", "on": "dev" }, "push": { "on": "dev", "factor": 1.15 } },
+        { "id": "e4", "silent": true, "durationMs": 1500, "shot": { "framing": "ots", "on": "boss", "over": "dev" }, "score": { "cue": "build", "fadeMs": 2500 } },
+        { "id": "e5", "speaker": "boss", "line": "Two.", "expression": "sad", "delivery": "slow", "shot": { "framing": "close", "on": "boss" } },
+        { "id": "e6", "speaker": "dev", "line": "Out of five.", "expression": "shocked", "delivery": "quiet", "shot": { "framing": "medium", "on": "dev" } },
+        { "id": "e7", "speaker": "boss", "line": "And they want the names from you. Not from me.", "expression": "deadpan", "delivery": "quiet", "shot": { "framing": "ots", "on": "boss", "over": "dev" }, "push": { "on": "boss", "factor": 1.14 } },
+        { "id": "e8", "speaker": "dev", "line": "And if I don't give them any?", "expression": "angry", "shot": { "framing": "ots", "on": "dev", "over": "boss" } },
+        { "id": "e9", "speaker": "boss", "line": "Then it's three.", "expression": "deadpan", "delivery": "slow", "shot": { "framing": "close", "on": "boss" }, "push": { "on": "boss", "factor": 1.2 }, "score": { "cue": "drop", "at": { "word": "three" }, "fadeMs": 300 } },
+        { "id": "z1", "silent": true, "durationMs": 3600, "shot": { "framing": "wide" }, "light": { "mood": "lowkey", "fadeMs": 3000 }, "actions": [{ "who": "boss", "do": "walkTo", "mark": "off-right", "at": { "ms": 500 } }, { "who": "dev", "do": "expression", "expression": "sad", "at": { "ms": 900 } }] },
+        { "id": "z2", "silent": true, "durationMs": 3600, "sfx": [{ "id": "ding", "at": { "ms": 700 } }] },
+        { "id": "z3", "silent": true, "durationMs": 3400, "shot": { "framing": "close", "on": "dev" }, "push": { "on": "dev", "factor": 1.25, "durationMs": 3000 } },
+        { "id": "z4", "silent": true, "durationMs": 2600, "black": true, "score": { "cue": "stop", "fadeMs": 2200 } }
       ]
     }
   ]

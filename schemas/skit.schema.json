@@ -599,11 +599,23 @@
             },
             "fontSize": {
               "type": "integer",
-              "minimum": 32,
+              "minimum": 24,
               "maximum": 140
+            },
+            "look": {
+              "type": "string",
+              "enum": [
+                "bold",
+                "plain"
+              ]
             }
           },
           "additionalProperties": false
+        },
+        "letterbox": {
+          "type": "number",
+          "minimum": 1.5,
+          "maximum": 3
         }
       },
       "additionalProperties": false
@@ -676,7 +688,9 @@
         "night",
         "tense",
         "memory",
-        "glow"
+        "glow",
+        "lowkey",
+        "window"
       ]
     },
     "speechMotion": {
@@ -3368,11 +3382,16 @@
                   "two",
                   "medium",
                   "close",
-                  "extreme"
+                  "extreme",
+                  "ots"
                 ]
               },
               "on": {
                 "type": "string"
+              },
+              "over": {
+                "type": "string",
+                "minLength": 1
               },
               "cut": {
                 "type": "boolean"
@@ -5702,7 +5721,9 @@
                   "night",
                   "tense",
                   "memory",
-                  "glow"
+                  "glow",
+                  "lowkey",
+                  "window"
                 ]
               },
               "at": {
@@ -6472,7 +6493,9 @@
               "night",
               "tense",
               "memory",
-              "glow"
+              "glow",
+              "lowkey",
+              "window"
             ]
           },
           "beats": {
@@ -6650,11 +6673,16 @@
                         "two",
                         "medium",
                         "close",
-                        "extreme"
+                        "extreme",
+                        "ots"
                       ]
                     },
                     "on": {
                       "type": "string"
+                    },
+                    "over": {
+                      "type": "string",
+                      "minLength": 1
                     },
                     "cut": {
                       "type": "boolean"
@@ -8984,7 +9012,9 @@
                         "night",
                         "tense",
                         "memory",
-                        "glow"
+                        "glow",
+                        "lowkey",
+                        "window"
                       ]
                     },
                     "at": {

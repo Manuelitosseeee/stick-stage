@@ -6,7 +6,7 @@ import type { SetDef } from "../set/schema";
 import { clampCamera, faceRect, frameShot, headInStage, type Framing } from "../shots/framing";
 import { inside } from "../text/layout";
 import { safeRect, type Rect, type SafeArea } from "../text/safeArea";
-import type { Camera } from "../shots/Stage";
+import type { Camera, StageActor } from "../shots/Stage";
 import { pushCamera } from "./cinema";
 import { stageActorsAt } from "./placement";
 import { PUNCH_FACTOR, PUNCH_FRAMES, type ShotPlan } from "./shots";
@@ -29,6 +29,8 @@ export const solveShots = (
   durationInFrames?: number,
   /** Stage rectangles a two-shot keeps in frame over [from, to) (figures on screen). */
   keepInFrame: (from: number, to: number) => Rect[] = () => [],
+  /** Letterbox: the picture band's height. Shots keep heads inside it (`letterboxShot`). */
+  pictureHeight: number = height,
 ): { shots: ShotKey[]; punchIns: PunchIn[]; shakes: Shake[] } => {
   const actorsAt = (f: number) => stageActorsAt(lib, cast, set, f, fps, width);
   // A face shot on someone mid-move frames them where they come to rest (the shot is locked off).
@@ -66,7 +68,7 @@ export const solveShots = (
     const safe = safeRect(safeArea, width, height);
     let best: { framing: Framing; camera: Camera } | undefined;
     for (const framing of ladder) {
-      const cams = frames.map((f) => frameShot({ framing, on: c.on }, actorsAt(f), width, height, set.groundY));
+      const cams = frames.map((f) => frameShot({ framing, on: c.on, over: c.over }, actorsAt(f), width, height, set.groundY));
       const avg = (k: "cx" | "cy") => cams.reduce((sum, x) => sum + x[k], 0) / cams.length;
       const camera = clampCamera({ scale: cams[0]!.scale, cx: avg("cx"), cy: avg("cy") }, width, height);
       best = { framing, camera };
@@ -74,15 +76,17 @@ export const solveShots = (
     }
     return { ...best!, note: best!.framing === c.framing ? "" : ` (${best!.framing}: face wouldn't fit ${c.framing})` };
   };
+  const banded = (cam: Camera, actors: readonly StageActor[]) => (pictureHeight < height ? letterboxShot(cam, actors, width, height, pictureHeight, set.groundY) : cam);
   const shots = plan.cuts.map((c, i) => {
     const next = plan.cuts[i + 1]?.frame ?? Infinity;
     const end = Number.isFinite(next) ? next : (durationInFrames ?? Math.max(c.frame + 1, ...cast.flatMap((x) => x.moveKeys.map((k) => k.frame + k.durationFrames))));
     if (c.on) {
       const f = faceCamera(c, end);
-      return { frame: c.frame, framing: f.framing, on: c.on, reason: c.reason + f.note, camera: f.camera };
+      return { frame: c.frame, framing: f.framing, on: c.on, ...(c.over ? { over: c.over } : {}), reason: c.reason + f.note, camera: banded(f.camera, []) };
     }
-    const camera = frameShot({ framing: c.framing, on: c.on }, c.framing === "two" ? groupActors(c.frame, end) : actorsAt(c.frame), width, height, set.groundY, c.framing === "two" ? keepInFrame(c.frame, end) : []);
-    return { frame: c.frame, framing: c.framing, on: c.on, reason: c.reason, camera };
+    const group = c.framing === "two" ? groupActors(c.frame, end) : actorsAt(c.frame);
+    const camera = frameShot({ framing: c.framing, on: c.on }, group, width, height, set.groundY, c.framing === "two" ? keepInFrame(c.frame, end) : []);
+    return { frame: c.frame, framing: c.framing, on: c.on, reason: c.reason, camera: banded(camera, group.filter((a) => a.x >= 0 && a.x <= 1)) };
   });
   const punchIns = plan.punchIns.map((p): PunchIn => {
     const a = actorsAt(p.frame).find((x) => x.id === p.on)!;
@@ -90,6 +94,26 @@ export const solveShots = (
     return { frame: p.frame, on: p.on, cx: head.x, cy: head.y, factor: PUNCH_FACTOR, durationFrames: PUNCH_FRAMES };
   });
   return { shots, punchIns, shakes: plan.shakes };
+};
+
+/** Picture band height under `overlay.letterbox` (the full height without one). */
+export const pictureHeightOf = (tl: Pick<Timeline, "width" | "height" | "letterbox">): number => (tl.letterbox ? Math.min(tl.height, Math.round(tl.width / tl.letterbox)) : tl.height);
+
+/**
+ * A shot inside letterbox bars. Group shots (`actors` given) drop so the highest head sits just
+ * under the top bar: a knees-up two-shot, the way a scope frame cuts it. Every shot is then
+ * clamped to the picture band, so the bars may cover stage past the set's top and bottom edges.
+ */
+export const letterboxShot = (cam: Camera, actors: readonly StageActor[], width: number, height: number, pictureHeight: number, groundY: number): Camera => {
+  const s = Math.max(1, cam.scale);
+  let cy = cam.cy;
+  if (actors.length) {
+    const top = Math.min(...actors.map((a) => { const h = headInStage(a, width, groundY); return h.head.y - 1.45 * h.R; }));
+    const bandTop = (height - pictureHeight) / 2;
+    // Screen y of `top` = H/2 + s·(top − cy) = bandTop + 4% of the band.
+    cy = top - (bandTop + 0.04 * pictureHeight - height / 2) / s;
+  }
+  return clampCamera({ scale: s, cx: cam.cx, cy }, width, height, pictureHeight);
 };
 
 const SHAKE_PX = 22;
@@ -122,10 +146,11 @@ export const shotAt = (tl: Pick<Timeline, "shots">, frame: number): ShotKey => {
 };
 
 /** Camera at `frame`: the latest cut, plus a punch-in since that cut, plus any shake. */
-export const cameraAt = (tl: Pick<Timeline, "shots" | "punchIns" | "shakes" | "width" | "height" | "focus" | "pushes">, frame: number): Camera => {
+export const cameraAt = (tl: Pick<Timeline, "shots" | "punchIns" | "shakes" | "width" | "height" | "focus" | "pushes" | "letterbox">, frame: number): Camera => {
   const shot = shotAt(tl, frame);
+  const band = pictureHeightOf(tl);
   let cam = focusAt(tl.focus ?? [], frame, shot.camera);
-  if (tl.pushes) cam = pushCamera(tl.pushes, shot.frame, frame, cam, tl.width, tl.height);
+  if (tl.pushes) cam = pushCamera(tl.pushes, shot.frame, frame, cam, tl.width, tl.height, band);
   let punch: PunchIn | undefined;
   for (const p of tl.punchIns) if (p.frame <= frame && p.frame >= shot.frame) punch = p;
   if (punch) {
@@ -136,6 +161,7 @@ export const cameraAt = (tl: Pick<Timeline, "shots" | "punchIns" | "shakes" | "w
       { scale: s, cx: punch.cx - (cam.scale / s) * (punch.cx - cam.cx), cy: punch.cy - (cam.scale / s) * (punch.cy - cam.cy) },
       tl.width,
       tl.height,
+      band,
     );
   }
   for (const sh of tl.shakes) {
@@ -149,6 +175,7 @@ export const cameraAt = (tl: Pick<Timeline, "shots" | "punchIns" | "shakes" | "w
       { scale, cx: cam.cx + amp * noise(`shake-${sh.frame}`, "x", t * 0.9), cy: cam.cy + amp * noise(`shake-${sh.frame}`, "y", t * 0.9) },
       tl.width,
       tl.height,
+      band,
     );
   }
   return cam;

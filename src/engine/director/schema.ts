@@ -62,8 +62,10 @@ export type Action = z.infer<typeof ActionSchema>;
 export const ACTION_KINDS = ActionSchema.options.map((o) => o.shape.do.value);
 export const ShotSchema = z.strictObject({
   framing: z.enum(FRAMINGS),
-  /** Cast member for face framings (`medium`, `close`, `extreme`). */
+  /** Cast member for face framings (`medium`, `close`, `extreme`, `ots`). */
   on: z.string().optional(),
+  /** `ots` only: whose shoulder is in the foreground (the one `on` is talking to). */
+  over: z.string().min(1).optional(),
   /** Accepted for readability: a framing change is always a hard cut. */
   cut: z.boolean().optional(),
   /** When in the beat the cut happens (default: beat start). */
@@ -142,6 +144,7 @@ export const CastSchema = z.strictObject({
 });
 export type CastMember = z.infer<typeof CastSchema>;
 
+import { FrameOverlayFields } from "./cinemaSchema";
 export { TRANSITIONS, TransitionSchema, CardSchema, type Transition, type Card } from "./cues";
 import { CardSchema, TransitionSchema, type Card } from "./cues";
 
@@ -242,7 +245,7 @@ export const SkitSchema = z
         /** "Who's wrong?" meter across the top; beats tip it with `verdict` (`director/verdictSchema.ts`). Replaces `pov` and `hook`. */
         verdict: VerdictSchema.optional(),
         subtitles: z.boolean().default(true),
-        /** Subtitle spot: y (fraction of height) and px size, clamped to the safe area. Omitted: the style's. */ captions: z.strictObject({ y: z.number().min(0).max(1).optional(), fontSize: z.number().int().min(32).max(140).optional() }).optional(),
+        /** Subtitle spot: y (fraction of height) and px size, clamped to the safe area. Omitted: the style's. */ ...FrameOverlayFields,
       })
       .default({ subtitles: true }),
     timing: TimingSchema,
