@@ -44,6 +44,7 @@ const ScreenInsert: OverlayView = ({ frame, durationInFrames, width: W, height: 
           </div>
           <div style={{ padding: `${fs * 0.9}px ${fs * 1.1}px` }}>
             {p.heading ? <div style={{ color: INK, fontSize: fs * 1.25, fontWeight: 700, marginBottom: fs * 0.7 }}>{p.heading}</div> : null}
+            {p.body ? <div style={{ color: INK, opacity: ramp(frame, 4, 12), fontSize: fs * 0.95, lineHeight: 1.45, whiteSpace: "pre-wrap", marginBottom: fs * 0.7 }}>{p.body}</div> : null}
             {p.rows.map((r, i) => {
               const on = ramp(frame, 4 + i * p.staggerFrames, 8 + i * p.staggerFrames);
               return (
@@ -111,4 +112,19 @@ const Title: OverlayView = ({ frame, durationInFrames, width: W, height: H, titl
   );
 };
 
-export const seriesViews: OverlayViews = { "series/insert": ScreenInsert, "series/countdown": Countdown, "series/previously": Previously, "series/title": Title };
+/** A name card, low left over the picture: the name, a red rule, the role. */
+const NameCard: OverlayView = ({ frame, durationInFrames, width: W, height: H, titleFont, props }) => {
+  const { name, role } = props as { name: string; role: string };
+  const u = Math.min(W, H);
+  const o = inOut(frame, durationInFrames, 8);
+  const w = ramp(frame, 2, 12);
+  return (
+    <div style={{ position: "absolute", left: W * 0.06, top: H * 0.66, opacity: o, fontFamily: titleFont, color: "#fff", textShadow: "0 2px 12px rgba(0,0,0,0.75)" }}>
+      <div style={{ fontSize: u * 0.042, fontWeight: 800, letterSpacing: u * 0.006, textTransform: "uppercase" }}>{name}</div>
+      <div style={{ height: u * 0.004, width: u * 0.12 * w, background: ALERT, margin: `${u * 0.008}px 0` }} />
+      {role ? <div style={{ fontSize: u * 0.026, fontWeight: 500, opacity: 0.9 }}>{role}</div> : null}
+    </div>
+  );
+};
+
+export const seriesViews: OverlayViews = { "series/name": NameCard, "series/insert": ScreenInsert, "series/countdown": Countdown, "series/previously": Previously, "series/title": Title };

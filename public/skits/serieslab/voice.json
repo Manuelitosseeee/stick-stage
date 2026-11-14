@@ -4,30 +4,30 @@
     {
       "id": "r1",
       "speaker": "boss",
-      "text": "Every team gets a score. Friday, the board sees the list.",
+      "text": "Thirty percent. By Friday.",
       "audio": "voice/r1.wav",
-      "durationMs": 3749
+      "durationMs": 2462
     },
     {
       "id": "r2",
       "speaker": "dev",
-      "text": "And who decides the score?",
+      "text": "And a program decides who goes?",
       "audio": "voice/r2.wav",
-      "durationMs": 1283
+      "durationMs": 1826
     },
     {
       "id": "r3",
       "speaker": "boss",
       "text": "Not us.",
       "audio": "voice/r3.wav",
-      "durationMs": 651
+      "durationMs": 605
     },
     {
       "id": "a1",
       "speaker": "boss",
       "text": "You're still here.",
       "audio": "voice/a1.wav",
-      "durationMs": 779
+      "durationMs": 735
     },
     {
       "id": "a2",
@@ -39,51 +39,23 @@
     {
       "id": "a3",
       "speaker": "boss",
-      "text": "I'm paid to be.",
+      "text": "Tally finished the ranking.",
       "audio": "voice/a3.wav",
-      "durationMs": 872
-    },
-    {
-      "id": "a4",
-      "speaker": "dev",
-      "text": "So am I. Allegedly.",
-      "audio": "voice/a4.wav",
-      "durationMs": 1673
-    },
-    {
-      "id": "a6",
-      "speaker": "dev",
-      "text": "You didn't come over to say goodnight.",
-      "audio": "voice/a6.wav",
-      "durationMs": 1335
-    },
-    {
-      "id": "a7",
-      "speaker": "boss",
-      "text": "No.",
-      "audio": "voice/a7.wav",
-      "durationMs": 467
-    },
-    {
-      "id": "c1",
-      "speaker": "boss",
-      "text": "You've seen the draft.",
-      "audio": "voice/c1.wav",
-      "durationMs": 1022
+      "durationMs": 1347
     },
     {
       "id": "c3",
       "speaker": "dev",
-      "text": "Forty-one. Out of a hundred.",
+      "text": "Forty-one. We're last.",
       "audio": "voice/c3.wav",
-      "durationMs": 2350
+      "durationMs": 2855
     },
     {
       "id": "c4",
       "speaker": "dev",
-      "text": "We shipped more than anyone last quarter.",
+      "text": "We shipped more than anyone this year.",
       "audio": "voice/c4.wav",
-      "durationMs": 1743
+      "durationMs": 1630
     },
     {
       "id": "c5",
@@ -102,86 +74,72 @@
     {
       "id": "c7",
       "speaker": "boss",
-      "text": "Honestly? I don't know.",
+      "text": "I asked. Nobody could tell me.",
       "audio": "voice/c7.wav",
-      "durationMs": 1879
-    },
-    {
-      "id": "c8",
-      "speaker": "dev",
-      "text": "Then tell them that.",
-      "audio": "voice/c8.wav",
-      "durationMs": 1081
-    },
-    {
-      "id": "c9",
-      "speaker": "boss",
-      "text": "I did.",
-      "audio": "voice/c9.wav",
-      "durationMs": 568
-    },
-    {
-      "id": "c10",
-      "speaker": "boss",
-      "text": "They said the system doesn't need me to understand it.",
-      "audio": "voice/c10.wav",
-      "durationMs": 2141
+      "durationMs": 2385
     },
     {
       "id": "e1",
       "speaker": "dev",
-      "text": "How many?",
+      "text": "How many of mine?",
       "audio": "voice/e1.wav",
-      "durationMs": 556
+      "durationMs": 842
     },
     {
       "id": "e2",
       "speaker": "boss",
-      "text": "Reed...",
+      "text": "Two.",
       "audio": "voice/e2.wav",
-      "durationMs": 123
+      "durationMs": 657
     },
     {
       "id": "e3",
       "speaker": "dev",
-      "text": "How many of mine?",
-      "audio": "voice/e3.wav",
-      "durationMs": 790
-    },
-    {
-      "id": "e5",
-      "speaker": "boss",
-      "text": "Two.",
-      "audio": "voice/e5.wav",
-      "durationMs": 657
-    },
-    {
-      "id": "e6",
-      "speaker": "dev",
       "text": "Out of five.",
-      "audio": "voice/e6.wav",
+      "audio": "voice/e3.wav",
       "durationMs": 689
     },
     {
-      "id": "e7",
+      "id": "e4",
       "speaker": "boss",
-      "text": "And they want the names from you. Not from me.",
+      "text": "And they want you to choose. By nine tomorrow.",
+      "audio": "voice/e4.wav",
+      "durationMs": 2751
+    },
+    {
+      "id": "e5",
+      "speaker": "dev",
+      "text": "No.",
+      "audio": "voice/e5.wav",
+      "durationMs": 461
+    },
+    {
+      "id": "e6",
+      "speaker": "boss",
+      "text": "Then Tally chooses. And it chose Priya.",
+      "audio": "voice/e6.wav",
+      "durationMs": 2638
+    },
+    {
+      "id": "e7",
+      "speaker": "dev",
+      "text": "Priya's been back from leave three weeks.",
       "audio": "voice/e7.wav",
-      "durationMs": 2450
+      "durationMs": 1802
     },
     {
       "id": "e8",
-      "speaker": "dev",
-      "text": "And if I don't give them any?",
+      "speaker": "boss",
+      "text": "I know. That's why her score is low.",
       "audio": "voice/e8.wav",
-      "durationMs": 1068
+      "durationMs": 2420
     },
     {
-      "id": "e9",
+      "id": "e10",
       "speaker": "boss",
-      "text": "Then it's three.",
-      "audio": "voice/e9.wav",
-      "durationMs": 710
+      "text": "Two names, Reed. I'm sorry.",
+      "audio": "voice/e10.wav",
+      "durationMs": 2630
     }
   ]
 }

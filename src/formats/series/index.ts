@@ -20,6 +20,7 @@ const checks = (doc: SkitDoc, ext: Series | undefined): Diagnostic[] => {
   };
   ext.inserts.forEach((x, i) => needBeat(x.beat, `extensions.series.inserts[${i}].beat`));
   if (ext.countdown) needBeat(ext.countdown.beat, "extensions.series.countdown.beat");
+  ext.names.forEach((x, i) => needBeat(x.beat, `extensions.series.names[${i}].beat`));
   if (ext.previously) {
     const ids = (doc.scenes ?? []).map((s) => s.id);
     if (!doc.scenes) out.push({ level: "error", code: "series-previously", path: "extensions.series.previously", message: `a recap needs "scenes" (the recap scenes, then the episode)` });
@@ -55,6 +56,7 @@ const finish = (program: Program, doc: SkitDoc, ext: Series | undefined): Progra
     add[hit.s]!.overlays.push({ view, from, to, props });
   };
   for (const { beat, atMs, durationMs, ...screen } of ext.inserts) place(beat, atMs, durationMs, "series/insert", { ...screen, toastFrames: msToFrame(screen.toastMs, fps), staggerFrames: msToFrame(screen.staggerMs, fps) });
+  for (const { beat, atMs, durationMs, name, role } of ext.names) place(beat, atMs, durationMs, "series/name", { name, role: role ?? "" });
   if (ext.countdown) {
     const { beat, atMs, durationMs, value, label } = ext.countdown;
     place(beat, atMs, durationMs, "series/countdown", { value, label });
@@ -97,7 +99,7 @@ const review = (_doc: SkitDoc, ext: Series | undefined, program: Program): Diagn
 
 export const series = defineFormat<Series>({
   id: "series",
-  description: "Serialized drama episode: screen inserts, countdown card, previously-on recap, episode title.",
+  description: "Serialized drama episode: screen inserts, name cards, countdown card, previously-on recap, episode title.",
   schema: SeriesSchema,
   defaultAspect: "16:9",
   defaultStyle: "story",

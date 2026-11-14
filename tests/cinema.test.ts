@@ -113,8 +113,10 @@ describe("series format", () => {
     const r = compile(lab);
     const [recap, desk] = r.program.scenes;
     expect(recap!.timeline.lights![0]).toMatchObject({ frame: 0, mood: "memory" });
-    expect(recap!.timeline.overlays!.map((o) => o.view)).toEqual(["series/previously"]);
-    expect(desk!.timeline.overlays!.map((o) => o.view).sort()).toEqual(["series/countdown", "series/insert", "series/insert", "series/title"]);
+    expect(recap!.timeline.overlays!.map((o) => o.view).sort()).toEqual(["series/insert", "series/previously"]);
+    expect(desk!.timeline.overlays!.map((o) => o.view).sort()).toEqual(["series/countdown", "series/insert", "series/insert", "series/name", "series/name", "series/title"]);
+    const reed = desk!.timeline.overlays!.find((o) => o.view === "series/name")!;
+    expect(reed.props).toEqual({ name: "Reed", role: "Lead developer, Web tools" });
     expect(r.program.width).toBe(1920);
   });
   it("has a view for every overlay it makes", () => {
@@ -124,7 +126,8 @@ describe("series format", () => {
   it("checks beat ids and recap order", () => {
     const ext = lab.extensions.series;
     expect(codes(() => compile({ ...lab, extensions: { series: { ...ext, countdown: { ...ext.countdown, beat: "zz" } } } }))).toContain("series-beat extensions.series.countdown.beat");
-    expect(codes(() => compile({ ...lab, extensions: { series: { ...ext, previously: { scenes: ["desk"] } } } }))).toContain("series-previously extensions.series.previously.scenes[0]");
+    expect(codes(() => compile({ ...lab, extensions: { series: { ...ext, previously: { scenes: ["late"] } } } }))).toContain("series-previously extensions.series.previously.scenes[0]");
+    expect(codes(() => compile({ ...lab, extensions: { series: { ...ext, names: [{ beat: "nope", name: "X" }] } } }))).toContain("series-beat extensions.series.names[0].beat");
   });
   it("needs its extension block", () => expect(codes(() => compile({ ...lab, extensions: undefined }))).toContain("series-missing extensions.series"));
 });

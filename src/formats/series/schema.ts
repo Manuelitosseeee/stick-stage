@@ -13,7 +13,9 @@ export const InsertSchema = z.strictObject({
   device: z.enum(["laptop", "phone", "monitor"]).default("laptop"),
   /** The app's name in the header bar (fictional). */
   app: z.string().min(1).max(24),
-  heading: z.string().min(1).max(40).optional(),
+  heading: z.string().min(1).max(60).optional(),
+  /** A message under the heading (an email, a chat): plain text, blank lines split paragraphs. */
+  body: z.string().min(1).max(360).optional(),
   rows: z
     .array(z.strictObject({ label: z.string().min(1).max(28), value: z.string().max(16).default(""), flag: z.boolean().default(false) }))
     .max(6)
@@ -34,6 +36,14 @@ export const CountdownSchema = z.strictObject({
   label: z.string().min(1).max(30),
 });
 
+/** Who someone is, the first time they're on screen: "REED" / "Lead developer". */
+export const NameCardSchema = z.strictObject({
+  ...timing,
+  durationMs: z.number().min(1200).max(6000).default(2800),
+  name: z.string().min(1).max(24),
+  role: z.string().min(1).max(40).optional(),
+});
+
 export const SeriesSchema = z.strictObject({
   show: z.string().min(1).max(40),
   season: z.number().int().min(1).max(20),
@@ -44,5 +54,7 @@ export const SeriesSchema = z.strictObject({
   previously: z.strictObject({ scenes: z.array(z.string().min(1)).min(1).max(6), label: z.string().min(1).max(40).optional() }).optional(),
   countdown: CountdownSchema.optional(),
   inserts: z.array(InsertSchema).max(12).default([]),
+  /** Name and role cards, low left, one per character's first appearance. */
+  names: z.array(NameCardSchema).max(8).default([]),
 });
 export type Series = z.infer<typeof SeriesSchema>;

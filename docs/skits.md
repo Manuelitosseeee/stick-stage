@@ -271,7 +271,7 @@ Film framing (skit `overlay`, any format):
 - `"letterbox": 2.39`: black bars to that picture aspect. The camera keeps shots inside the picture band, and two-shots drop to knees-up so heads clear the top bar.
 - `"captions": { "look": "plain", "y": 0.936, "fontSize": 38 }`: film subtitles (the whole line, off-white, soft shadow, no word highlight or pop). A `plain` caption isn't clamped to the social safe area, so `y` can put it on the bottom bar.
 
-Format plugins add their own views on top, for example the `series` format's screen inserts, countdown card and previously-on recap (`src/formats/series`, `extensions.series`).
+Format plugins add their own views on top, for example the `series` format's screen inserts (rows, or a `body` for an email or message), name cards (`names`: name and role on a first appearance), countdown card and previously-on recap (`src/formats/series`, `extensions.series`). How to write and stage a drama with them: `skills/drama-series/SKILL.md`.
 
 ## What the director does by default
 
