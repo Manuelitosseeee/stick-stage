@@ -17,4 +17,16 @@ export const DRAMA_PALETTES: Record<string, Palette> = {
     glow: "#ffd68a",
     rim: "#f3e2d0",
   },
+  /** The same city late at night (`city-aerial` variant `night`): ink sky, cold haze, few lit windows. */
+  "city-night": {
+    wallA: "#2c3352",
+    wallB: "#1c2238",
+    floor: "#11152a",
+    accent: "#8fa0d8",
+    shade: "#2a3150",
+    sky: "#3b4670",
+    detail: "#1a2040",
+    glow: "#ffd68a",
+    rim: "#d9def0",
+  },
 };

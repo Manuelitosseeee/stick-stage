@@ -2,6 +2,7 @@ import React from "react";
 import { AbsoluteFill, Easing, interpolate } from "remotion";
 import type { OverlayView, OverlayViews } from "../../engine/remotion";
 import type { Insert } from "./schema";
+import { typedAt } from "./typing";
 
 /** Frame-pure ramp: 0 → 1 over `[a, b]`, clamped. */
 const ramp = (f: number, a: number, b: number, ease = Easing.out(Easing.cubic)) => interpolate(f, [a, b], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: ease });
@@ -27,7 +28,7 @@ const SCREEN: Record<Insert["device"], { w: number; h: number; bezel: number; ra
  * angle with a slow handheld drift. A laptop has its keyboard deck, a monitor its stand, a phone
  * the hand holding it. Rows tick in; a notification drops from the top.
  */
-const ScreenInsert: OverlayView = ({ frame, durationInFrames, width: W, fontFamily, picture, props }) => {
+const ScreenInsert: OverlayView = ({ frame, durationInFrames, fps, width: W, fontFamily, picture, props }) => {
   const p = props as InsertProps;
   const ph = picture.height;
   const u = Math.min(W, ph);
@@ -59,7 +60,7 @@ const ScreenInsert: OverlayView = ({ frame, durationInFrames, width: W, fontFami
               </div>
               <div style={{ padding: `${fs * 0.9}px ${fs * 1.1}px` }}>
                 {p.heading ? <div style={{ color: INK, fontSize: fs * 1.25, fontWeight: 700, marginBottom: fs * 0.7 }}>{p.heading}</div> : null}
-                {p.body ? <div style={{ color: INK, opacity: ramp(frame, 4, 12), fontSize: fs * 0.95, lineHeight: 1.45, whiteSpace: "pre-wrap", marginBottom: fs * 0.7 }}>{p.body}</div> : null}
+                {p.body || p.typing ? <Body p={p} frame={frame} fps={fps} fs={fs} /> : null}
                 {p.rows.map((r, i) => {
                   const on = ramp(frame, 4 + i * p.staggerFrames, 8 + i * p.staggerFrames);
                   return (
@@ -85,6 +86,19 @@ const ScreenInsert: OverlayView = ({ frame, durationInFrames, width: W, fontFami
           <DeviceBase device={p.device} sw={sw + 2 * bez} sh={sh} u={u} />
         </div>
       </div>
+    </div>
+  );
+};
+
+/** The message text; with `typing`, written out live with a blinking cursor. */
+const Body: React.FC<{ p: InsertProps; frame: number; fps: number; fs: number }> = ({ p, frame, fps, fs }) => {
+  const ms = (frame / fps) * 1000;
+  const typed = p.typing ? typedAt(p.body ?? "", p.typing, ms) : undefined;
+  const cursorOn = typed && (typed.busy || Math.floor(ms / 530) % 2 === 0);
+  return (
+    <div style={{ color: INK, opacity: typed ? 1 : ramp(frame, 4, 12), fontSize: fs * 0.95, lineHeight: 1.45, whiteSpace: "pre-wrap", marginBottom: fs * 0.7 }}>
+      {typed ? typed.text : p.body}
+      {typed ? <span style={{ display: "inline-block", width: fs * 0.08, height: fs * 1.05, marginLeft: fs * 0.05, verticalAlign: "text-bottom", background: ACCENT, opacity: cursorOn ? 1 : 0 }} /> : null}
     </div>
   );
 };

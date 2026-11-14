@@ -37,13 +37,13 @@ export const LIGHT_LOOKS: Record<LightMood, LightLook> = {
   fluorescent: { tint: [205, 238, 218], tintAlpha: 0.18, saturate: 0.85, brightness: 1.02, contrast: 1.05, vignette: 0.18 },
   dusk: { tint: [255, 170, 110], tintAlpha: 0.24, saturate: 1, brightness: 0.92, contrast: 1, vignette: 0.3 },
   night: { tint: [70, 90, 160], tintAlpha: 0.4, saturate: 0.7, brightness: 0.72, contrast: 1.05, vignette: 0.5 },
-  tense: { tint: [190, 70, 60], tintAlpha: 0.12, saturate: 0.55, brightness: 0.85, contrast: 1.15, vignette: 0.6 },
+  tense: { tint: [200, 62, 55], tintAlpha: 0.2, saturate: 0.5, brightness: 0.8, contrast: 1.22, vignette: 0.74 },
   memory: { tint: [240, 215, 170], tintAlpha: 0.26, saturate: 0.35, brightness: 1.02, contrast: 0.9, vignette: 0.45 },
   glow: { tint: [90, 140, 220], tintAlpha: 0.36, saturate: 0.6, brightness: 0.66, contrast: 1.1, vignette: 0.65 },
   /** Hard drama: a warm practical key from frame left, deep falloff, crushed corners. */
-  lowkey: { tint: [255, 196, 140], tintAlpha: 0.2, saturate: 0.72, brightness: 0.7, contrast: 1.28, vignette: 0.82, key: { x: 0.3, y: 0.32, alpha: 0.42 } },
+  lowkey: { tint: [255, 186, 124], tintAlpha: 0.28, saturate: 0.7, brightness: 0.68, contrast: 1.3, vignette: 0.85, key: { x: 0.3, y: 0.32, alpha: 0.48 } },
   /** Grey daylight through a window on frame right: cool, contrasty, faces half lit. */
-  window: { tint: [176, 200, 236], tintAlpha: 0.22, saturate: 0.68, brightness: 0.82, contrast: 1.22, vignette: 0.66, key: { x: 0.74, y: 0.28, alpha: 0.36 } },
+  window: { tint: [150, 184, 240], tintAlpha: 0.32, saturate: 0.6, brightness: 0.8, contrast: 1.24, vignette: 0.7, key: { x: 0.74, y: 0.28, alpha: 0.42 } },
 };
 
 /** `panX` / `panY`: stage px the view centre drifts over the push (absent: none). */

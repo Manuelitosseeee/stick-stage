@@ -16,6 +16,8 @@ export const InsertSchema = z.strictObject({
   heading: z.string().min(1).max(60).optional(),
   /** A message under the heading (an email, a chat): plain text, blank lines split paragraphs. */
   body: z.string().min(1).max(360).optional(),
+  /** The body being written: each step (ms after the insert is up) backspaces to the shared start and types the new text. */
+  typing: z.array(z.strictObject({ atMs: z.number().min(0).max(20000), text: z.string().max(360) })).max(8).optional(),
   rows: z
     .array(z.strictObject({ label: z.string().min(1).max(28), value: z.string().max(16).default(""), flag: z.boolean().default(false) }))
     .max(6)

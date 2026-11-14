@@ -8,7 +8,8 @@ import { edge, partX, SET_LINE, type PartComponent } from "./types";
  * two hazy skyline layers, one hero glass tower (its sign is `text`), and dark rooftops in front.
  * Sized to the frame, not to figures: a cast never stands in it. Lit windows come on at random;
  * the tower's window at `AERIAL_WINDOW` is always lit (a push-in target).
- * Ambient motion: clouds drift and the mast light blinks (frame-pure).
+ * Ambient motion: clouds drift and the mast light blinks (frame-pure). `variant: "night"`: no
+ * sun, stars, and most offices dark, so the one lit window stands alone.
  */
 
 /** The hero tower's always-lit window, fractions of the frame (for a `push` that ends on it). */
@@ -44,6 +45,9 @@ export const CityAerial: PartComponent = ({ part, palette, W, H, seed, frame = 0
   const fh = (H - top) / floors;
   const cw = tw / cols;
   const blink = Math.floor(frame / 24) % 3 === 0;
+  const night = part.variant === "night";
+  /** Share of windows lit: dusk is busy, night is a few late workers. */
+  const litAbove = night ? 0.965 : 0.8;
   const drift = (frame * 0.35) % (W * 1.4);
   return (
     <g>
@@ -64,7 +68,11 @@ export const CityAerial: PartComponent = ({ part, palette, W, H, seed, frame = 0
         </linearGradient>
       </defs>
       <rect width={W} height={H} fill={`url(#${id("sky")})`} />
-      <circle cx={W * 0.2} cy={horizon - H * 0.05} r={H * 0.07} fill={lighten(palette.accent, 0.35)} opacity={0.9} />
+      {night ? (
+        Array.from({ length: 40 }, (_, k) => <circle key={k} cx={W * rand(seed, `st${k}`)} cy={H * randRange(seed, `sy${k}`, 0.02, 0.45)} r={H * randRange(seed, `sr${k}`, 0.0012, 0.0028)} fill={lighten(palette.sky, 0.7)} opacity={0.8} />)
+      ) : (
+        <circle cx={W * 0.2} cy={horizon - H * 0.05} r={H * 0.07} fill={lighten(palette.accent, 0.35)} opacity={0.9} />
+      )}
       {[0, 1, 2].map((k) => {
         const cx = ((W * (0.1 + 0.42 * k) + drift * (0.6 + 0.2 * k)) % (W * 1.4)) - W * 0.2;
         const cy = H * (0.1 + 0.07 * k);
@@ -81,7 +89,7 @@ export const CityAerial: PartComponent = ({ part, palette, W, H, seed, frame = 0
           <g key={`m${b.i}`}>
             <rect x={b.x} y={y0} width={b.w} height={H - y0} fill={fill} stroke={edge(fill, 0.06)} strokeWidth={SET_LINE * 0.6} />
             {Array.from({ length: 40 }, (_, k) => {
-              if (rand(seed, `mw${b.i}-${k}`) < 0.72) return null;
+              if (rand(seed, `mw${b.i}-${k}`) < (night ? 0.93 : 0.72)) return null;
               const wx = b.x + b.w * randRange(seed, `mx${b.i}-${k}`, 0.1, 0.85);
               const wy = y0 + (H - y0) * randRange(seed, `my${b.i}-${k}`, 0.04, 0.7);
               return <rect key={k} x={wx} y={wy} width={W * 0.004} height={H * 0.008} fill={glowWin} opacity={0.8} />;
@@ -100,7 +108,7 @@ export const CityAerial: PartComponent = ({ part, palette, W, H, seed, frame = 0
           const x = tx - tw / 2 + c * cw + cw * 0.18;
           const y = top + H * 0.045 + r * fh;
           const always = Math.abs(x + cw * 0.32 - AERIAL_WINDOW.x * W) < cw * 0.5 && Math.abs(y + fh * 0.3 - AERIAL_WINDOW.y * H) < fh * 0.5;
-          const on = always || rand(seed, `tw${k}`) > 0.8;
+          const on = always || rand(seed, `tw${k}`) > litAbove;
           return <rect key={k} x={x} y={y} width={cw * 0.64} height={fh * 0.6} fill={on ? glowWin : darken(palette.shade, 0.12)} opacity={on ? 0.95 : 0.55} />;
         })}
         {part.text ? (

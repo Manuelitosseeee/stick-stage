@@ -54,11 +54,14 @@ Scene length 60–120 s; an episode is 4–6 scenes with a recap and a countdown
   from the person who'd say it.
 - **Interruptions and silences** are lines too: "Reed..." then a cut; a `silent` beat for the
   look that answers.
+- **Logic pass:** read every line against the ones before it: tense, cause, who knows what. "Then
+  Tally chooses. And it chose Priya." contradicts itself (it can't have chosen if it only chooses later).
 - **Ban:** "As you know", "We need to talk about", explaining feelings ("I feel betrayed"),
   quips that break the tension, any line both characters could say.
 - **For the TTS** (local Chatterbox or Kokoro): punctuation is the acting. `...` holds a beat,
   `?` lifts, short sentences land. Use `delivery` words the voice rules know (`src/engine/voice/phrasing.ts`):
   `slow`/`dramatic`, `hushed`/`whisper`, `sad`/`tired`, `angry`/`annoyed`, `shocked`. Others are ignored. `spoken` fixes pronunciation without changing the caption.
+  Chatterbox stutters on one-word lines ("Two." came out "Tee-two"): give it 2–4 words ("Two of them.").
 
 ## 4. Staging
 
@@ -67,6 +70,12 @@ Scene length 60–120 s; an episode is 4–6 scenes with a recap and a countdown
 **Episode shape:** hook (recap, ≤ 15 s) → title over an establishing B-roll (an exterior with
 `calm`, 6–9 s) → interior B-roll (the empty room, a face in screen light, 3–4 s each) → the scene
 → cliffhanger. The B-roll is the breath before the tension; the music only turns when the scene does.
+
+**B-roll only when it earns its place.** A B-roll shot must do one of these, or cut it:
+- move time or place (arriving at the building; late night now),
+- show someone alone with a feeling before or after a line (Nell outside the door, deciding to go in),
+- bookend: echo an earlier shot so the change shows (dusk tower → the same tower at night, one window lit).
+Never between two lines of an argument; never two in a row without a reason; 2–8 s each.
 
 **B-roll and camera moves** (`push` on a silent beat):
 
@@ -77,6 +86,8 @@ Scene length 60–120 s; an episode is 4–6 scenes with a recap and a countdown
 | Face in screen light | `"shot": { "framing": "close", "on": "…" }`, `"push": { "factor": 1.06, "rise": 0.02 }` |
 | Creep in during an argument | two-shot, `"push": { "factor": 1.15, "pan": 0.03 }` |
 | Pull back to leave someone alone | `"shot": { "framing": "medium", "on": "…" }`, `"push": { "factor": 0.45 }` |
+| Late-night bookend | scene with `"set": "city-night-aerial"`, `"cast": []`: `"push": { "factor": 1.5, "pan": 0.02, "rise": 0.09 }` toward the one lit window |
+| Hesitation before an entrance | silent `close` on the visitor, `push` 1.06, an `expression` change halfway (sad → deadpan: she puts the mask on) |
 
 **Screens are in the scene, never a cutaway:** an insert draws the device over the current shot
 (blurred and dimmed behind it), so give the insert's beat a shot that belongs there: the reader in
@@ -118,7 +129,9 @@ the cliffhanger's last word, `stop` into black.
 
 **Series furniture** (`extensions.series`): `previously` (recap scenes first, under 15 s, only the
 facts this episode needs), title after the recap, `names` on first appearances, `inserts` for
-facts (`body` for an email or message, `rows` for a ranking, `toast` for the alert), `countdown`
+facts (`body` for an email or message, `rows` for a ranking, `toast` for the alert), `typing` to
+show a choice being made on screen (type a name, delete it, type another: the viewer sees the
+decision, not just the result; a surprising result with no visible choice reads as a mistake), `countdown`
 once per episode near the end.
 
 ## 5. Build, voice, check

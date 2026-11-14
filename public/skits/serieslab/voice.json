@@ -102,9 +102,9 @@
     {
       "id": "e2",
       "speaker": "boss",
-      "text": "Two.",
+      "text": "Two of them.",
       "audio": "voice/e2.wav",
-      "durationMs": 657
+      "durationMs": 698
     },
     {
       "id": "e3",
@@ -130,9 +130,9 @@
     {
       "id": "e6",
       "speaker": "boss",
-      "text": "Then Tally chooses. And it chose Priya.",
+      "text": "Then Tally decides. And Priya's at the bottom of its list.",
       "audio": "voice/e6.wav",
-      "durationMs": 2638
+      "durationMs": 3331
     },
     {
       "id": "e7",

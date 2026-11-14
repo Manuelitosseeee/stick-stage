@@ -111,11 +111,12 @@ describe("series format", () => {
   const lab = skitOf("serieslab");
   it("lays out the recap, title, inserts and countdown as overlays", () => {
     const r = compile(lab);
-    const [recap, city, desk] = r.program.scenes;
+    const [recap, city, desk, , alone] = r.program.scenes;
     expect(city!.timeline.overlays!.map((o) => o.view)).toEqual(["series/title"]);
+    expect(alone!.timeline.overlays!.map((o) => o.view).sort()).toEqual(["series/countdown", "series/insert"]);
     expect(recap!.timeline.lights![0]).toMatchObject({ frame: 0, mood: "memory" });
     expect(recap!.timeline.overlays!.map((o) => o.view).sort()).toEqual(["series/insert", "series/previously"]);
-    expect(desk!.timeline.overlays!.map((o) => o.view).sort()).toEqual(["series/countdown", "series/insert", "series/insert", "series/name", "series/name"]);
+    expect(desk!.timeline.overlays!.map((o) => o.view).sort()).toEqual(["series/insert", "series/name", "series/name"]);
     const reed = desk!.timeline.overlays!.find((o) => o.view === "series/name")!;
     expect(reed.props).toEqual({ name: "Reed", role: "Lead developer, Web tools" });
     expect(r.program.width).toBe(1920);
