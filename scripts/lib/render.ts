@@ -4,6 +4,7 @@ import { needsPrep, prepSkit as prepIn, remotionFfmpeg, rhubarb, wavProbe } from
 import { DOCTOR_HINT, rhubarbStatus } from "./doctor";
 import { prepSkit } from "./prep";
 import { BACKEND, ROOT, WS } from "./tools";
+import { defaultRenderOut } from "./episodePath";
 
 /** Prep the voice / clips if there are any (cached). Returns warnings. */
 export const prepIfVoiced = (id: string, log: (s: string) => void = console.log): string[] => {
@@ -25,15 +26,17 @@ export const prepLocal = (id: string, log: (s: string) => void = console.log) =>
   return r;
 };
 
-export type RenderOptions = { debug?: boolean; frames?: [number, number]; out?: string; quiet?: boolean; lang?: string; quality?: "draft" };
+export type RenderOptions = { debug?: boolean; frames?: [number, number]; out?: string; quiet?: boolean; lang?: string; quality?: "draft"; /** Per-frame load limit (Remotion default 30 s); long, audio-heavy episodes may need more. */ timeoutMs?: number; /** Browser tabs in parallel (Remotion default: half the cores). */ concurrency?: number; /** Work-folder kind override (`3d`, `test`…); default inferred from the skit. */ kind?: string };
 
 export const renderSkitMp4 = async (id: string, o: RenderOptions = {}): Promise<string> => {
-  const out = path.resolve(o.out ?? path.join(ROOT, "out", `${id}${o.debug ? "-debug" : ""}.mp4`));
+  const out = path.resolve(o.out ?? defaultRenderOut(ROOT, id, { debug: o.debug, frames: o.frames, kind: o.kind }));
   let last = -1;
   await BACKEND.renderSkit(id, out, {
     debug: o.debug,
     frames: o.frames,
     lang: o.lang,
+    ...(o.timeoutMs ? { timeoutInMilliseconds: o.timeoutMs } : {}),
+    ...(o.concurrency ? { concurrency: o.concurrency } : {}),
     ...(o.quality === "draft" ? { scale: 0.5, x264Preset: "ultrafast" as const } : {}),
     onProgress: (p) => {
       const pct = Math.floor(p * 10) * 10;

@@ -17,12 +17,11 @@ export const Label: React.FC<DrawProps<LabelP>> = ({ p, w, h, theme, reveal, fon
       {p.pill ? (
         <rect
           x={f2(px)}
-          y={f2(h / 2 - size * 0.75)}
+          y={f2(h / 2 - size * (theme.modern ? 0.8 : 0.75))}
           width={f2(tw)}
-          height={f2(size * 1.5)}
-          rx={f2(size * 0.4)}
-          fill={theme.paper}
-          opacity={0.92}
+          height={f2(size * (theme.modern ? 1.6 : 1.5))}
+          rx={f2(size * (theme.modern ? 0.8 : 0.4))}
+          {...(theme.modern ? { fill: "rgba(244,238,225,0.08)", stroke: "rgba(244,238,225,0.16)", strokeWidth: f2(Math.max(1, size * 0.05)) } : { fill: theme.paper, opacity: 0.92 })}
         />
       ) : null}
       <Txt
@@ -35,6 +34,7 @@ export const Label: React.FC<DrawProps<LabelP>> = ({ p, w, h, theme, reveal, fon
         weight={p.weight}
         italic={p.italic}
         fontFamily={fontFamily}
+        role={theme.modern ? (p.font ?? "title") : undefined}
       >
         {p.text}
       </Txt>

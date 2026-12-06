@@ -1,6 +1,7 @@
 import { darken, lighten, mix } from "../lib/color";
 import { STORY_PALETTES } from "./storyPalettes";
 import { CREW_PALETTES } from "./crewPalettes";
+import { DRAMA_PALETTES } from "./dramaPalettes";
 
 export type Palette = {
   wallA: string;
@@ -279,6 +280,8 @@ export const PALETTES: Record<string, Palette> = {
     sky: "#d8ed9f",
     detail: "#f6ffe0",
   },
+  /** Look 2.0 `cipher-wash` (ink-teal): accent amber, sky mint, detail cream digits; cream rim. */
+  "explainer-cipher": { wallA: "#0B1D26", wallB: "#12313B", floor: "#0B1D26", accent: "#FFB000", shade: "#071318", sky: "#3DDC97", detail: "#F4EEE1", rim: "#F4EEE1" },
   /** A bright, clean lab. */
   "lab-white": {
     wallA: "#e6eef0",
@@ -295,6 +298,8 @@ export const PALETTES: Record<string, Palette> = {
 Object.assign(PALETTES, STORY_PALETTES);
 /** The relatable three-person channel (`crew` kit): saturated, high-contrast places. */
 Object.assign(PALETTES, CREW_PALETTES);
+/** Drama establishing shots (B-roll exteriors): see `dramaPalettes.ts`. */
+Object.assign(PALETTES, DRAMA_PALETTES);
 
 /** Tones every part may use, derived from the seven tokens (still no raw hex in parts). */
 export const derived = (p: Palette) => ({

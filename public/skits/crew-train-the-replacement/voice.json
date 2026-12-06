@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "lines": [
+    {
+      "id": "l1",
+      "speaker": "ollie",
+      "text": "Like Canva, Mitch's job is moving to a hub.",
+      "audio": "voice/l1.wav",
+      "durationMs": 2777
+    },
+    {
+      "id": "l2",
+      "speaker": "maya",
+      "text": "Oh, Mitch.",
+      "audio": "voice/l2.wav",
+      "durationMs": 945
+    },
+    {
+      "id": "l3",
+      "speaker": "mitch",
+      "text": "It's fine. I just have to train the new guy first.",
+      "audio": "voice/l3.wav",
+      "durationMs": 3810
+    },
+    {
+      "id": "l4",
+      "speaker": "ollie",
+      "text": "You're training your own replacement? Over video?",
+      "audio": "voice/l4.wav",
+      "durationMs": 2882
+    },
+    {
+      "id": "l5",
+      "speaker": "mitch",
+      "text": "Yeah. I'm doing it slowly. Like, really slowly.",
+      "audio": "voice/l5.wav",
+      "durationMs": 4518
+    },
+    {
+      "id": "l6",
+      "speaker": "ollie",
+      "text": "Canva moved twelve hundred people! They won't wait for you!",
+      "audio": "voice/l6.wav",
+      "durationMs": 3472
+    },
+    {
+      "id": "l7",
+      "speaker": "mitch",
+      "text": "So far I've shown him where the good mugs are.",
+      "audio": "voice/l7.wav",
+      "durationMs": 2630
+    },
+    {
+      "id": "l8",
+      "speaker": "ollie",
+      "text": "Has he asked you anything about the actual work?",
+      "audio": "voice/l8.wav",
+      "durationMs": 2620
+    },
+    {
+      "id": "l9",
+      "speaker": "mitch",
+      "text": "Not once. Maya, isn't that weird?",
+      "audio": "voice/l9.wav",
+      "durationMs": 3113
+    },
+    {
+      "id": "l10",
+      "speaker": "maya",
+      "text": "He doesn't need to. He's been doing it since Monday.",
+      "audio": "voice/l10.wav",
+      "durationMs": 2864
+    }
+  ]
+}

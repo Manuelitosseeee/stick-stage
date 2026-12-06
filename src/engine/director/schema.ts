@@ -22,7 +22,8 @@ import { DatasetSchema, SpokenNumberSchema } from "./data";
 
 export { AnchorSchema, type Anchor } from "./anchor";
 import { AnchorSchema } from "./anchor";
-import { AudioSourceSchema, TextCueSchema } from "./cues";
+import { CinemaBeatFields, SceneLightField } from "./cinemaSchema";
+import { AudioSourceSchema, TextCueSchema, TimingSchema } from "./cues";
 import { VerdictSchema } from "./verdictSchema";
 
 const who = z.string().min(1);
@@ -61,8 +62,10 @@ export type Action = z.infer<typeof ActionSchema>;
 export const ACTION_KINDS = ActionSchema.options.map((o) => o.shape.do.value);
 export const ShotSchema = z.strictObject({
   framing: z.enum(FRAMINGS),
-  /** Cast member for face framings (`medium`, `close`, `extreme`). */
+  /** Cast member for face framings (`medium`, `close`, `extreme`, `ots`). */
   on: z.string().optional(),
+  /** `ots` only: whose shoulder is in the foreground (the one `on` is talking to). */
+  over: z.string().min(1).optional(),
   /** Accepted for readability: a framing change is always a hard cut. */
   cut: z.boolean().optional(),
   /** When in the beat the cut happens (default: beat start). */
@@ -121,6 +124,7 @@ export const BeatSchema = z.strictObject({
   numbers: z.array(SpokenNumberSchema).max(8).optional(),
   /** Verdict meter after this line: the share (0–100) blaming the meter's left side. Needs `overlay.verdict`. */
   verdict: z.number().min(0).max(100).optional(),
+  ...CinemaBeatFields,
 });
 export type Beat = z.infer<typeof BeatSchema>;
 
@@ -140,6 +144,7 @@ export const CastSchema = z.strictObject({
 });
 export type CastMember = z.infer<typeof CastSchema>;
 
+import { FrameOverlayFields } from "./cinemaSchema";
 export { TRANSITIONS, TransitionSchema, CardSchema, type Transition, type Card } from "./cues";
 import { CardSchema, TransitionSchema, type Card } from "./cues";
 
@@ -197,20 +202,10 @@ export const SceneSchema = z.strictObject({
   music: z.string().min(1).optional(),
   /** Explainers: this scene starts a YouTube chapter with this title. */
   chapter: z.string().min(1).max(60).optional(),
+  ...SceneLightField,
   beats: z.array(BeatSchema).min(1),
 });
 export type Scene = z.infer<typeof SceneSchema>;
-
-const TimingSchema = z
-  .strictObject({
-    /** Before the first beat. Short: the hook plays within the first second. */
-    leadInMs: z.number().min(0).max(3000).default(300),
-    /** Default silence between beats (a beat's `pauseBeforeMs` replaces it). */
-    gapMs: z.number().min(0).max(3000).default(250),
-    /** After the last beat. */
-    tailMs: z.number().min(0).max(5000).default(700),
-  })
-  .default({ leadInMs: 300, gapMs: 250, tailMs: 700 });
 
 /** Title, frame and post text. Defined in `meta.ts` so this file stays under the line cap. */
 export { MetaSchema } from "./meta";
@@ -227,8 +222,10 @@ export const SkitSchema = z
     /** A described place instead of `set` (story kit, `set/compose.ts`); scenes may each have their own. */
     place: PlaceSchema.optional(),
     ...lookFields,
-    /** `explainer`: a narrated 16:9 data story (`docs/explainer.md`): 16:9 by default, cast optional, variety checks. */
-    format: z.enum(["skit", "explainer"]).optional(),
+    /** `explainer`: a narrated 16:9 data story (`docs/explainer.md`). Any other value names a format plugin (`src/formats`). */
+    format: z.union([z.enum(["skit", "explainer"]), z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "lowercase words joined by hyphens")]).optional(),
+    /** Data for the named format plugin, keyed by its id; the plugin validates it. */
+    extensions: z.record(z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/), z.unknown()).optional(),
     /** Explainers: tables figures and spoken numbers reference as `"@id.column"` (`director/data.ts`). */
     datasets: z.record(z.string().regex(/^[A-Za-z0-9_-]+$/), DatasetSchema).optional(),
     /** Who is on stage. An explainer with a narrator may have nobody. */
@@ -248,7 +245,7 @@ export const SkitSchema = z
         /** "Who's wrong?" meter across the top; beats tip it with `verdict` (`director/verdictSchema.ts`). Replaces `pov` and `hook`. */
         verdict: VerdictSchema.optional(),
         subtitles: z.boolean().default(true),
-        /** Subtitle spot: y (fraction of height) and px size, clamped to the safe area. Omitted: the style's. */ captions: z.strictObject({ y: z.number().min(0).max(1).optional(), fontSize: z.number().int().min(32).max(140).optional() }).optional(),
+        /** Subtitle spot: y (fraction of height) and px size, clamped to the safe area. Omitted: the style's. */ ...FrameOverlayFields,
       })
       .default({ subtitles: true }),
     timing: TimingSchema,
@@ -256,6 +253,8 @@ export const SkitSchema = z
     labels: z.array(PartLabelSchema).max(6).optional(),
     /** One bed from the music manifest. Ducked under dialog; silent on the punchline. */
     music: z.string().min(1).optional(),
+    /** The lighting mood the skit opens in (a scene's `light` replaces it). */
+    ...SceneLightField,
     /** Head beats and one gesture per line. Omitted means on. */
     speechMotion: z.enum(["auto", "off"]).optional(),
     /** How the director cuts. Omitted: the series style, else classic. */

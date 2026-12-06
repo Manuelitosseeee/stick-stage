@@ -122,10 +122,10 @@ fifty dollars…") instead of the claim.
   `cover_long()` / `cover_short()` return the figures; the opening scene uses them as its figures
   (long: a one-line scene `cover` before the cold open; short: its first scene), and a silent
   one-scene skit renders the still from the same list, so cover and frame 0 never drift apart:
-  - `<id>-cover` (16:9) → `out/<id>-cover.png`: upload as the long video's thumbnail.
-  - `<id>-short-cover` (9:16) → `out/<id>-short-cover.png`: the Short's thumbnail. Shorts pick it
+  - `<id>-cover` (16:9) → `<id>-cover.png` in the work folder (`npx tsx scripts/out.ts <id>`): upload as the long video's thumbnail.
+  - `<id>-short-cover` (9:16) → `<id>-short-cover.png` in the same folder: the Short's thumbnail. Shorts pick it
     from the video's frames (pick frame 0) or take this file as a custom upload.
-  - Render: `pnpm still Skit out/<id>-cover.png --frame=40 --props='{"skit":"<id>-cover"}'` (same
+  - Render: `pnpm still Skit "$(npx tsx scripts/out.ts <id>)/<id>-cover.png" --frame=40 --props='{"skit":"<id>-cover"}'` (same
     for `-short-cover`). Covers need no voice.
 - **Long cover = curiosity question** ("Who had my $50 for 4 years?"); **short cover = the claim**
   ("Your gift card is a loan to the store"), which is also the short's first spoken line (under

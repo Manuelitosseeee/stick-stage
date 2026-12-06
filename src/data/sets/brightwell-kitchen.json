@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "brightwell-kitchen",
+  "aspect": "16:9",
+  "kit": "office",
+  "palette": "butter",
+  "description": "An office kitchen: a counter with a temperamental coffee machine (its screen shows `screen`), a fridge, a clock. Two people stand either side of the machine.",
+  "tags": ["widescreen", "office", "kitchen", "coffee", "break", "friends", "drama"],
+  "groundY": 900,
+  "figureHeightPx": 620,
+  "layers": [
+    { "part": "wall", "pattern": "none" },
+    { "part": "floor" },
+    { "part": "window", "x": 0.16, "y": 0.14, "size": 0.8 },
+    { "part": "clock", "x": 0.5, "y": 0.12 },
+    { "part": "counter", "x": 0.5, "size": 1.1 },
+    { "part": "coffee-machine", "x": 0.44, "y": 0.534, "size": 1.0, "screen": "E-04 DESCALE" },
+    { "part": "fridge", "x": 0.88 }
+  ],
+  "marks": { "left": 0.27, "center": 0.5, "right": 0.66 }
+}

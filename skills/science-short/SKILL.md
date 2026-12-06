@@ -42,7 +42,7 @@ pnpm new <id>                          # stage it into skit.json
 # refine skit.json (below)
 pnpm voice:say <id>                    # dev voices; the harness writes the real voice.json
 pnpm compile <id>                      # diagnostics, shots and why, length
-pnpm render <id>                       # out/<id>.mp4 (draft renders are not gated)
+pnpm render <id>                       # out/<date>_short_<id>/<id>.mp4 (draft renders are not gated)
 pnpm approve <id> --check              # what the owner still has to check
 ```
 
@@ -94,7 +94,7 @@ Keep the screen changing every 3–5 s, one pause at most (≤ 0.6 s) and no dea
    explained.
 2. Render, then look at frames at the hook (frame 0–15), the first laugh, and the punchline. To
    get stills from the MP4:
-   `ffmpeg -i out/<id>.mp4 -vf "select='eq(n\,0)+eq(n\,330)',scale=540:-1,tile=2x1" -frames:v 1 out/check.png`.
+   `W=$(npx tsx scripts/out.ts <id>); ffmpeg -i $W/<id>.mp4 -vf "select='eq(n\,0)+eq(n\,330)',scale=540:-1,tile=2x1" -frames:v 1 $W/check.png`.
 3. Text never covers a face; captions, the hook card and figures don't overlap.
 4. `pnpm test && pnpm typecheck && pnpm lint` if you changed anything outside `public/skits/`.
 

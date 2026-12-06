@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "brightwell-glass-office",
+  "aspect": "16:9",
+  "kit": "office",
+  "palette": "lilac",
+  "description": "A head of department's glass office: a door on the left, a big blinded window behind the desk on the right. Use the `blinds` light for striped shadows.",
+  "tags": ["widescreen", "office", "boss", "manager", "private", "glass office", "drama"],
+  "groundY": 900,
+  "figureHeightPx": 620,
+  "layers": [
+    { "part": "wall", "pattern": "none" },
+    { "part": "floor" },
+    { "part": "door", "x": 0.1 },
+    { "part": "window", "x": 0.7, "y": 0.1, "size": 1.25, "variant": "blinds" },
+    { "part": "plant", "x": 0.44 },
+    { "part": "cabinet", "x": 0.95 },
+    { "part": "chair", "mark": "right", "seatFor": ["right"] }
+  ],
+  "foreground": [{ "part": "desk", "mark": "right", "dx": -0.1, "variant": "laptop" }],
+  "marks": { "left": 0.27, "center": 0.46, "right": 0.76 }
+}

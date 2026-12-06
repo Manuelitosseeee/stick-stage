@@ -93,7 +93,7 @@ export const validate = (p: Project, body: unknown, notes: Readonly<Record<strin
     } else if (hasReply) {
       let doc;
       try {
-        doc = parseSkit(input.skit);
+        doc = parseSkit(input.skit, p.formats ?? []);
       } catch (e) {
         if (e instanceof SkitError) throw new HttpError(422, "invalid-skit", "the skit has errors", { diagnostics: e.diagnostics });
         throw e;
@@ -102,7 +102,7 @@ export const validate = (p: Project, body: unknown, notes: Readonly<Record<strin
       skit = turned.skit;
       corrected = turned.warnings;
     } else if (hasPremise) skit = fromPremise(input.premise, p.lib, p.sets);
-    const d = checkDraft(skit, p, { figures: { equations: typesetForCheck(skit), images: p.images } });
+    const d = checkDraft(skit, p, { figures: { equations: typesetForCheck(skit), images: p.images }, formats: p.formats, music: p.music });
     return {
       ok: d.ok,
       catalogVersion: version,

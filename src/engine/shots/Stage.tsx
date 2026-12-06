@@ -7,6 +7,7 @@ import type { PartLabel, SetDef } from "../set/schema";
 import { getPalette } from "../set/palettes";
 import { Figures } from "../viz/Figures";
 import { themeFor } from "../viz/theme";
+import type { Lettering } from "../text/fonts";
 import type { FigureTrack } from "../viz/track";
 import { FigureFinishFilter, FinishContext, FinishLight, FinishOverlay, type Finish } from "./finish";
 import { nightDrift, NightOverlay } from "./nightFinish";
@@ -49,25 +50,38 @@ export type StageProps = {
   fps?: number;
   /** "flat" (default, the house look) or the opt-in "illustrated" finish (`shots/finish.tsx`). */
   finish?: Finish;
+  /** Depth of field: blur the set's background layer by this many screen px (0: sharp). */
+  backgroundBlur?: number;
+  /** The program's lettering; "modern" (Look 2.0) gives figures the outline-free type and colours. */
+  lettering?: Lettering;
 };
 
 /** Set background → actors → set foreground, under one camera transform. */
-export const Stage: React.FC<StageProps> = ({ set, actors, width, height, frame, camera, fontFamily, labels, figures, fps = 30, finish = "flat" }) => {
+export const Stage: React.FC<StageProps> = ({ set, actors, width, height, frame, camera, fontFamily, labels, figures, fps = 30, finish = "flat", backgroundBlur = 0, lettering }) => {
   const night = finish === "night";
   const cam = night ? nightDrift(camera ?? FULL_FRAME(width, height), frame, width, height) : (camera ?? FULL_FRAME(width, height));
   const palette = getPalette(set.palette);
-  const figs = figures?.length ? { figures, frame, fps, width, height, theme: themeFor(palette), fontFamily } : undefined;
+  // Look 2.0: outline-free figure text in the series colours; labels pick their own voice (`Txt` role).
+  const figs = figures?.length ? { figures, frame, fps, width, height, theme: themeFor(palette, lettering === "modern"), fontFamily } : undefined;
   const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
   const rimId = "rim" + uid;
   const lightId = "light" + uid;
   const finishId = "fin" + uid;
+  const dofId = "dof" + uid;
   const unit = set.figureHeightPx / 640;
   const illustrated = finish === "illustrated";
   const t = `translate(${f2(width / 2)} ${f2(height / 2)}) scale(${f4(cam.scale)}) translate(${f2(-cam.cx)} ${f2(-cam.cy)})`;
   const stage = (
     <svg viewBox={`0 0 ${width} ${height}`} width={width} height={height} style={{ display: "block" }}>
       <g transform={t}>
-        <SetLayers set={set} width={width} height={height} layer="background" labels={labels} fontFamily={fontFamily} frame={frame} />
+        {backgroundBlur > 0 ? (
+          <filter id={dofId} x="-5%" y="-5%" width="110%" height="110%">
+            <feGaussianBlur stdDeviation={f2(backgroundBlur / Math.max(1, cam.scale))} />
+          </filter>
+        ) : null}
+        <g filter={backgroundBlur > 0 ? `url(#${dofId})` : undefined}>
+          <SetLayers set={set} width={width} height={height} layer="background" labels={labels} fontFamily={fontFamily} frame={frame} />
+        </g>
         {illustrated ? <FinishLight width={width} height={height} /> : null}
         {figs ? <Figures {...figs} layer="back" /> : null}
         {palette.rim ? <RimFilter id={rimId} color={palette.rim} radius={(set.figureHeightPx / 640) * 6} /> : null}

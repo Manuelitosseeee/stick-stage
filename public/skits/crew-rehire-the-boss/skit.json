@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 2,
+  "meta": {
+    "title": "He's rehiring the boss before he quits",
+    "description": "Every office has someone who panics about news that hasn't happened yet. Which one are you? Tag your Ollie.",
+    "hashtags": [
+      "relatable",
+      "stickfigure",
+      "officelife",
+      "nvidia",
+      "friends"
+    ],
+    "series": {
+      "id": "crew",
+      "season": 1,
+      "episode": 9
+    }
+  },
+  "set": "crew-meeting-room",
+  "style": "snappy",
+  "coldOpen": "pov",
+  "cast": [
+    {
+      "id": "mitch",
+      "character": "crew-mitch",
+      "mark": "center",
+      "seated": true
+    },
+    {
+      "id": "ollie",
+      "character": "crew-ollie",
+      "mark": "left",
+      "seated": true,
+      "facing": "right"
+    },
+    {
+      "id": "maya",
+      "character": "crew-maya",
+      "mark": "right",
+      "seated": true,
+      "facing": "left"
+    }
+  ],
+  "overlay": {
+    "pov": "POV: your coworker read the Nvidia news",
+    "subtitles": true
+  },
+  "scenes": [
+    {
+      "id": "rehire-the-boss",
+      "beats": [
+        {
+          "id": "l1",
+          "speaker": "ollie",
+          "line": "I've already rehired the boss.",
+          "expression": "worried",
+          "shot": {
+            "framing": "wide"
+          }
+        },
+        {
+          "id": "l2",
+          "speaker": "maya",
+          "line": "He hasn't left.",
+          "expression": "deadpan",
+          "shot": {
+            "framing": "wide"
+          }
+        },
+        {
+          "id": "l3",
+          "speaker": "ollie",
+          "line": "Nvidia's CEO quit with no warning! Shares crashed!",
+          "expression": "worried",
+          "shot": {
+            "framing": "medium",
+            "on": "ollie"
+          }
+        },
+        {
+          "id": "l4",
+          "speaker": "mitch",
+          "line": "Then he came back, mate. Eleven days. All fine.",
+          "expression": "happy",
+          "shot": {
+            "framing": "medium",
+            "on": "mitch"
+          }
+        },
+        {
+          "id": "l5",
+          "speaker": "ollie",
+          "line": "So I started a petition. The whole floor signed.",
+          "expression": "smug",
+          "shot": {
+            "framing": "wide"
+          }
+        },
+        {
+          "id": "l6",
+          "speaker": "mitch",
+          "line": "I signed twice. Second one as \"the new boss\".",
+          "expression": "smug",
+          "shot": {
+            "framing": "close",
+            "on": "mitch"
+          }
+        },
+        {
+          "id": "l7",
+          "speaker": "ollie",
+          "line": "He's coming over. He's holding the petition!",
+          "expression": "shocked",
+          "shot": {
+            "framing": "wide"
+          }
+        },
+        {
+          "id": "l8",
+          "speaker": "mitch",
+          "line": "He's gone pale. Maya, what's he saying?",
+          "expression": "worried",
+          "shot": {
+            "framing": "wide"
+          }
+        },
+        {
+          "id": "l9",
+          "speaker": "maya",
+          "line": "\"Who's the new boss?\"",
+          "expression": "deadpan",
+          "shot": {
+            "framing": "close",
+            "on": "maya"
+          },
+          "pauseBeforeMs": 300,
+          "punchline": true
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "leadInMs": 200,
+    "gapMs": 120,
+    "tailMs": 1400
+  }
+}

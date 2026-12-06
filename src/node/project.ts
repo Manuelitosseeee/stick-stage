@@ -1,7 +1,7 @@
 /** A project: a workspace plus its registries. Loads, compiles, checks and summarizes skits. */
 import fs from "node:fs";
 import path from "node:path";
-import { applyLanguage, checkSkit, compileSkit, parseSkit, placeholderVoice, PreparedVoiceSchema, skitLines, type CheckReport, type CompileResult, type Fingerprint, type Library, type MusicManifest, type Program, type ReactionTable, type SafeArea, type SeriesStyle, type SetDef, type SfxManifest, type Timeline, type ImageDef, type Pronunciation } from "../engine/core";
+import { applyLanguage, checkSkit, compileSkit, parseSkit, placeholderVoice, PreparedVoiceSchema, skitLines, type CheckReport, type CompileResult, type Fingerprint, type Library, type MusicManifest, type Program, type ReactionTable, type SafeArea, type SeriesStyle, type SetDef, type SfxManifest, type Timeline, type ImageDef, type Pronunciation, type FormatPlugin } from "../engine/core";
 import type { Workspace } from "./workspace";
 import { prepEquations } from "./figures";
 
@@ -20,6 +20,8 @@ export type Project = {
   images?: Readonly<Record<string, ImageDef>>;
   /** How to say science words (`pronunciations.json`), listed per line for the harness TTS. */
   pronunciations?: readonly Pronunciation[];
+  /** Format plugins (`src/formats`) skits may name in `format`. */
+  formats?: readonly FormatPlugin[];
 };
 
 export const isSkit = (p: Project, id: string) => fs.existsSync(path.join(p.ws.skitDir(id), "skit.json"));
@@ -37,7 +39,7 @@ export const compileSkitIn = (p: Project, id: string, extra?: { lang?: string; c
       : undefined;
   // Equations are typeset here too (hash-cached), so a compile never waits on a separate prep.
   const { equations } = prepEquations(dir, skit);
-  const r = compileSkit({ skit, voice, lib: p.lib, sets: p.sets, sfx: p.sfx, music: p.music, reactions: p.reactions, safeArea: p.safeArea, series: p.series, lang: extra?.lang, figures: { equations, images: p.images } });
+  const r = compileSkit({ skit, voice, lib: p.lib, sets: p.sets, sfx: p.sfx, music: p.music, reactions: p.reactions, safeArea: p.safeArea, series: p.series, lang: extra?.lang, figures: { equations, images: p.images }, formats: p.formats });
   fs.mkdirSync(path.join(dir, "generated"), { recursive: true });
   fs.writeFileSync(path.join(dir, "generated/timeline.json"), JSON.stringify(r.program));
   return r;

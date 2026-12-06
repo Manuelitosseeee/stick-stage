@@ -19,13 +19,36 @@ export type VizTheme = {
   /** Panel card behind a figure. */
   panel: string;
   stroke: number;
+  /** Look 2.0 (`lettering: "modern"`): text has no halo stroke, and picks a voice by role. */
+  modern?: boolean;
 };
+
+/**
+ * Look 2.0 colour roles on the dark ink-teal grounds: amber = primes, keys, focus; mint = safe;
+ * coral = broken or secret; sky = quantum; cream = text. A scene leads with one accent.
+ */
+const MODERN_ACCENTS = ["#6EC6FF", "#FFB000", "#3DDC97", "#C9A7FF", "#FF5A5F"] as const;
 
 const LIGHT_ACCENTS = ["#2b6cb0", "#d9480f", "#2f855a", "#805ad5", "#b7791f"] as const;
 const DARK_ACCENTS = ["#b3e1ff", "#ffc994", "#a6f2c6", "#e0ccff", "#fff09a"] as const;
 
-export const themeFor = (palette: Palette): VizTheme => {
+export const themeFor = (palette: Palette, modern = false): VizTheme => {
   const dark = luminance(palette.wallA) < 0.18;
+  if (dark && modern)
+    return {
+      dark,
+      ink: "#F4EEE1",
+      muted: "rgba(244,238,225,0.55)",
+      paper: mix(palette.wallA, "#000000", 0.35),
+      accent: MODERN_ACCENTS[0],
+      highlight: "#FFB000",
+      myth: "#FF5A5F",
+      truth: "#3DDC97",
+      a: MODERN_ACCENTS,
+      panel: "rgba(244,238,225,0.06)",
+      stroke: 6,
+      modern,
+    };
   if (dark)
     return {
       dark,
@@ -52,6 +75,7 @@ export const themeFor = (palette: Palette): VizTheme => {
     a: LIGHT_ACCENTS,
     panel: mix(palette.wallA, "#ffffff", 0.7),
     stroke: 6,
+    ...(modern ? { modern } : {}),
   };
 };
 

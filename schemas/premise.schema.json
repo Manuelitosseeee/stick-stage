@@ -131,7 +131,13 @@
               "nickel",
               "maya",
               "evidence",
-              "phone"
+              "phone",
+              "globe",
+              "clock",
+              "growth",
+              "earthmoon",
+              "decay",
+              "deeptime"
             ]
           },
           "at": {
@@ -849,7 +855,13 @@
                     "nickel",
                     "maya",
                     "evidence",
-                    "phone"
+                    "phone",
+                    "globe",
+                    "clock",
+                    "growth",
+                    "earthmoon",
+                    "decay",
+                    "deeptime"
                   ]
                 },
                 "at": {

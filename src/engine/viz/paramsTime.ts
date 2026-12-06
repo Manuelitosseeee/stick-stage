@@ -1,4 +1,4 @@
-/** Params for the time-and-rotation kinds: `globe`, `clock`, `growth`, `earthmoon`. */
+/** Params for the time-and-rotation kinds: `globe`, `clock`, `growth`, `earthmoon`, `decay`, `deeptime`. */
 import { z } from "zod";
 import { color, text } from "./paramsBase";
 
@@ -31,6 +31,8 @@ export const GlobeParams = z.strictObject({
   points: z.array(lonLat).max(6).default([]),
   /** Faint lines every 30° so the spin reads over the oceans. */
   grid: z.boolean().default(true),
+  /** 0…1: a young, molten Earth. 1 = glowing lava, 0.5 = a dark crust with glowing cracks, 0 = today (tween it down to cool the planet). */
+  molten: z.number().min(0).max(1).default(0),
 });
 
 export const ClockParams = z.strictObject({
@@ -85,7 +87,52 @@ export const EarthMoonParams = z.strictObject({
   ruler: text.optional(),
 });
 
+export const DecayParams = z.strictObject({
+  /** Atoms in the grid (a square-ish grid; 100 reads well). */
+  count: z.number().int().min(4).max(400).default(100),
+  /** Half-lives gone by (tween it: at 1 exactly half have flipped, at 2 three quarters). */
+  elapsed: z.number().min(0).max(10).default(0),
+  /** Which atoms flip first (the same seed gives the same order every render). */
+  seed: z.string().min(1).max(40).default("decay"),
+  /** Symbols in the atoms, and the names in the tally. */
+  parent: z.string().min(1).max(3).default("U"),
+  child: z.string().min(1).max(3).default("Pb"),
+  parentName: text.default("uranium"),
+  childName: text.default("lead"),
+  parentColor: color.default("#7ee081"),
+  childColor: color.default("#8f9bb3"),
+  /** The tally under the grid ("uranium 50 · lead 50"). */
+  tally: z.boolean().default(true),
+  /** Years per half-life, for the clock under the grid ("4.5 billion years"); 0 hides it. */
+  perHalf: z.number().min(0).max(1e12).default(0),
+  /** The unit after the number ("billion years"). */
+  unit: text.default("billion years"),
+});
+
+const yearsAgo = z.number().min(0).max(1.4e10);
+
+export const DeepTimeParams = z.strictObject({
+  /** How far back the view reaches, as a power of ten (9.66 = 4.6 billion years, 3.8 = about 6,000). Tween it to zoom: the zoom is smooth because it runs in powers. */
+  span: z.number().min(0).max(10.2).default(9.66),
+  /** 0…1: the line and bands draw on from the left. */
+  draw: z.number().min(0).max(1).default(1),
+  /** Coloured stretches of time, oldest first (`from`/`to` in years ago). */
+  bands: z
+    .array(z.strictObject({ from: yearsAgo, to: yearsAgo, label: text.optional(), color: color.default("a1") }))
+    .max(8)
+    .default([]),
+  /** Pins on the line: `ago` in years; labels alternate above and below. */
+  marks: z
+    .array(z.strictObject({ ago: yearsAgo, label: text, color: color.default("highlight") }))
+    .max(10)
+    .default([]),
+  /** A label at the right-hand end. */
+  nowLabel: text.default("today"),
+});
+
 export type GlobeP = z.infer<typeof GlobeParams>;
+export type DecayP = z.infer<typeof DecayParams>;
+export type DeepTimeP = z.infer<typeof DeepTimeParams>;
 export type ClockP = z.infer<typeof ClockParams>;
 export type GrowthP = z.infer<typeof GrowthParams>;
 export type EarthMoonP = z.infer<typeof EarthMoonParams>;

@@ -18,6 +18,11 @@ export const MusicManifestSchema = z.object({
       ducked: z.number().min(0).max(1).default(0.05),
       license: z.string().min(1),
       source: z.string().min(1),
+      /** Smoother ducking for long beds under drama: ramp times, and pauses up to `bridgeMs` stay ducked. Absent: the quick comedy duck. */
+      duck: z.strictObject({ attackMs: z.number().min(0).max(2000), releaseMs: z.number().min(0).max(4000), bridgeMs: z.number().min(0).max(4000) }).optional(),
+      /** Who made it and the track page, for licensed (non-original) beds. */
+      artist: z.string().min(1).optional(),
+      url: z.string().url().optional(),
     }),
   ),
 });

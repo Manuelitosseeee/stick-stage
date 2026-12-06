@@ -27,6 +27,18 @@
             "minimum": 0,
             "maximum": 2
           },
+          "loudnessDb": {
+            "type": "number",
+            "maximum": 0
+          },
+          "peakDb": {
+            "type": "number",
+            "maximum": 6
+          },
+          "truePeakDb": {
+            "type": "number",
+            "maximum": 6
+          },
           "license": {
             "type": "string",
             "minLength": 1

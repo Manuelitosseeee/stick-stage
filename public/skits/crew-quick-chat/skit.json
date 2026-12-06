@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 2,
+  "meta": {
+    "title": "Boss said \"quick chat at four\". No emoji.",
+    "description": "Every office has someone who reads \"quick chat\" as \"you're fired\". Which one are you? Tag your Ollie.",
+    "hashtags": [
+      "relatable",
+      "stickfigure",
+      "officelife",
+      "boss",
+      "friends"
+    ],
+    "series": {
+      "id": "crew",
+      "season": 1,
+      "episode": 7
+    }
+  },
+  "set": "crew-meeting-room",
+  "style": "snappy",
+  "coldOpen": "pov",
+  "cast": [
+    {
+      "id": "mitch",
+      "character": "crew-mitch",
+      "mark": "center",
+      "seated": true
+    },
+    {
+      "id": "ollie",
+      "character": "crew-ollie",
+      "mark": "left",
+      "seated": true,
+      "facing": "right"
+    },
+    {
+      "id": "maya",
+      "character": "crew-maya",
+      "mark": "right",
+      "seated": true,
+      "facing": "left"
+    }
+  ],
+  "overlay": {
+    "pov": "POV: your boss wants a quick chat",
+    "subtitles": true
+  },
+  "scenes": [
+    {
+      "id": "quickchat",
+      "beats": [
+        {
+          "id": "l1",
+          "speaker": "ollie",
+          "line": "Boss messaged. \"Quick chat at four.\"",
+          "expression": "worried",
+          "shot": {
+            "framing": "wide"
+          }
+        },
+        {
+          "id": "l2",
+          "speaker": "maya",
+          "line": "No emoji.",
+          "expression": "deadpan",
+          "shot": {
+            "framing": "wide"
+          }
+        },
+        {
+          "id": "l3",
+          "speaker": "mitch",
+          "line": "Legend. Free meeting, mate. Probably a pay rise.",
+          "expression": "happy",
+          "shot": {
+            "framing": "medium",
+            "on": "mitch"
+          }
+        },
+        {
+          "id": "l4",
+          "speaker": "ollie",
+          "line": "Nobody gets a pay rise from a quick chat.",
+          "expression": "worried",
+          "shot": {
+            "framing": "medium",
+            "on": "ollie"
+          }
+        },
+        {
+          "id": "l5",
+          "speaker": "ollie",
+          "line": "Five years here. And this is how it ends.",
+          "expression": "worried",
+          "shot": {
+            "framing": "wide"
+          }
+        },
+        {
+          "id": "l6",
+          "speaker": "mitch",
+          "line": "Take a box, mate. And the good stapler.",
+          "expression": "smug",
+          "shot": {
+            "framing": "medium",
+            "on": "mitch"
+          }
+        },
+        {
+          "id": "l7",
+          "speaker": "ollie",
+          "line": "I've drafted three goodbye emails. Sad, brave, or bitter?",
+          "expression": "worried",
+          "shot": {
+            "framing": "medium",
+            "on": "ollie"
+          }
+        },
+        {
+          "id": "l8",
+          "speaker": "mitch",
+          "line": "Bitter. Copy in the whole company.",
+          "expression": "happy",
+          "shot": {
+            "framing": "close",
+            "on": "mitch"
+          }
+        },
+        {
+          "id": "l9",
+          "speaker": "ollie",
+          "line": "It's nearly four. Maya, say something!",
+          "expression": "shocked",
+          "shot": {
+            "framing": "wide"
+          }
+        },
+        {
+          "id": "l10",
+          "speaker": "maya",
+          "line": "Ollie. It's your five years. I signed the card.",
+          "expression": "deadpan",
+          "shot": {
+            "framing": "close",
+            "on": "maya"
+          },
+          "pauseBeforeMs": 300,
+          "punchline": true
+        },
+        {
+          "id": "l11",
+          "speaker": "maya",
+          "line": "Five years of good work. Undone by one missing emoji.",
+          "expression": "neutral",
+          "shot": {
+            "framing": "wide"
+          },
+          "pauseBeforeMs": 300,
+          "punchline": false
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "leadInMs": 200,
+    "gapMs": 120,
+    "tailMs": 1400
+  }
+}

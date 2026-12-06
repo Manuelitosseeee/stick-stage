@@ -15,7 +15,7 @@ import type { Finding } from "./types";
  * dominant thing happens at a time.
  */
 
-const FACE = ["medium", "close", "extreme"];
+const FACE = ["medium", "close", "extreme", "ots"];
 const isFace = (framing: string) => FACE.includes(framing);
 const secs = (tl: Timeline, f: number) => `${(f / tl.fps).toFixed(2)}s`;
 

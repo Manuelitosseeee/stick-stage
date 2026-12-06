@@ -51,6 +51,35 @@ sometimes wrong too, but she still lands the thought.
 
 If 3 is a lecture or 4 is nobody, change the premise.
 
+## Story test (owner, 2026-11-18: do not skip)
+
+A premise is not a story. The first drafts of Eps 5-7 passed every check above and were rejected:
+"not clear, no punchline hook to keep the user, no context, no real story". They were two people
+**stating opposite habits** (on 1% vs. three power banks) with nothing happening. Eps 3-4 worked
+because an **event** drove them (spy training after the news; Outlook goes down). Every episode
+must pass all six before any line is written:
+
+1. **Something is happening right now.** An event with a clock or a consequence: the inspector
+   is coming, the barbecue has two sausages, you're late to the meeting. Not "we're discussing a
+   trait". The trait shows in what each one *does* about the event.
+2. **Context by line 2.** A cold viewer knows where they are, what's going on and what could go
+   wrong from line 1 (+ Maya's reply). Line 1 states the situation and the problem, not an opinion.
+3. **The hook is an open question.** Line 1 makes the viewer want to know *what happens next*
+   ("My ticket's on my phone. It's on one percent." → will it die before the inspector?). An odd
+   claim alone is not enough; it needs a loop the episode closes.
+4. **It escalates by things happening**, not by repeating positions: each line changes the
+   situation (wrong cable, two percent, a selfie spends it). If two lines could swap places, cut one.
+5. **The laugh closes the loop with a twist that's planted.** The punchline answers the line-1
+   question in a way the viewer didn't see coming but can trace back to something said earlier
+   (Mitch "woke up at six, then six-oh-five…" → "He lives next door to you."). Test: explain the
+   joke in one sentence without "because she means…". If it needs decoding, it's not a punchline.
+6. **Retell test.** Write two sentences a viewer would use to tell a friend: "His ticket's on a
+   dying phone with the inspector coming, Ollie gets it to two percent and Mitch spends it on a
+   selfie. Then Maya just hands him a spare ticket." If you can't, there's no story.
+
+Write the six answers (event, context, open question, escalation steps, plant → payoff, retell)
+in the hand-back above the script.
+
 ## Beat map (20-28 s, 9-11 lines)
 
 | Time | Beat | Rules |
@@ -81,6 +110,12 @@ the thought. Always cut to the station for the last line (on the train sets).
 - Cold-viewer read: say each line aloud as if you'd never met them. Every reference must land.
 
 ## The three places
+
+**Office first (owner, 2026-11-19):** the channel is **office stories**: "supposed to be office and
+relatable stories, not just random jokes". Default every episode to `crew-meeting-room` and a work
+moment viewers have lived (the all-hands on mute, the office-fridge thief, the boss's "quick chat").
+Eps 3-4 and 5-7 are the reference. The train and BBQ are for occasional variety only, and the humour
+must come from a recognisable situation, never a gag bolted onto one.
 
 Pick the place the topic lives in; rotate so no place runs three episodes in a row. Each place
 has its own seating, so copy that place's cast block exactly (marks differ per set).
@@ -175,4 +210,5 @@ Then add the episode to the log (`episodes/README.md`) and write its script page
 - Video path, length, line-1 end time, and the self-check result (any warnings besides
   `closeup-budget`).
 - The premise test (behaviour, two sides, thought, share line) and who is at fault.
+- The story test (event, context, open question, escalation, plant → payoff, two-sentence retell).
 - Which lines are placeholders for the team.

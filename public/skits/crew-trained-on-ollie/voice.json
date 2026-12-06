@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "lines": [
+    {
+      "id": "l1",
+      "speaker": "ollie",
+      "text": "AI took my job. They want me back.",
+      "audio": "voice/l1.wav",
+      "durationMs": 2396
+    },
+    {
+      "id": "l2",
+      "speaker": "maya",
+      "text": "That was quick.",
+      "audio": "voice/l2.wav",
+      "durationMs": 879
+    },
+    {
+      "id": "l3",
+      "speaker": "mitch",
+      "text": "It's all over the news, mate. One in five get the call.",
+      "audio": "voice/l3.wav",
+      "durationMs": 4019
+    },
+    {
+      "id": "l4",
+      "speaker": "ollie",
+      "text": "Should I ask for more money? Is that rude? I feel rude.",
+      "audio": "voice/l4.wav",
+      "durationMs": 3529
+    },
+    {
+      "id": "l5",
+      "speaker": "mitch",
+      "text": "Ask for double. And your old chair back.",
+      "audio": "voice/l5.wav",
+      "durationMs": 3008
+    },
+    {
+      "id": "l6",
+      "speaker": "ollie",
+      "text": "What did it even do wrong? I left really good notes.",
+      "audio": "voice/l6.wav",
+      "durationMs": 3416
+    },
+    {
+      "id": "l7",
+      "speaker": "mitch",
+      "text": "It wrote \"sorry for the delay\" on every email. Even new ones.",
+      "audio": "voice/l7.wav",
+      "durationMs": 4762
+    },
+    {
+      "id": "l8",
+      "speaker": "ollie",
+      "text": "That's just good manners. Maya, back me up.",
+      "audio": "voice/l8.wav",
+      "durationMs": 2925
+    },
+    {
+      "id": "l9",
+      "speaker": "maya",
+      "text": "Ollie. They trained it on your emails.",
+      "audio": "voice/l9.wav",
+      "durationMs": 2394
+    },
+    {
+      "id": "l10",
+      "speaker": "maya",
+      "text": "They spent a fortune replacing Ollie. And built another Ollie.",
+      "audio": "voice/l10.wav",
+      "durationMs": 3572
+    }
+  ]
+}

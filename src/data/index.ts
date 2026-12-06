@@ -7,6 +7,7 @@ import theo from "./characters/theo.json";
 import moss from "./characters/moss.json";
 import dash from "./characters/dash.json";
 import reed from "./characters/reed.json";
+import jonah from "./characters/jonah.json";
 import nell from "./characters/nell.json";
 import pip from "./characters/pip.json";
 import vera from "./characters/vera.json";
@@ -93,6 +94,17 @@ import widePlain from "./sets/wide-plain.json";
 import wideLiving from "./sets/wide-living.json";
 import wideLounge from "./sets/wide-lounge.json";
 import wideOffice from "./sets/wide-office.json";
+import cityDuskAerial from "./sets/city-dusk-aerial.json";
+import cityNightAerial from "./sets/city-night-aerial.json";
+import brightwellAllhands from "./sets/brightwell-allhands.json";
+import brightwellKitchen from "./sets/brightwell-kitchen.json";
+import brightwellGlassOffice from "./sets/brightwell-glass-office.json";
+import brightwellFloor from "./sets/brightwell-floor.json";
+import cityMorningAerial from "./sets/city-morning-aerial.json";
+import cityDuskBrightwell from "./sets/city-dusk-brightwell.json";
+import cityNightBrightwell from "./sets/city-night-brightwell.json";
+import brightwellStreet from "./sets/brightwell-street.json";
+import brightwellStreetNight from "./sets/brightwell-street-night.json";
 import widePark from "./sets/wide-park.json";
 import wideStreet from "./sets/wide-street.json";
 import wideCafe from "./sets/wide-cafe.json";
@@ -122,6 +134,7 @@ import explainerDawn from "./sets/explainer-dawn.json";
 import explainerTide from "./sets/explainer-tide.json";
 import explainerCosmos from "./sets/explainer-cosmos.json";
 import explainerLab from "./sets/explainer-lab.json";
+import explainerCipher from "./sets/explainer-cipher.json";
 import crewTrainBay from "./sets/crew-train-bay.json";
 import crewTrainStation from "./sets/crew-train-station.json";
 import crewTrainStationCarts from "./sets/crew-train-station-carts.json";
@@ -147,7 +160,7 @@ export const EXPRESSION_IDS = ["neutral", "happy", "smug", "sarcastic", "annoyed
 export const EXTRA_EXPRESSION_IDS = ["skeptical", "worried", "embarrassed", "thinking", "laughing"];
 
 export const library: Library = createLibrary({
-  characters: [milo, june, lila, theo, moss, dash, reed, nell, pip, vera, gus, tofu, bobo, pim, mabel, otto, fennel, biscuit, wren, blip, bram, tess, crewMitch, crewOllie, crewMaya],
+  characters: [milo, june, lila, theo, moss, dash, reed, nell, jonah, pip, vera, gus, tofu, bobo, pim, mabel, otto, fennel, biscuit, wren, blip, bram, tess, crewMitch, crewOllie, crewMaya],
   poses: [idle, point, shrug, facepalm, armsUp, armsCrossed, think, leanIn, recoil, slump, handsOnHips, holdPhone, sit, holdOut, holdChest, holdUp, highFive, shove, faintPose, wavePose, thumbsUp, crewPole],
   expressions: [neutral, happy, smug, sarcastic, annoyed, angry, shocked, sad, crying, cringe, confused, deadpan, skeptical, worried, embarrassed, thinking, laughing],
   props: PROP_DOCS,
@@ -163,12 +176,12 @@ const STORY_SETS: SetDef[] = [
 
 export const sets: Record<string, SetDef> = createSets([
   plain1, living1, lounge1, office1, park1, street1, kitchen1, bedroom1, cafe1, classroom1, meeting1, living2, park2, streetNight1, beach1, stage1,
-  widePlain, wideLiving, wideLounge, wideOffice, widePark, wideStreet, wideCafe, wideClassroom,
+  widePlain, wideLiving, wideLounge, wideOffice, cityDuskAerial, cityNightAerial, brightwellAllhands, brightwellKitchen, brightwellGlassOffice, brightwellFloor, cityMorningAerial, cityDuskBrightwell, cityNightBrightwell, brightwellStreet, brightwellStreetNight, widePark, wideStreet, wideCafe, wideClassroom,
   explainerPaper, explainerNight, explainerGrid, explainerDrafting, explainerDraftingIndigo,
   kitchenNight, cardVault, ledgerRoom, cafeNight, lostAndFound, evidenceBoard, bookshopMorning,
   void1, blueprint1, space1, space2, lab1,
   scienceDawn, scienceTide, scienceCosmos, scienceLab,
-  explainerDawn, explainerTide, explainerCosmos, explainerLab,
+  explainerDawn, explainerTide, explainerCosmos, explainerLab, explainerCipher,
   crewTrainBay, crewTrainStation, crewTrainStationCarts, crewMeetingRoom, crewBackyardBbq,
   ...STORY_SETS,
 ]);

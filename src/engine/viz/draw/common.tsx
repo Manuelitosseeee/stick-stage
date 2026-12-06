@@ -1,5 +1,6 @@
-import React from "react";
+import React, { createContext, useContext } from "react";
 import { clamp, f2 } from "../../lib/math";
+import { roleFont, TITLE_VARIATION, type TypeRole } from "../../text/fonts";
 import type { VizTheme } from "../theme";
 
 /** What every drawer gets: its params, its box in px (origin top-left), and the moment. */
@@ -67,7 +68,16 @@ export const Arrow: React.FC<{
   );
 };
 
-/** Text with a halo in the ground colour, so it reads over lines. */
+/** Look 2.0 is on for the figures below (`themeFor(..., true)`): `Txt` drops its halo. */
+export const ModernType = createContext(false);
+
+/** Numbers, dates and units read in the mono voice under Look 2.0. */
+const NUMERIC = /^[\s\d.,:;%+\-−–×x÷=/·°$€£()~≈<>^⁰¹²³⁴⁵⁶⁷⁸⁹⁻]*\d[\s\d.,:;%+\-−–×x÷=/·°$€£()~≈<>^⁰¹²³⁴⁵⁶⁷⁸⁹⁻kKMBbn]*$/;
+
+/**
+ * Text with a halo in the ground colour, so it reads over lines. Under Look 2.0 there is no halo:
+ * a soft blurred shadow instead, and the face follows `role` (numbers default to the mono voice).
+ */
 export const Txt: React.FC<{
   x: number;
   y: number;
@@ -80,6 +90,8 @@ export const Txt: React.FC<{
   italic?: boolean;
   fontFamily?: string;
   opacity?: number;
+  /** Look 2.0 voice; default "digits" for numbers, else the figure font (the display face). */
+  role?: TypeRole;
 }> = ({
   x,
   y,
@@ -92,26 +104,55 @@ export const Txt: React.FC<{
   italic,
   fontFamily,
   opacity,
-}) => (
-  <text
-    x={f2(x)}
-    y={f2(y)}
-    fontSize={f2(size)}
-    fontFamily={fontFamily}
-    fontWeight={weight}
-    fontStyle={italic ? "italic" : undefined}
-    textAnchor={anchor}
-    dominantBaseline="middle"
-    fill={color}
-    stroke={halo}
-    strokeWidth={f2(size * 0.18)}
-    paintOrder="stroke"
-    strokeLinejoin="round"
-    opacity={opacity}
-  >
-    {children}
-  </text>
-);
+  role,
+}) => {
+  const modern = useContext(ModernType);
+  if (modern) {
+    const voice = role ?? (NUMERIC.test(children) ? "digits" : undefined);
+    const family = voice && fontFamily ? roleFont(voice, fontFamily) : fontFamily;
+    return (
+      <text
+        x={f2(x)}
+        y={f2(y)}
+        fontSize={f2(size)}
+        fontFamily={family}
+        fontWeight={voice === "title" ? 620 : voice === "digits" ? 600 : Math.min(weight, 750)}
+        fontStyle={italic ? "italic" : undefined}
+        textAnchor={anchor}
+        dominantBaseline="middle"
+        fill={color}
+        opacity={opacity}
+        style={{
+          filter: `drop-shadow(0 ${f2(size * 0.04)}px ${f2(size * 0.18)}px rgba(0,0,0,0.55))`,
+          ...(voice === "title" ? { fontVariationSettings: TITLE_VARIATION, letterSpacing: "-0.01em" } : {}),
+          ...(voice === "digits" ? { letterSpacing: "0.02em" } : {}),
+        }}
+      >
+        {children}
+      </text>
+    );
+  }
+  return (
+    <text
+      x={f2(x)}
+      y={f2(y)}
+      fontSize={f2(size)}
+      fontFamily={fontFamily}
+      fontWeight={weight}
+      fontStyle={italic ? "italic" : undefined}
+      textAnchor={anchor}
+      dominantBaseline="middle"
+      fill={color}
+      stroke={halo}
+      strokeWidth={f2(size * 0.18)}
+      paintOrder="stroke"
+      strokeLinejoin="round"
+      opacity={opacity}
+    >
+      {children}
+    </text>
+  );
+};
 
 /** Polyline path from points. */
 export const pathOf = (pts: readonly { x: number; y: number }[]): string =>

@@ -3,6 +3,7 @@ import { easeOutBack } from "../lib/easing";
 import { clamp } from "../lib/math";
 import { randRange } from "../lib/seed";
 import { SLAM, slamLayout } from "./layout";
+import { modernTitle } from "./modern";
 import { safeRect, type SafeArea } from "./safeArea";
 
 export type SlamTextProps = {
@@ -22,6 +23,8 @@ export type SlamTextProps = {
   fontSize?: number;
   seed?: string;
   direction?: "ltr" | "rtl";
+  /** Look 2.0: no outline or tilt, Fraunces weight and a soft shadow. */
+  modern?: boolean;
 };
 
 const SLAM_FRAMES = 4;
@@ -46,6 +49,7 @@ export const SlamText: React.FC<SlamTextProps> = ({
   fontSize = SLAM.fontSize,
   seed = text,
   direction = "ltr",
+  modern,
 }) => {
   const start = from - SLAM_FRAMES;
   if (frame < start || frame >= to) return null;
@@ -67,19 +71,23 @@ export const SlamText: React.FC<SlamTextProps> = ({
         left: safe.x,
         width: safe.w,
         top: cy,
-        transform: `translate(${dx.toFixed(1)}px, calc(-50% + ${dy.toFixed(1)}px)) rotate(-4deg) scale(${(slam * (0.7 + 0.3 * out)).toFixed(3)})`,
+        transform: `translate(${dx.toFixed(1)}px, calc(-50% + ${dy.toFixed(1)}px)) rotate(${modern ? 0 : -4}deg) scale(${(slam * (0.7 + 0.3 * out)).toFixed(3)})`,
         opacity,
         textAlign: "center",
         direction,
         fontFamily,
-        fontWeight: 900,
         fontSize: size,
         lineHeight: SLAM.lineHeight,
-        color,
-        WebkitTextStroke: `${Math.round(size * 0.13)}px ${SLAM.outline}`,
-        paintOrder: "stroke fill",
-        textShadow: `0 ${Math.round(size * 0.07)}px 0 ${SLAM.outline}`,
-        letterSpacing: "-0.01em",
+        ...(modern
+          ? modernTitle(size)
+          : {
+              fontWeight: 900,
+              color,
+              WebkitTextStroke: `${Math.round(size * 0.13)}px ${SLAM.outline}`,
+              paintOrder: "stroke fill",
+              textShadow: `0 ${Math.round(size * 0.07)}px 0 ${SLAM.outline}`,
+              letterSpacing: "-0.01em",
+            }),
       }}
     >
       {text}

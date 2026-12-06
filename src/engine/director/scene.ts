@@ -1,5 +1,6 @@
 /** Compile one resolved scene (a single-scene skit is one scene). */
 import { sfxVolume } from "../audio/mix";
+import type { FormatPlugin } from "./plugins";
 import type { MusicManifest } from "../audio/music";
 import type { Library } from "../rig/actorState";
 import type { SetDef } from "../set/schema";
@@ -8,8 +9,8 @@ import { buildCaptionPages } from "../text/captions";
 import { cardLayout } from "../text/layout";
 import type { PreparedLine, PreparedVoice } from "../voice/schema";
 import { fontFor } from "../text/fonts";
-import { solveShots } from "./camera";
-import { DEFAULT_SAFE_AREA } from "./camera";
+import { DEFAULT_SAFE_AREA, pictureHeightOf, solveShots } from "./camera";
+import { cinemaEvents, cinemaTimelineFields, frameTimelineFields, otsChecks } from "./cinema";
 import { SkitError, unknownId, type Diagnostic } from "./diagnostics";
 import { expandBeatGags, GAGS, type GagDef } from "./gags";
 import { anchorFrame, layoutBeats, msToFrame, reactorFor, type LaidBeat } from "./layout";
@@ -46,10 +47,11 @@ export type CompileInput = {
   series?: Readonly<Record<string, { style?: string; coldOpen?: string }>>;
   /** Typeset equations and the image manifest, for figures. */
   figures?: FigureLib;
+  /** Format plugins (`src/formats`) a skit may name in `format`. Omitted: built-in formats only. */
+  formats?: readonly FormatPlugin[];
 };
 
-
-const FACE_FRAMINGS = ["medium", "close", "extreme"];
+const FACE_FRAMINGS = ["medium", "close", "extreme", "ots"];
 
 /** Library ids the schema can't check: poses, expressions, props, sfx, characters, cast refs. */
 const checkIds = (skit: Skit, input: CompileInput, diags: Diagnostic[]) => {
@@ -110,6 +112,7 @@ const checkIds = (skit: Skit, input: CompileInput, diags: Diagnostic[]) => {
     if (b.shot) {
       need("cast member", b.shot.on, castIds, p("shot", "on"));
       need("cast member", b.shot.punchIn?.on, castIds, p("shot", "punchIn", "on"));
+      diags.push(...otsChecks(b.shot, castIds, p("shot", "over")));
       if (FACE_FRAMINGS.includes(b.shot.framing) && !b.shot.on)
         diags.push({ level: "error", code: "shot-needs-on", path: `beats[${i}].shot.on`, message: `framing "${b.shot.framing}" needs "on"`, expected: `one of ${castIds.join(", ")}`, example: `"shot": { "framing": "${b.shot.framing}", "on": "${castIds[0]}" }` });
     }
@@ -207,7 +210,7 @@ export const compileScene = (skitIn: Skit, input: CompileInput): { timeline: Tim
   const planned = planShots(layout, moments, hint, fps, diags, settleAt, style, (id) => figs.tracks.some((t) => t.id === id && t.layer === "screen"));
   const plan = cast.length ? planned : castlessShots(planned);
   if (fail()) throw new SkitError(diags);
-  const { shots, punchIns, shakes } = solveShots(plan, cast, input.lib, set, fps, width, height, safeArea, msToFrame(layout.totalMs, fps), figs.keepInFrame);
+  const { shots, punchIns, shakes } = solveShots(plan, cast, input.lib, set, fps, width, height, safeArea, msToFrame(layout.totalMs, fps), figs.keepInFrame, pictureHeightOf({ width, height, letterbox: skit.overlay.letterbox }));
 
   const audio: AudioClip[] = [];
   const sfx: SfxEvent[] = [];
@@ -250,6 +253,7 @@ export const compileScene = (skitIn: Skit, input: CompileInput): { timeline: Tim
   if (order(0) !== order(durationInFrames))
     diags.push({ level: "warning", code: "screen-direction", path: "beats", message: "a slideTo swaps the characters' sides; screen direction breaks across cuts" });
 
+  const cine = cinemaEvents(layout.beats, skit.light, { cast, lib: input.lib, set, shots, fps, width, height, durationInFrames }, diags);
   const card = cardEvent(skit, layout.beats, safeArea, durationInFrames, diags);
   const verdict = verdictEvent(skit, layout.beats, fps, durationInFrames, diags);
   const topCard = verdictTopCard(skit, diags);
@@ -301,12 +305,13 @@ export const compileScene = (skitIn: Skit, input: CompileInput): { timeline: Tim
     pages: skit.overlay.subtitles ? captionPages : [],
     // Subtitles off (key-phrase cards on screen): the full captions still go to the `.srt`.
     ...(skit.overlay.subtitles ? {} : { srtPages: captionPages }),
-    ...(skit.overlay.captions ? { captionSpot: skit.overlay.captions } : {}),
+    ...frameTimelineFields(skit.overlay),
     ...(skit.narrator ? { narratorCaption: skit.narrator.captionStyle } : {}),
     ...(figs.tracks.length ? { figures: figs.tracks } : {}),
     ...(figs.credits.length ? { credits: figs.credits.map((c) => ({ ...c, to: Math.min(c.to, durationInFrames) })) } : {}),
     directing: { id: style.id, closeupBudgetMs: style.closeupBudgetMs, minPunchGapMs: style.minPunchGapMs, minCloseupMs: style.minCloseupMs, oneThingFrames: style.oneThingFrames, length: style.length, ...(style.voicePace === "fast" ? { pace: "fast" as const } : {}) },
     ...(skit.meta.language ? { language: skit.meta.language, direction: fontFor(skit.meta.language).direction } : {}),
+    ...cinemaTimelineFields(cine),
   };
   return { timeline, warnings: diags };
 };

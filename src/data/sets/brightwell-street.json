@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "brightwell-street",
+  "aspect": "16:9",
+  "kit": "street",
+  "palette": "city",
+  "description": "The street outside the Brightwell office by day: a café front in the middle, a lamp and hydrant at the edges. Walk-and-talk arrivals; enter from off-left, cross to the right.",
+  "tags": ["widescreen", "city", "street", "commute", "arrival", "walk", "drama"],
+  "groundY": 900,
+  "figureHeightPx": 620,
+  "layers": [
+    { "part": "sky", "variant": "sun" },
+    { "part": "buildings" },
+    { "part": "sidewalk" },
+    { "part": "shopfront", "x": 0.5, "size": 1.05 },
+    { "part": "lamp", "x": 0.06 },
+    { "part": "hydrant", "x": 0.94 }
+  ],
+  "marks": { "left": 0.3, "center": 0.5, "right": 0.7 }
+}

@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "brightwell-floor",
+  "aspect": "16:9",
+  "kit": "office",
+  "palette": "mint",
+  "description": "An open-plan engineering floor: two desks facing each other across the room (left and right marks), a wall clock, a whiteboard. Works by day and, with `lowkey`, at night.",
+  "tags": ["widescreen", "office", "open plan", "desk", "coworkers", "night", "late", "drama"],
+  "groundY": 900,
+  "figureHeightPx": 620,
+  "layers": [
+    { "part": "wall", "pattern": "stripes" },
+    { "part": "floor" },
+    { "part": "whiteboard", "x": 0.5, "y": 0.12, "size": 0.85 },
+    { "part": "clock", "x": 0.3, "y": 0.1 },
+    { "part": "window", "x": 0.9, "y": 0.14, "size": 0.75, "variant": "blinds" },
+    { "part": "chair", "mark": "left", "seatFor": ["left"] },
+    { "part": "chair", "mark": "right", "seatFor": ["right"], "flip": true }
+  ],
+  "foreground": [
+    { "part": "desk", "mark": "left", "dx": 0.1 },
+    { "part": "desk", "mark": "right", "dx": -0.1, "flip": true }
+  ],
+  "marks": { "back": 0.06, "left": 0.2, "center": 0.5, "right": 0.8 }
+}

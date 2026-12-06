@@ -16,6 +16,7 @@
     "render": "tsx scripts/render.ts",
     "render:comp": "remotion render src/app/index.ts",
     "sheet": "tsx scripts/sheet.ts",
+    "out": "tsx scripts/out.ts",
     "voice:say": "tsx scripts/voice-say.ts",
     "voice:tts": "tsx scripts/voice-tts.ts",
     "voice:openrouter": "tsx scripts/voice-openrouter.ts",
@@ -50,7 +51,8 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "viz:lab": "tsx scripts/viz-lab.ts",
-    "approve": "tsx scripts/approve.ts"
+    "approve": "tsx scripts/approve.ts",
+    "golden": "tsx scripts/golden.ts"
   },
   "engines": {
     "node": ">=22"

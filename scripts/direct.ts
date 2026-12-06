@@ -10,6 +10,7 @@ import path from "node:path";
 import { formatDiagnostics, parseSkit, SkitError, skitLines, VoiceManifestSchema } from "../src/engine";
 import { prepIfVoiced, renderSkitMp4 } from "./lib/render";
 import { renderSheet } from "./lib/sheet";
+import { workDir } from "./lib/outPath";
 import { checkSkitDir, compileSkitDir, isSkit, skitDir, summarize } from "./lib/skit";
 import { ROOT } from "./lib/tools";
 
@@ -65,7 +66,7 @@ const report = checkSkitDir(id, result);
 status.check = report;
 
 // 4. Contact sheet (always: it's what a reviewer reads first), then the MP4 if the check passed.
-const sheet = await renderSheet({ id: has("debug") ? "SkitDebug" : "Skit", inputProps: { skit: id, showLabels: has("debug") }, scale: 0.2, out: path.join(ROOT, "out", `${id}-sheet.png`), title: id });
+const sheet = await renderSheet({ id: has("debug") ? "SkitDebug" : "Skit", inputProps: { skit: id, showLabels: has("debug") }, scale: 0.2, out: path.join(workDir(ROOT, id), `${id}-sheet.png`), title: id });
 status.sheet = path.relative(ROOT, sheet);
 console.log(`sheet: ${status.sheet}`);
 if (!report.ok) {

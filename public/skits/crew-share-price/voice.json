@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "lines": [
+    {
+      "id": "l1",
+      "speaker": "ollie",
+      "text": "Mitch quit to boost our share price.",
+      "audio": "voice/l1.wav",
+      "durationMs": 2185
+    },
+    {
+      "id": "l2",
+      "speaker": "maya",
+      "text": "We sell printer ink.",
+      "audio": "voice/l2.wav",
+      "durationMs": 1318
+    },
+    {
+      "id": "l3",
+      "speaker": "mitch",
+      "text": "Hear me out. Nvidia's CEO quit, came back, shares shot up.",
+      "audio": "voice/l3.wav",
+      "durationMs": 5568
+    },
+    {
+      "id": "l4",
+      "speaker": "ollie",
+      "text": "We don't have shares! We have a fruit bowl!",
+      "audio": "voice/l4.wav",
+      "durationMs": 2649
+    },
+    {
+      "id": "l5",
+      "speaker": "mitch",
+      "text": "Give it eleven days, mate. They'll beg.",
+      "audio": "voice/l5.wav",
+      "durationMs": 2997
+    },
+    {
+      "id": "l6",
+      "speaker": "ollie",
+      "text": "HR posted your job. Eleven minutes ago.",
+      "audio": "voice/l6.wav",
+      "durationMs": 2929
+    },
+    {
+      "id": "l7",
+      "speaker": "mitch",
+      "text": "Eleven minutes and they miss me already. Legend.",
+      "audio": "voice/l7.wav",
+      "durationMs": 3542
+    },
+    {
+      "id": "l8",
+      "speaker": "ollie",
+      "text": "Interviews are at two! Maya, say something!",
+      "audio": "voice/l8.wav",
+      "durationMs": 2999
+    },
+    {
+      "id": "l9",
+      "speaker": "maya",
+      "text": "Can't. I'm the two o'clock.",
+      "audio": "voice/l9.wav",
+      "durationMs": 1796
+    },
+    {
+      "id": "l10",
+      "speaker": "maya",
+      "text": "Their CEO got eleven days. Mitch got eleven minutes.",
+      "audio": "voice/l10.wav",
+      "durationMs": 3578
+    }
+  ]
+}

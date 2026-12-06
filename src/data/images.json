@@ -210,6 +210,237 @@
       "source": "https://commons.wikimedia.org/wiki/File%3AThe_Blue_Marble%2C_AS17-148-22727.jpg",
       "fetched": "2026-11-05",
       "description": "The Blue Marble: Earth photographed by the Apollo 17 crew, 1972."
+    },
+    {
+      "id": "tae-ussher",
+      "file": "images/tae-ussher.jpg",
+      "width": 1920,
+      "height": 2921,
+      "credit": "Rijksmuseum",
+      "licence": "cc0",
+      "source": "https://commons.wikimedia.org/wiki/File:Portret_van_James_Ussher,_RP-P-1910-1177.jpg",
+      "fetched": "2026-12-05",
+      "description": "James Ussher (1581-1656), Archbishop of Armagh: an engraved portrait (Rijksmuseum, CC0)."
+    },
+    {
+      "id": "tae-annales",
+      "file": "images/tae-annales.jpg",
+      "width": 668,
+      "height": 1035,
+      "credit": "James Ussher, Annales Veteris Testamenti (1650)",
+      "licence": "public-domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Annales_Veteris_Testamenti_-_title_page.jpg",
+      "fetched": "2026-12-05",
+      "description": "Title page of Ussher's Annales Veteris Testamenti, 1650, the book that dated creation to 4004 BC."
+    },
+    {
+      "id": "tae-buffon",
+      "file": "images/tae-buffon.jpg",
+      "width": 1920,
+      "height": 2981,
+      "credit": "François-Hubert Drouais / Musée Buffon, Montbard",
+      "licence": "public-domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Fran%C3%A7ois_Hubert_Drouais_-_Portrait_of_Buffon.jpg",
+      "fetched": "2026-12-05",
+      "description": "Georges-Louis Leclerc, Comte de Buffon, painted by Drouais (18th century)."
+    },
+    {
+      "id": "tae-forge",
+      "file": "images/tae-forge.jpg",
+      "width": 1920,
+      "height": 1503,
+      "credit": "Richard Earlom after Joseph Wright of Derby, 1773",
+      "licence": "public-domain",
+      "source": "https://commons.wikimedia.org/wiki/File:An_Iron_Forge_-_DPLA_-_fb546e5ff5f69960edb09f59e1e77949.jpg",
+      "fetched": "2026-12-05",
+      "description": "An Iron Forge: a 1773 mezzotint of a glowing bar of iron in a forge (Buffon's century)."
+    },
+    {
+      "id": "tae-saltflat",
+      "file": "images/tae-saltflat.jpg",
+      "width": 1290,
+      "height": 1696,
+      "credit": "C26.AI (Wikimedia Commons), CC BY 4.0",
+      "licence": "cc-by-4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Dead_Sea_Halite_Terraces_and_Salt_Crust_Formations_01.jpg",
+      "fetched": "2026-12-05",
+      "description": "Salt crust and halite terraces on the shore of the Dead Sea (a photograph)."
+    },
+    {
+      "id": "tae-darwin",
+      "file": "images/tae-darwin.jpg",
+      "width": 1647,
+      "height": 1907,
+      "credit": "Maull and Polyblank, 1855",
+      "licence": "public-domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Charles_Darwin_by_Maull_and_Polyblank,_1855-1.jpg",
+      "fetched": "2026-12-05",
+      "description": "Charles Darwin photographed in 1855, four years before On the Origin of Species."
+    },
+    {
+      "id": "tae-kelvin",
+      "file": "images/tae-kelvin.jpg",
+      "width": 1920,
+      "height": 2483,
+      "credit": "T. & R. Annan & Sons",
+      "licence": "public-domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Sir_William_Thomson,_Baron_Kelvin_by_T._%26_R._Annan_%26_Sons.jpg",
+      "fetched": "2026-12-05",
+      "description": "William Thomson, Lord Kelvin, photographed by T. & R. Annan & Sons (Glasgow)."
+    },
+    {
+      "id": "tae-lava-fountain",
+      "file": "images/tae-lava-fountain.jpg",
+      "width": 1920,
+      "height": 1280,
+      "credit": "J.D. Griggs, USGS",
+      "licence": "public-domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Pahoeoe_fountain_edit2.jpg",
+      "fetched": "2026-12-05",
+      "description": "A lava fountain at Kilauea, Hawaii (USGS photo)."
+    },
+    {
+      "id": "tae-lava-lake",
+      "file": "images/tae-lava-lake.jpg",
+      "width": 1920,
+      "height": 1280,
+      "credit": "NPS / J. Wei",
+      "licence": "public-domain",
+      "source": "https://commons.wikimedia.org/wiki/File:HAVO_20211219_Halemaumau_lava_lake_from_Keanakakoi_J_Wei_(51759578453).jpg",
+      "fetched": "2026-12-05",
+      "description": "The glowing lava lake in Halemaumau crater, Kilauea, December 2021 (National Park Service)."
+    },
+    {
+      "id": "tae-rutherford",
+      "file": "images/tae-rutherford.jpg",
+      "width": 1512,
+      "height": 1086,
+      "credit": "Wellcome Collection (published 1939)",
+      "licence": "public-domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Ernest_Rutherford_1905.jpg",
+      "fetched": "2026-12-05",
+      "description": "Ernest Rutherford at McGill University around 1905."
+    },
+    {
+      "id": "tae-earthrise",
+      "file": "images/tae-earthrise.jpg",
+      "width": 1920,
+      "height": 1920,
+      "credit": "NASA / Bill Anders",
+      "licence": "nasa-pd",
+      "source": "https://commons.wikimedia.org/wiki/File:NASA-Apollo8-Dec24-Earthrise.jpg",
+      "fetched": "2026-12-05",
+      "description": "Earthrise, photographed from lunar orbit by Apollo 8, 24 December 1968."
+    },
+    {
+      "id": "tae-meteor-crater",
+      "file": "images/tae-meteor-crater.jpg",
+      "width": 1920,
+      "height": 1280,
+      "credit": "USGS National Map / NASA Earth Observatory",
+      "licence": "nasa-pd",
+      "source": "https://commons.wikimedia.org/wiki/File:Meteor_Crater_-_Arizona.jpg",
+      "fetched": "2026-12-05",
+      "description": "Meteor Crater (Barringer Crater), Arizona, from above."
+    },
+    {
+      "id": "tae-crater-roddy",
+      "file": "images/tae-crater-roddy.jpg",
+      "width": 1036,
+      "height": 629,
+      "credit": "D. Roddy, U.S. Geological Survey",
+      "licence": "public-domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Barringer_Meteor_Crater,_Arizona.jpg",
+      "fetched": "2026-12-05",
+      "description": "Meteor Crater, Arizona: an aerial photo (USGS)."
+    },
+    {
+      "id": "tae-canyon-diablo",
+      "file": "images/tae-canyon-diablo.jpg",
+      "width": 1920,
+      "height": 1440,
+      "credit": "Museum of Mineralogy, Sofia University (Wikimedia Commons, CC0)",
+      "licence": "cc0",
+      "source": "https://commons.wikimedia.org/wiki/File:A_FRAGMENT_OF_CANYON_DIABLO_METEORITE_AT_THE_MUSEUM_OF_MINERALOGY,_SOFIA_UNIVERSITY_%27ST._KLIMENT_OHRIDSKI%27.jpg",
+      "fetched": "2026-12-05",
+      "description": "A fragment of the Canyon Diablo iron meteorite, the meteorite that made Meteor Crater."
+    },
+    {
+      "id": "tae-clean-room",
+      "file": "images/tae-clean-room.jpg",
+      "width": 1920,
+      "height": 1280,
+      "credit": "NASA / Troy Cryder",
+      "licence": "nasa-pd",
+      "source": "https://commons.wikimedia.org/wiki/File:STS-132_MRM1_Astrotech6.jpg",
+      "fetched": "2026-12-05",
+      "description": "Technicians in full clean-room suits at a NASA payload facility (2010)."
+    },
+    {
+      "id": "tae-ice-core",
+      "file": "images/tae-ice-core.jpg",
+      "width": 1920,
+      "height": 214,
+      "credit": "NOAA / NICL (GISP2)",
+      "licence": "public-domain",
+      "source": "https://commons.wikimedia.org/wiki/File:GISP2D1837_crop.jpg",
+      "fetched": "2026-12-05",
+      "description": "A section of the GISP2 Greenland ice core showing yearly layers."
+    },
+    {
+      "id": "tae-smog",
+      "file": "images/tae-smog.jpg",
+      "width": 1920,
+      "height": 2826,
+      "credit": "US National Archives (EPA Documerica)",
+      "licence": "public-domain",
+      "source": "https://commons.wikimedia.org/wiki/File:LOS_ANGELES_IN_HEAVY_SMOG_-_NARA_-_552394.jpg",
+      "fetched": "2026-12-05",
+      "description": "Los Angeles in heavy smog, 1970s (EPA Documerica, US National Archives)."
+    },
+    {
+      "id": "tae-jack-hills",
+      "file": "images/tae-jack-hills.jpg",
+      "width": 1920,
+      "height": 1920,
+      "credit": "NASA Earth Observatory / Robert Simmon",
+      "licence": "nasa-pd",
+      "source": "https://commons.wikimedia.org/wiki/File:Jackhills_etm_1999208_lrg.jpg",
+      "fetched": "2026-12-05",
+      "description": "The Jack Hills, Western Australia, from orbit (Landsat; NASA Earth Observatory)."
+    },
+    {
+      "id": "tae-zircons",
+      "file": "images/tae-zircons.jpg",
+      "width": 886,
+      "height": 1129,
+      "credit": "Aaron Cavosie & John Valley / NASA Astrobiology Institute",
+      "licence": "nasa-pd",
+      "source": "https://commons.wikimedia.org/wiki/File:Jack_Hills_detrital_zircons_BSE_micrographs.jpg",
+      "fetched": "2026-12-05",
+      "description": "Electron micrographs of Jack Hills zircon crystals, the oldest known pieces of Earth."
+    },
+    {
+      "id": "tae-patterson-sig",
+      "file": "images/tae-patterson-sig.png",
+      "width": 438,
+      "height": 85,
+      "credit": "Clair C. Patterson (NAS Biographical Memoir)",
+      "licence": "public-domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Signature_of_Clair_Cameron_Patterson_(1922%E2%80%931995).png",
+      "fetched": "2026-12-05",
+      "description": "Clair Patterson's signature."
+    },
+    {
+      "id": "tae-grand-canyon",
+      "file": "images/tae-grand-canyon.jpg",
+      "width": 1920,
+      "height": 1062,
+      "credit": "Grand Canyon National Park (NPS)",
+      "licence": "public-domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Grand_Canyon_NP_Hopi_Point_Sunrise_0022_(5446230117).jpg",
+      "fetched": "2026-12-05",
+      "description": "Sunrise over the layered rock of the Grand Canyon from Hopi Point (National Park Service)."
     }
   ]
 }

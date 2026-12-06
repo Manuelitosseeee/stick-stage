@@ -1,5 +1,5 @@
 /**
- * pnpm demo: render the example skit (public/skits/fine, voices committed) to out/fine.mp4.
+ * pnpm demo: render the example skit (public/skits/fine, voices committed) to out/<date>_short_fine/fine.mp4.
  *
  * Needs no TTS, no key and no network after `pnpm bootstrap`. It never fails because of
  * Rhubarb: when Rhubarb is missing or will not run, the mouths are estimated from the words

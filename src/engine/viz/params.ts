@@ -189,6 +189,11 @@ export const LabelParams = z.strictObject({
   italic: z.boolean().default(false),
   /** A rounded backing card. */
   pill: z.boolean().default(false),
+  /**
+   * Look 2.0 voice (`lettering: "modern"` only): "title" (Fraunces, the default), "display"
+   * (Bricolage), "digits" (Plex Mono, for kickers, dates and chips) or "hand" (Kalam annotations).
+   */
+  font: z.enum(["title", "display", "digits", "hand"]).optional(),
 });
 
 export const CalloutParams = z.strictObject({
@@ -204,7 +209,7 @@ export const CalloutParams = z.strictObject({
 
 import { BarsParams, CounterParams, LineParams, MapParams } from "./paramsData";
 import { CrowdParams, EvidenceParams, FlapParams, MayaParams, NickelParams, PhoneParams, PhraseParams, PropParams, StampParams } from "./paramsNight";
-import { ClockParams, EarthMoonParams, GlobeParams, GrowthParams } from "./paramsTime";
+import { ClockParams, DecayParams, DeepTimeParams, EarthMoonParams, GlobeParams, GrowthParams } from "./paramsTime";
 import { BurstParams, EquationParams, FinePrintParams, GalaxyParams, HistogramParams, ImageParams, MoleculeParams, NumberLineParams, ProgressParams } from "./paramsMore";
 
 export const FIGURE_PARAMS = {
@@ -243,6 +248,8 @@ export const FIGURE_PARAMS = {
   clock: ClockParams,
   growth: GrowthParams,
   earthmoon: EarthMoonParams,
+  decay: DecayParams,
+  deeptime: DeepTimeParams,
 } as const;
 export type FigureKind = keyof typeof FIGURE_PARAMS;
 export const FIGURE_KINDS = Object.keys(FIGURE_PARAMS) as FigureKind[];

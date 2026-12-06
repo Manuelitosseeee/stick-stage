@@ -21,7 +21,7 @@ import type { Finding } from "./types";
 
 export const VISUAL_CHECKS = ["faces-safe", "overlay-collision", "overlay-fit", "contrast", "speaker-offstage"];
 
-const FACE = ["medium", "close", "extreme"];
+const FACE = ["medium", "close", "extreme", "ots"];
 
 const onScreen = (r: Rect, width: number, height: number) => r.x + r.w > 0 && r.x < width && r.y + r.h > 0 && r.y < height;
 

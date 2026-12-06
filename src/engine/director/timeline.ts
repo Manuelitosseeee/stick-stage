@@ -15,6 +15,10 @@ import type { PartLabel } from "../set/schema";
 import type { CaptionPage } from "../text/captions";
 import type { CreditEvent } from "../viz/compile";
 import type { FigureTrack } from "../viz/track";
+import type { BlackEvent, LightKey, PushKey, SceneScoreCue, ScoreCue } from "./cinema";
+
+/** A format plugin's view over the stage (`views` on `SkitProgram`), scene frames. */
+export type OverlayEvent = { view: string; from: number; to: number; props?: Record<string, unknown> };
 
 /**
  * Compiled skit: frame-indexed tracks, fully resolved (no anchors, no defaults left to apply).
@@ -81,6 +85,8 @@ export type ShotKey = {
   frame: number;
   framing: Framing;
   on?: string;
+  /** `ots`: whose shoulder is drawn in the foreground. */
+  over?: string;
   camera: Camera;
   /** Why the director put it there (for labels, the M5 self-check and debugging). */
   reason: string;
@@ -152,7 +158,11 @@ export type Timeline = {
   /** Image credits burned in while a NASA / ESA image is up. */
   credits?: CreditEvent[];
   /** The skit's subtitle spot (`overlay.captions`), over the directing style's. */
-  captionSpot?: { y?: number; fontSize?: number };
+  captionSpot?: { y?: number; fontSize?: number; look?: "bold" | "plain" };
+  /** Picture aspect inside black bars (`overlay.letterbox`). */
+  letterbox?: number;
+  /** Soft set behind the cast in face shots (`overlay.depthOfField`). */
+  depthOfField?: boolean;
   /** How narrator caption pages are drawn (skits with a narrator). */
   narratorCaption?: "italic" | "boxed";
   /** The style's targets, so QA checks the cut it was directed with. */
@@ -160,6 +170,16 @@ export type Timeline = {
   /** BCP 47. Captions and cards follow `direction`. */
   language?: string;
   direction?: "ltr" | "rtl";
+  /** Slow push-ins (beat `push`). Absent when the scene has none. */
+  pushes?: PushKey[];
+  /** Lighting mood keys (scene `light`, beat `light`). */
+  lights?: LightKey[];
+  /** Cuts to black (beat `black`). */
+  blackouts?: BlackEvent[];
+  /** Beat `score` cues, scene frames (lifted into `Program.score`). */
+  score?: SceneScoreCue[];
+  /** Format plugin views (screen inserts, cards), drawn over the stage under the captions. */
+  overlays?: OverlayEvent[];
 };
 
 /** How a scene comes in (`cut` has no overlap). */
@@ -188,6 +208,8 @@ export type Program = {
   music?: { src: string; gain: number; ducked: number };
   /** Bed changes from a scene's `music` on (act cues: mystery → build → drop → resolve), skit frames. */
   musicCues?: { frame: number; src: string; gain: number; ducked: number }[];
+  /** Cued score (any beat `score`): replaces `music` / `musicCues`. Crossfades, stops, smooth ducking. */
+  score?: ScoreCue[];
   /** A flash of a later frame, then a slide into beat one. */
   hook?: { kind: "teaser" | "slam"; scene: number; frame: number; prefixFrames: number; transitionFrames: number };
   /** The still the cover and thumbnail are framed from. */

@@ -2,7 +2,7 @@ import React from "react";
 import { easeOutBack } from "../lib/easing";
 import { f2 } from "../lib/math";
 import { figureFontSize, figureUnit } from "./geometry";
-import { Txt, type DrawProps } from "./draw/common";
+import { ModernType, Txt, type DrawProps } from "./draw/common";
 import { Equation, ImageFigure } from "./draw/media";
 import { Orbit, Particles } from "./draw/orbitParticles";
 import { Axes, Plot } from "./draw/plot";
@@ -14,7 +14,8 @@ import { MapFig } from "./draw/map";
 import { MoleculeFig } from "./draw/molecule";
 import { Globe } from "./draw/globe";
 import { Clock, EarthMoon, Growth } from "./draw/time";
-import type { ClockP, EarthMoonP, GlobeP, GrowthP } from "./paramsTime";
+import { Decay, DeepTime } from "./draw/deep";
+import type { ClockP, DecayP, DeepTimeP, EarthMoonP, GlobeP, GrowthP } from "./paramsTime";
 import { Crowd, Flap, Phrase, Stamp } from "./draw/night/board";
 import { Evidence, Phone } from "./draw/night/evidence";
 import { Maya } from "./draw/night/maya";
@@ -145,6 +146,10 @@ const Body: React.FC<{
       return <Growth {...as<GrowthP>()} id={f.id} />;
     case "earthmoon":
       return <EarthMoon {...as<EarthMoonP>()} fs={fs} id={f.id} />;
+    case "decay":
+      return <Decay {...as<DecayP>()} fs={fs} />;
+    case "deeptime":
+      return <DeepTime {...as<DeepTimeP>()} fs={fs} id={f.id} />;
     case "equation":
       return <Equation {...as<EquationP>()} typeset={f.typeset} />;
     case "image": {
@@ -280,11 +285,13 @@ const FigureView: React.FC<Omit<FiguresProps, "figures" | "layer"> & { f: Figure
 
 /** Figures on one layer of the stage, under the camera. */
 export const Figures: React.FC<FiguresProps> = ({ figures, layer, ...rest }) => (
-  <g>
-    {figures
-      .filter((f) => f.layer === layer)
-      .map((f) => (
-        <FigureView key={f.id} f={f} {...rest} />
-      ))}
-  </g>
+  <ModernType.Provider value={rest.theme.modern === true}>
+    <g>
+      {figures
+        .filter((f) => f.layer === layer)
+        .map((f) => (
+          <FigureView key={f.id} f={f} {...rest} />
+        ))}
+    </g>
+  </ModernType.Provider>
 );

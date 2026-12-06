@@ -1,0 +1,857 @@
+{
+  "$schema": "../../../schemas/skit.schema.json",
+  "schemaVersion": 2,
+  "format": "series",
+  "extensions": {
+    "series": {
+      "show": "Series Lab",
+      "season": 1,
+      "episode": 2,
+      "title": "Names",
+      "previously": {
+        "scenes": [
+          "recap"
+        ]
+      },
+      "countdown": {
+        "beat": "y3",
+        "atMs": 500,
+        "durationMs": 2800,
+        "value": "3",
+        "label": "DAYS TO FRIDAY"
+      },
+      "names": [
+        {
+          "beat": "l1",
+          "atMs": 300,
+          "durationMs": 2600,
+          "name": "Reed",
+          "role": "Lead developer, Web tools"
+        },
+        {
+          "beat": "a3",
+          "atMs": 0,
+          "durationMs": 2200,
+          "name": "Nell",
+          "role": "Engineering manager"
+        }
+      ],
+      "inserts": [
+        {
+          "beat": "r0",
+          "device": "laptop",
+          "app": "Mail",
+          "heading": "Changes to engineering",
+          "body": "From: Halden leadership\n\nEngineering will shrink by 30% by Friday.\nTally will score every team. Its ranking is final.",
+          "staggerMs": 0
+        },
+        {
+          "beat": "c2",
+          "device": "monitor",
+          "app": "Tally",
+          "heading": "Team ranking · final",
+          "rows": [
+            {
+              "label": "Platform",
+              "value": "92"
+            },
+            {
+              "label": "Payments",
+              "value": "88"
+            },
+            {
+              "label": "Support",
+              "value": "77"
+            },
+            {
+              "label": "Web tools",
+              "value": "41",
+              "flag": true
+            }
+          ]
+        },
+        {
+          "beat": "y2",
+          "device": "phone",
+          "app": "Messages",
+          "heading": "To: Nell",
+          "body": "Two names:\n\n",
+          "typing": [
+            {
+              "atMs": 900,
+              "text": "Two names:\n\n1. Pri"
+            },
+            {
+              "atMs": 3300,
+              "text": "Two names:\n\n1. "
+            },
+            {
+              "atMs": 4500,
+              "text": "Two names:\n\n1. Reed\n2. "
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "meta": {
+    "title": "Series Lab: Names",
+    "description": "Lab for the series format and the drama-series skill: hook, aerial B-roll with a calm bed, in-scene screens, name cards, over-the-shoulder coverage with depth of field, dolly and crane drifts, a pull-back ending, scope letterbox, plain subtitles, low-key light. Placeholder characters.",
+    "hashtags": [
+      "stickstage"
+    ]
+  },
+  "set": "wide-office",
+  "cast": [
+    {
+      "id": "dev",
+      "character": "reed",
+      "mark": "left"
+    },
+    {
+      "id": "boss",
+      "character": "nell",
+      "mark": "right"
+    }
+  ],
+  "overlay": {
+    "subtitles": true,
+    "letterbox": 2.39,
+    "depthOfField": true,
+    "captions": {
+      "look": "plain",
+      "y": 0.936,
+      "fontSize": 38
+    }
+  },
+  "light": "fluorescent",
+  "music": "room",
+  "timing": {
+    "leadInMs": 300,
+    "gapMs": 400,
+    "tailMs": 700
+  },
+  "scenes": [
+    {
+      "id": "recap",
+      "beats": [
+        {
+          "id": "r0",
+          "silent": true,
+          "durationMs": 4800,
+          "shot": {
+            "framing": "medium",
+            "on": "dev"
+          },
+          "sfx": [
+            {
+              "id": "pop",
+              "at": {
+                "ms": 300
+              }
+            }
+          ]
+        },
+        {
+          "id": "r1",
+          "speaker": "boss",
+          "line": "Thirty percent. By Friday.",
+          "expression": "deadpan",
+          "delivery": "slow",
+          "shot": {
+            "framing": "ots",
+            "on": "boss",
+            "over": "dev"
+          }
+        },
+        {
+          "id": "r2",
+          "speaker": "dev",
+          "line": "And a program decides who goes?",
+          "expression": "skeptical",
+          "shot": {
+            "framing": "ots",
+            "on": "dev",
+            "over": "boss"
+          }
+        },
+        {
+          "id": "r3",
+          "speaker": "boss",
+          "line": "Not us.",
+          "expression": "deadpan",
+          "delivery": "hushed",
+          "pauseBeforeMs": 700,
+          "shot": {
+            "framing": "close",
+            "on": "boss"
+          }
+        }
+      ]
+    },
+    {
+      "id": "city",
+      "set": "city-dusk-aerial",
+      "cast": [],
+      "transition": {
+        "type": "fade",
+        "durationMs": 1200
+      },
+      "light": "neutral",
+      "beats": [
+        {
+          "id": "b0",
+          "silent": true,
+          "durationMs": 8200,
+          "score": {
+            "cue": "calm",
+            "fadeMs": 2000
+          },
+          "push": {
+            "factor": 2.3,
+            "pan": 0.035,
+            "rise": 0.145
+          }
+        }
+      ]
+    },
+    {
+      "id": "late",
+      "transition": {
+        "type": "fade",
+        "durationMs": 900
+      },
+      "light": "lowkey",
+      "cast": [
+        {
+          "id": "dev",
+          "mark": "left",
+          "facing": "right",
+          "pose": "think",
+          "expression": "thinking"
+        },
+        {
+          "id": "boss",
+          "mark": "off-right",
+          "facing": "left"
+        }
+      ],
+      "beats": [
+        {
+          "id": "l0",
+          "silent": true,
+          "durationMs": 4200,
+          "shot": {
+            "framing": "wide"
+          },
+          "push": {
+            "factor": 1.1,
+            "pan": 0.05
+          }
+        },
+        {
+          "id": "l1",
+          "silent": true,
+          "durationMs": 3400,
+          "shot": {
+            "framing": "close",
+            "on": "dev"
+          },
+          "push": {
+            "on": "dev",
+            "factor": 1.06,
+            "rise": 0.02
+          },
+          "actions": [
+            {
+              "who": "dev",
+              "do": "expression",
+              "expression": "worried",
+              "at": {
+                "ms": 1800
+              }
+            }
+          ]
+        },
+        {
+          "id": "a0",
+          "silent": true,
+          "durationMs": 3200,
+          "shot": {
+            "framing": "wide"
+          },
+          "actions": [
+            {
+              "who": "boss",
+              "do": "walkTo",
+              "mark": "right",
+              "at": {
+                "ms": 400
+              }
+            }
+          ]
+        },
+        {
+          "id": "a0b",
+          "silent": true,
+          "durationMs": 2400,
+          "shot": {
+            "framing": "close",
+            "on": "boss"
+          },
+          "push": {
+            "on": "boss",
+            "factor": 1.06
+          },
+          "actions": [
+            {
+              "who": "boss",
+              "do": "expression",
+              "expression": "sad",
+              "at": {
+                "ms": 0
+              }
+            },
+            {
+              "who": "boss",
+              "do": "expression",
+              "expression": "deadpan",
+              "at": {
+                "ms": 1600
+              }
+            }
+          ]
+        },
+        {
+          "id": "a1",
+          "speaker": "boss",
+          "line": "You're still here.",
+          "expression": "neutral",
+          "delivery": "hushed",
+          "shot": {
+            "framing": "two"
+          }
+        },
+        {
+          "id": "a2",
+          "speaker": "dev",
+          "line": "So are you.",
+          "expression": "deadpan",
+          "shot": {
+            "framing": "ots",
+            "on": "dev",
+            "over": "boss"
+          },
+          "actions": [
+            {
+              "who": "dev",
+              "do": "pose",
+              "pose": "idle",
+              "at": {
+                "ms": 0
+              }
+            }
+          ]
+        },
+        {
+          "id": "a2b",
+          "speaker": "boss",
+          "line": "Go home, Reed.",
+          "expression": "sad",
+          "delivery": "hushed",
+          "shot": {
+            "framing": "ots",
+            "on": "boss",
+            "over": "dev"
+          }
+        },
+        {
+          "id": "a2c",
+          "speaker": "dev",
+          "line": "I will. When it finishes.",
+          "expression": "neutral",
+          "shot": {
+            "framing": "ots",
+            "on": "dev",
+            "over": "boss"
+          }
+        },
+        {
+          "id": "a3",
+          "speaker": "boss",
+          "line": "It finished.",
+          "expression": "sad",
+          "delivery": "slow",
+          "pauseBeforeMs": 1100,
+          "shot": {
+            "framing": "close",
+            "on": "boss"
+          },
+          "push": {
+            "on": "boss",
+            "factor": 1.08
+          }
+        },
+        {
+          "id": "c2",
+          "silent": true,
+          "durationMs": 3600,
+          "shot": {
+            "framing": "medium",
+            "on": "dev"
+          },
+          "sfx": [
+            {
+              "id": "pop",
+              "at": {
+                "ms": 200
+              }
+            }
+          ],
+          "score": {
+            "cue": "mystery",
+            "fadeMs": 2200
+          }
+        },
+        {
+          "id": "c3",
+          "speaker": "dev",
+          "line": "Forty-one. We're last.",
+          "expression": "worried",
+          "delivery": "slow",
+          "shot": {
+            "framing": "medium",
+            "on": "dev"
+          },
+          "push": {
+            "on": "dev",
+            "factor": 1.12
+          }
+        },
+        {
+          "id": "c4",
+          "speaker": "dev",
+          "line": "We shipped more than anyone this year.",
+          "expression": "annoyed",
+          "delivery": "annoyed",
+          "shot": {
+            "framing": "ots",
+            "on": "dev",
+            "over": "boss"
+          }
+        },
+        {
+          "id": "c5",
+          "speaker": "boss",
+          "line": "It doesn't count shipping.",
+          "expression": "deadpan",
+          "pauseBeforeMs": 150,
+          "shot": {
+            "framing": "ots",
+            "on": "boss",
+            "over": "dev"
+          }
+        },
+        {
+          "id": "c6",
+          "speaker": "dev",
+          "line": "Then what does it count?",
+          "expression": "angry",
+          "delivery": "angry",
+          "pauseBeforeMs": 120,
+          "shot": {
+            "framing": "ots",
+            "on": "dev",
+            "over": "boss"
+          }
+        },
+        {
+          "id": "c7",
+          "speaker": "boss",
+          "line": "I asked. Nobody could tell me.",
+          "expression": "sad",
+          "delivery": "sad",
+          "shot": {
+            "framing": "medium",
+            "on": "boss"
+          },
+          "push": {
+            "on": "boss",
+            "factor": 1.1
+          }
+        },
+        {
+          "id": "d0",
+          "silent": true,
+          "durationMs": 2000,
+          "shot": {
+            "framing": "two"
+          },
+          "push": {
+            "factor": 1.08,
+            "pan": -0.04
+          },
+          "actions": [
+            {
+              "who": "dev",
+              "do": "turn",
+              "facing": "left",
+              "at": {
+                "ms": 300
+              }
+            },
+            {
+              "who": "dev",
+              "do": "pose",
+              "pose": "slump",
+              "at": {
+                "ms": 500
+              }
+            }
+          ]
+        },
+        {
+          "id": "e1",
+          "speaker": "dev",
+          "line": "How many of mine?",
+          "expression": "worried",
+          "delivery": "hushed",
+          "shot": {
+            "framing": "close",
+            "on": "dev"
+          }
+        },
+        {
+          "id": "e2",
+          "speaker": "boss",
+          "line": "Two of them.",
+          "expression": "sad",
+          "delivery": "slow",
+          "pauseBeforeMs": 1300,
+          "shot": {
+            "framing": "close",
+            "on": "boss"
+          },
+          "score": {
+            "cue": "build",
+            "fadeMs": 2500
+          }
+        },
+        {
+          "id": "e3",
+          "speaker": "dev",
+          "line": "Out of five.",
+          "expression": "shocked",
+          "delivery": "shocked",
+          "shot": {
+            "framing": "two"
+          },
+          "actions": [
+            {
+              "who": "dev",
+              "do": "turn",
+              "facing": "right",
+              "at": {
+                "ms": 0
+              }
+            },
+            {
+              "who": "dev",
+              "do": "pose",
+              "pose": "idle",
+              "at": {
+                "ms": 0
+              }
+            }
+          ]
+        },
+        {
+          "id": "e4",
+          "speaker": "boss",
+          "line": "And they want you to choose. By nine tomorrow.",
+          "expression": "deadpan",
+          "shot": {
+            "framing": "two"
+          },
+          "push": {
+            "factor": 1.15,
+            "pan": 0.03
+          },
+          "actions": [
+            {
+              "who": "boss",
+              "do": "walkTo",
+              "mark": "center",
+              "at": {
+                "ms": 0
+              }
+            }
+          ]
+        },
+        {
+          "id": "e5",
+          "speaker": "dev",
+          "line": "No.",
+          "expression": "angry",
+          "delivery": "angry",
+          "pauseBeforeMs": 100,
+          "shot": {
+            "framing": "close",
+            "on": "dev"
+          }
+        },
+        {
+          "id": "e6",
+          "speaker": "boss",
+          "line": "Then Tally decides. And Priya's at the bottom of its list.",
+          "expression": "sad",
+          "delivery": "hushed",
+          "shot": {
+            "framing": "ots",
+            "on": "boss",
+            "over": "dev"
+          },
+          "push": {
+            "on": "boss",
+            "factor": 1.14
+          },
+          "light": {
+            "mood": "window",
+            "fadeMs": 3000
+          }
+        },
+        {
+          "id": "e7",
+          "speaker": "dev",
+          "line": "Priya's been back from leave three weeks.",
+          "expression": "sad",
+          "delivery": "sad",
+          "shot": {
+            "framing": "ots",
+            "on": "dev",
+            "over": "boss"
+          }
+        },
+        {
+          "id": "e8",
+          "speaker": "boss",
+          "line": "I know. That's why her score is low.",
+          "expression": "sad",
+          "delivery": "hushed",
+          "shot": {
+            "framing": "close",
+            "on": "boss"
+          }
+        },
+        {
+          "id": "e9",
+          "silent": true,
+          "durationMs": 2000,
+          "shot": {
+            "framing": "close",
+            "on": "dev"
+          },
+          "push": {
+            "on": "dev",
+            "factor": 1.12
+          },
+          "light": {
+            "mood": "tense",
+            "fadeMs": 1500
+          },
+          "actions": [
+            {
+              "who": "dev",
+              "do": "expression",
+              "expression": "sad",
+              "at": {
+                "ms": 700
+              }
+            }
+          ]
+        },
+        {
+          "id": "e10",
+          "speaker": "dev",
+          "line": "Does she know?",
+          "expression": "sad",
+          "delivery": "hushed",
+          "shot": {
+            "framing": "ots",
+            "on": "dev",
+            "over": "boss"
+          }
+        },
+        {
+          "id": "e11",
+          "speaker": "boss",
+          "line": "Nobody knows. Not till Friday.",
+          "expression": "sad",
+          "delivery": "hushed",
+          "shot": {
+            "framing": "medium",
+            "on": "boss"
+          }
+        },
+        {
+          "id": "e12",
+          "speaker": "boss",
+          "line": "Two names, Reed. I'm sorry.",
+          "expression": "sad",
+          "delivery": "sad",
+          "pauseBeforeMs": 900,
+          "shot": {
+            "framing": "ots",
+            "on": "boss",
+            "over": "dev"
+          },
+          "score": {
+            "cue": "drop",
+            "at": {
+              "word": "sorry"
+            },
+            "fadeMs": 400
+          }
+        },
+        {
+          "id": "z1",
+          "silent": true,
+          "durationMs": 3200,
+          "shot": {
+            "framing": "wide"
+          },
+          "light": {
+            "mood": "lowkey",
+            "fadeMs": 2500
+          },
+          "actions": [
+            {
+              "who": "boss",
+              "do": "walkTo",
+              "mark": "off-right",
+              "at": {
+                "ms": 300
+              }
+            }
+          ]
+        },
+        {
+          "id": "z2",
+          "silent": true,
+          "durationMs": 4200,
+          "shot": {
+            "framing": "medium",
+            "on": "dev"
+          },
+          "push": {
+            "on": "dev",
+            "factor": 0.45,
+            "durationMs": 4000
+          },
+          "actions": []
+        }
+      ]
+    },
+    {
+      "id": "tower",
+      "set": "city-night-aerial",
+      "cast": [],
+      "transition": {
+        "type": "fade",
+        "durationMs": 1000
+      },
+      "light": "neutral",
+      "beats": [
+        {
+          "id": "x0",
+          "silent": true,
+          "durationMs": 5200,
+          "score": {
+            "cue": "calm",
+            "gain": 0.12,
+            "fadeMs": 1800
+          },
+          "push": {
+            "factor": 1.5,
+            "pan": 0.02,
+            "rise": 0.09
+          }
+        }
+      ]
+    },
+    {
+      "id": "alone",
+      "transition": {
+        "type": "fade",
+        "durationMs": 800
+      },
+      "light": "lowkey",
+      "cast": [
+        {
+          "id": "dev",
+          "mark": "left",
+          "facing": "right",
+          "pose": "hold-phone",
+          "expression": "sad"
+        }
+      ],
+      "beats": [
+        {
+          "id": "y1",
+          "silent": true,
+          "durationMs": 2600,
+          "shot": {
+            "framing": "close",
+            "on": "dev"
+          },
+          "push": {
+            "on": "dev",
+            "factor": 1.05
+          },
+          "score": {
+            "cue": "build",
+            "gain": 0.14,
+            "fadeMs": 1500
+          }
+        },
+        {
+          "id": "y2",
+          "silent": true,
+          "durationMs": 7600,
+          "shot": {
+            "framing": "medium",
+            "on": "dev"
+          }
+        },
+        {
+          "id": "y3",
+          "silent": true,
+          "durationMs": 3600,
+          "shot": {
+            "framing": "close",
+            "on": "dev"
+          },
+          "push": {
+            "on": "dev",
+            "factor": 1.25,
+            "durationMs": 3200
+          },
+          "light": {
+            "mood": "tense",
+            "fadeMs": 2000
+          }
+        },
+        {
+          "id": "y4",
+          "silent": true,
+          "durationMs": 2600,
+          "black": true,
+          "score": {
+            "cue": "stop",
+            "fadeMs": 2200
+          }
+        }
+      ]
+    }
+  ]
+}

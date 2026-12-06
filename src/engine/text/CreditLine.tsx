@@ -6,10 +6,16 @@ import { safeRect, type SafeArea } from "./safeArea";
  * bottom margin under the captions (the captions own the safe area's bottom band). Vertical: at
  * the bottom of the safe area, above the platform UI.
  */
-export const CreditLine: React.FC<{ text: string; width: number; height: number; safeArea: SafeArea; fontFamily: string }> = ({ text, width, height, safeArea, fontFamily }) => {
+export const CreditLine: React.FC<{ text: string; width: number; height: number; safeArea: SafeArea; fontFamily: string; /** Look 2.0: a small mono line, bottom right, upper case. */ modern?: boolean }> = ({ text, width, height, safeArea, fontFamily, modern }) => {
   const safe = safeRect(safeArea, width, height);
   const wide = width > height;
   const size = Math.round(Math.min(width, height) * (wide ? 0.0155 : 0.022));
+  if (modern && wide)
+    return (
+      <div style={{ position: "absolute", right: Math.round(width * 0.021), bottom: Math.round(height * 0.024), maxWidth: width * 0.5, textAlign: "right", fontFamily, fontSize: Math.round(size * 0.95), fontWeight: 600, letterSpacing: "0.06em", textTransform: "uppercase", color: "rgba(244,238,225,0.5)" }}>
+        {text}
+      </div>
+    );
   return (
     <div
       style={{

@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "lines": [
+    {
+      "id": "l1",
+      "speaker": "maya",
+      "text": "So I told Janet, \"I understand why management thinks that.\"",
+      "audio": "voice/l1.wav",
+      "durationMs": 4153
+    },
+    {
+      "id": "l2",
+      "speaker": "ollie",
+      "text": "And then?",
+      "audio": "voice/l2.wav",
+      "durationMs": 549
+    },
+    {
+      "id": "l3",
+      "speaker": "maya",
+      "text": "\"In the past, I've had managers who say one thing…\"",
+      "audio": "voice/l3.wav",
+      "durationMs": 2928
+    },
+    {
+      "id": "l4",
+      "speaker": "maya",
+      "text": "\"…then turn around and say another. Or say they didn't say something.\"",
+      "audio": "voice/l4.wav",
+      "durationMs": 3723
+    },
+    {
+      "id": "l5",
+      "speaker": "mitch",
+      "text": "Oof. Been there.",
+      "audio": "voice/l5.wav",
+      "durationMs": 1754
+    },
+    {
+      "id": "l6",
+      "speaker": "maya",
+      "text": "\"This way, with a read receipt, there's no way for them to say…\"",
+      "audio": "voice/l6.wav",
+      "durationMs": 3717
+    },
+    {
+      "id": "l7",
+      "speaker": "maya",
+      "text": "\"…they didn't know how I understood what they were saying.\"",
+      "audio": "voice/l7.wav",
+      "durationMs": 3379
+    },
+    {
+      "id": "l8",
+      "speaker": "ollie",
+      "text": "What did she say to that?",
+      "audio": "voice/l8.wav",
+      "durationMs": 1407
+    },
+    {
+      "id": "l9",
+      "speaker": "maya",
+      "text": "Nothing. So I said, \"I will continue to send you a recap email.\"",
+      "audio": "voice/l9.wav",
+      "durationMs": 4448
+    },
+    {
+      "id": "l10",
+      "speaker": "maya",
+      "text": "She goes, \"Okay. All righty. Thank you.\" I said, \"You're welcome.\"",
+      "audio": "voice/l10.wav",
+      "durationMs": 4806
+    },
+    {
+      "id": "l11",
+      "speaker": "mitch",
+      "text": "And that was it?",
+      "audio": "voice/l11.wav",
+      "durationMs": 849
+    },
+    {
+      "id": "l12",
+      "speaker": "maya",
+      "text": "Then I got back to my desk. \"Hi Janet. Just recapping the conversation we just had.\"",
+      "audio": "voice/l12.wav",
+      "durationMs": 5778
+    },
+    {
+      "id": "l13",
+      "speaker": "maya",
+      "text": "\"CMA is basically me covering myself, in case of any misunderstandings.\"",
+      "audio": "voice/l13.wav",
+      "durationMs": 5140
+    },
+    {
+      "id": "l14",
+      "speaker": "maya",
+      "text": "\"If you have any questions…\" Read receipt on. And send.",
+      "audio": "voice/l14.wav",
+      "durationMs": 3232
+    }
+  ]
+}

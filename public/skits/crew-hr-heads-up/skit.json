@@ -1,0 +1,200 @@
+{
+  "schemaVersion": 2,
+  "meta": {
+    "title": "My manager warned me HR is coming (Part 1)",
+    "description": "Every office has someone whose manager \"just wants to give them a heads-up\". Which one are you? Tag your Maya.",
+    "hashtags": [
+      "relatable",
+      "stickfigure",
+      "officelife",
+      "hr",
+      "friends"
+    ],
+    "series": {
+      "id": "crew",
+      "season": 1,
+      "episode": 13
+    }
+  },
+  "set": "crew-meeting-room",
+  "style": "snappy",
+  "coldOpen": "pov",
+  "cast": [
+    {
+      "id": "mitch",
+      "character": "crew-mitch",
+      "mark": "center",
+      "seated": true
+    },
+    {
+      "id": "ollie",
+      "character": "crew-ollie",
+      "mark": "left",
+      "seated": true,
+      "facing": "right"
+    },
+    {
+      "id": "maya",
+      "character": "crew-maya",
+      "mark": "right",
+      "seated": true,
+      "facing": "left"
+    }
+  ],
+  "overlay": {
+    "pov": "POV: your manager says HR wants a chat",
+    "subtitles": true
+  },
+  "scenes": [
+    {
+      "id": "the-story",
+      "beats": [
+        {
+          "id": "l1",
+          "speaker": "maya",
+          "line": "My manager just warned me. HR wants to talk to me.",
+          "expression": "deadpan",
+          "shot": {
+            "framing": "wide"
+          }
+        },
+        {
+          "id": "l2",
+          "speaker": "ollie",
+          "line": "HR? What did you do?",
+          "expression": "worried",
+          "shot": {
+            "framing": "medium",
+            "on": "ollie"
+          }
+        },
+        {
+          "id": "l3",
+          "speaker": "maya",
+          "line": "That's what I asked. He goes, \"They mentioned your social media.\" \"They just want to have a conversation with you.\"",
+          "expression": "deadpan",
+          "shot": {
+            "framing": "medium",
+            "on": "maya"
+          }
+        },
+        {
+          "id": "l5",
+          "speaker": "mitch",
+          "line": "A conversation about what?",
+          "expression": "confused",
+          "shot": {
+            "framing": "wide"
+          }
+        },
+        {
+          "id": "l6",
+          "speaker": "maya",
+          "line": "\"Making sure you're not hurting the company. With these videos.\"",
+          "expression": "deadpan",
+          "shot": {
+            "framing": "medium",
+            "on": "maya"
+          }
+        },
+        {
+          "id": "l7",
+          "speaker": "ollie",
+          "line": "Your videos? The ones about your rights at work?",
+          "expression": "worried",
+          "shot": {
+            "framing": "medium",
+            "on": "ollie"
+          }
+        },
+        {
+          "id": "l8",
+          "speaker": "maya",
+          "line": "That's what I said. \"You mean the ones teaching people their rights?\"",
+          "expression": "deadpan",
+          "shot": {
+            "framing": "medium",
+            "on": "maya"
+          }
+        },
+        {
+          "id": "l9",
+          "speaker": "maya",
+          "line": "He goes, \"Well… yes and no.\" \"You've got a big following. I don't want it to backfire.\"",
+          "expression": "neutral",
+          "shot": {
+            "framing": "wide"
+          }
+        },
+        {
+          "id": "l11",
+          "speaker": "mitch",
+          "line": "Backfire how?",
+          "expression": "confused",
+          "shot": {
+            "framing": "medium",
+            "on": "mitch"
+          }
+        },
+        {
+          "id": "l12",
+          "speaker": "maya",
+          "line": "\"I don't want people taking your videos as fact.\"",
+          "expression": "deadpan",
+          "shot": {
+            "framing": "medium",
+            "on": "maya"
+          }
+        },
+        {
+          "id": "l13",
+          "speaker": "ollie",
+          "line": "Okay. So what did you say?",
+          "expression": "worried",
+          "shot": {
+            "framing": "wide"
+          }
+        },
+        {
+          "id": "l14",
+          "speaker": "maya",
+          "line": "I said, \"Quick question.\" \"When my lawyer calls about my free speech…\"",
+          "expression": "neutral",
+          "shot": {
+            "framing": "medium",
+            "on": "maya"
+          }
+        },
+        {
+          "id": "l16",
+          "speaker": "maya",
+          "line": "\"…should they call you, or HR?\"",
+          "expression": "deadpan",
+          "shot": {
+            "framing": "close",
+            "on": "maya"
+          },
+          "pauseBeforeMs": 300,
+          "punchline": true,
+          "reaction": false,
+          "holdAfterMs": 1800,
+          "text": [
+            {
+              "type": "slam",
+              "value": "TO BE CONTINUED…",
+              "at": {
+                "fraction": 1
+              },
+              "durationMs": 3400
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "leadInMs": 200,
+    "gapMs": 120,
+    "tailMs": 1400
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 2,
+  "meta": {
+    "title": "He quit to boost the share price",
+    "description": "Every office has someone who thinks the place falls apart without them. Which one are you? Tag your Mitch.",
+    "hashtags": [
+      "relatable",
+      "stickfigure",
+      "officelife",
+      "nvidia",
+      "friends"
+    ],
+    "series": {
+      "id": "crew",
+      "season": 1,
+      "episode": 8
+    }
+  },
+  "set": "crew-meeting-room",
+  "style": "snappy",
+  "coldOpen": "pov",
+  "cast": [
+    {
+      "id": "mitch",
+      "character": "crew-mitch",
+      "mark": "center",
+      "seated": true
+    },
+    {
+      "id": "ollie",
+      "character": "crew-ollie",
+      "mark": "left",
+      "seated": true,
+      "facing": "right"
+    },
+    {
+      "id": "maya",
+      "character": "crew-maya",
+      "mark": "right",
+      "seated": true,
+      "facing": "left"
+    }
+  ],
+  "overlay": {
+    "pov": "POV: he quit to get rehired like Nvidia",
+    "subtitles": true
+  },
+  "scenes": [
+    {
+      "id": "share-price",
+      "beats": [
+        {
+          "id": "l1",
+          "speaker": "ollie",
+          "line": "Mitch quit to boost our share price.",
+          "expression": "worried",
+          "shot": {
+            "framing": "wide"
+          }
+        },
+        {
+          "id": "l2",
+          "speaker": "maya",
+          "line": "We sell printer ink.",
+          "expression": "deadpan",
+          "shot": {
+            "framing": "medium",
+            "on": "maya"
+          }
+        },
+        {
+          "id": "l3",
+          "speaker": "mitch",
+          "line": "Hear me out. Nvidia's CEO quit, came back, shares shot up.",
+          "expression": "happy",
+          "shot": {
+            "framing": "medium",
+            "on": "mitch"
+          }
+        },
+        {
+          "id": "l4",
+          "speaker": "ollie",
+          "line": "We don't have shares! We have a fruit bowl!",
+          "expression": "shocked",
+          "shot": {
+            "framing": "medium",
+            "on": "ollie"
+          }
+        },
+        {
+          "id": "l5",
+          "speaker": "mitch",
+          "line": "Give it eleven days, mate. They'll beg.",
+          "expression": "smug",
+          "shot": {
+            "framing": "wide"
+          }
+        },
+        {
+          "id": "l6",
+          "speaker": "ollie",
+          "line": "HR posted your job. Eleven minutes ago.",
+          "expression": "shocked",
+          "shot": {
+            "framing": "wide"
+          }
+        },
+        {
+          "id": "l7",
+          "speaker": "mitch",
+          "line": "Eleven minutes and they miss me already. Legend.",
+          "expression": "happy",
+          "shot": {
+            "framing": "close",
+            "on": "mitch"
+          }
+        },
+        {
+          "id": "l8",
+          "speaker": "ollie",
+          "line": "Interviews are at two! Maya, say something!",
+          "expression": "worried",
+          "shot": {
+            "framing": "wide"
+          }
+        },
+        {
+          "id": "l9",
+          "speaker": "maya",
+          "line": "Can't. I'm the two o'clock.",
+          "expression": "deadpan",
+          "shot": {
+            "framing": "close",
+            "on": "maya"
+          },
+          "pauseBeforeMs": 300,
+          "punchline": true
+        },
+        {
+          "id": "l10",
+          "speaker": "maya",
+          "line": "Their CEO got eleven days. Mitch got eleven minutes.",
+          "expression": "neutral",
+          "shot": {
+            "framing": "wide"
+          },
+          "pauseBeforeMs": 300,
+          "punchline": false
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "leadInMs": 200,
+    "gapMs": 120,
+    "tailMs": 1400
+  }
+}

@@ -1,15 +1,16 @@
 /**
  * CI: the quickstart's video exists and runs as long as the skit says (within 10%).
- *   npx tsx .github/scripts/check-mp4.ts <skitId> [out/<skitId>.mp4]
+ *   npx tsx .github/scripts/check-mp4.ts <skitId> [file.mp4]   (default: where `pnpm render <skitId>` writes today)
  */
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
+import { defaultRenderOut } from "../../scripts/lib/episodePath";
 import { compileSkitDir } from "../../scripts/lib/skit";
 import { ROOT } from "../../scripts/lib/tools";
 
 const id = process.argv[2]!;
-const file = path.resolve(ROOT, process.argv[3] ?? `out/${id}.mp4`);
+const file = path.resolve(ROOT, process.argv[3] ?? defaultRenderOut(ROOT, id));
 if (!fs.existsSync(file)) throw new Error(`${file} was not written`);
 const { program } = compileSkitDir(id);
 const want = program.durationInFrames / program.fps;

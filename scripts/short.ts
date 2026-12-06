@@ -1,7 +1,8 @@
 /**
  * Render one short cut from long footage (the `ShortFromFootage` composition).
  *
- *   pnpm tsx scripts/short.ts <props-<id>.json> [--draft] [--out out/x.mp4] [--frames=a-b]
+ *   pnpm tsx scripts/short.ts <props-<id>.json> [--draft] [--out out/x.mp4] [--frames=a-b] [--concurrency=n] [--kind=short]
+ *   Default output: out/<YYYY-MM-DD>_short_<id>/<id>.mp4 (scripts/lib/outPath.ts).
  *
  * Props come from `packages/shorts` (`shorts props`). When `src` is a local file, it is served
  * over HTTP for the render, since the composition loads video by URL.
@@ -12,6 +13,7 @@ import type { AddressInfo } from "node:net";
 import path from "node:path";
 import { bundle } from "@remotion/bundler";
 import { renderMedia, selectComposition } from "@remotion/renderer";
+import { kindFlag, workDir } from "./lib/outPath";
 import { ROOT } from "./lib/tools";
 
 const args = process.argv.slice(2);
@@ -23,6 +25,7 @@ if (!propsPath) {
 const draft = args.includes("--draft");
 const outArg = args.includes("--out") ? args[args.indexOf("--out") + 1] : undefined;
 const framesArg = args.find((a) => a.startsWith("--frames="))?.slice(9);
+const concurrencyArg = args.find((a) => a.startsWith("--concurrency="))?.slice(14);
 const props = JSON.parse(fs.readFileSync(propsPath, "utf8"));
 
 /** Serve one file with Range support; resolves to its URL. */
@@ -55,7 +58,7 @@ const main = async () => {
     props.src = served.url;
     close = served.close;
   }
-  const out = path.resolve(outArg && !outArg.startsWith("--") ? outArg : path.join(ROOT, "out", "shorts", `${props.id}${draft ? "-draft" : ""}.mp4`));
+  const out = path.resolve(outArg && !outArg.startsWith("--") ? outArg : path.join(workDir(ROOT, props.id, { kind: kindFlag(args) ?? "short" }), `${props.id}${draft ? "-draft" : ""}${framesArg ? `-f${framesArg}` : ""}.mp4`));
   fs.mkdirSync(path.dirname(out), { recursive: true });
   const serveUrl = await bundle({ entryPoint: path.join(ROOT, "src/app/index.ts"), publicDir: path.join(ROOT, "public") });
   const composition = await selectComposition({ serveUrl, id: "ShortFromFootage", inputProps: props });
@@ -68,6 +71,9 @@ const main = async () => {
     codec: "h264",
     outputLocation: out,
     frameRange,
+    // Seeking a long local source can stall past the 30 s default on a single frame.
+    timeoutInMilliseconds: 120_000,
+    ...(concurrencyArg ? { concurrency: Number(concurrencyArg) } : {}),
     ...(draft ? { scale: 0.5, x264Preset: "ultrafast" as const } : { crf: 18 }),
     onProgress: ({ progress }) => {
       const pct = Math.floor(progress * 10) * 10;

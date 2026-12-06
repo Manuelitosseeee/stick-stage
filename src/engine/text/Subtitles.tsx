@@ -30,6 +30,10 @@ export type SubtitlesProps = {
   /** How narrator (voice-over) pages differ from dialog. Default italic. */
   narratorStyle?: "italic" | "boxed";
   direction?: "ltr" | "rtl";
+  /** `plain`: film subtitles. White, medium weight, a soft shadow; no outline, highlight or pop.
+   * `modern` (Look 2.0): word-timed like `bold`, but cream on a soft shadow, no outline or pop; the
+   * spoken word changes colour only. Pass the display face (Bricolage) as `style.fontFamily`. */
+  look?: "bold" | "plain" | "modern";
 };
 
 /** Frames for a new page to pop in. */
@@ -40,11 +44,13 @@ const POP_FRAMES = 3;
  * lifts and grows slightly, so it still reads without color (and in grayscale previews).
  * Spaces are separate text nodes so the grown word never eats its neighbours' gaps.
  */
-export const Subtitles: React.FC<SubtitlesProps> = ({ pages, frame, fps, width, height, safeArea, style, y = SUBTITLE.y, fontSize = SUBTITLE.fontSize, hidden, narratorStyle = "italic", direction = "ltr" }) => {
+export const Subtitles: React.FC<SubtitlesProps> = ({ pages, frame, fps, width, height, safeArea, style, y = SUBTITLE.y, fontSize = SUBTITLE.fontSize, hidden, narratorStyle = "italic", direction = "ltr", look = "bold" }) => {
   if (hidden) return null;
   const ms = (frame / fps) * 1000;
   const page = pageAt(pages, ms);
   if (!page) return null;
+  if (look === "plain") return <PlainSubtitle text={lineText(pages, page)} italic={page.narrator} y={y} fontSize={fontSize} width={width} height={height} fontFamily={style.fontFamily} direction={direction} />;
+  if (look === "modern") return <ModernSubtitle page={page} ms={ms} y={y} fontSize={fontSize} width={width} height={height} safeArea={safeArea} fontFamily={style.fontFamily} direction={direction} />;
   const safe = safeRect(safeArea, width, height);
   const cy = clamp(y * height, safe.y + fontSize * 1.3, safe.y + safe.h - fontSize * 1.3);
   const pageFrame = frame - (page.startMs / 1000) * fps;
@@ -118,4 +124,86 @@ export const Subtitles: React.FC<SubtitlesProps> = ({ pages, frame, fps, width, 
       )}
     </div>
   );
+};
+
+/**
+ * Film subtitles: the whole line at once, centred at `y` (not clamped to the social safe area, so
+ * it can sit on a letterbox bar), off-white with a soft shadow. Voice-over is italic.
+ */
+const PlainSubtitle: React.FC<{ text: string; italic?: boolean; y: number; fontSize: number; width: number; height: number; fontFamily: string; direction: "ltr" | "rtl" }> = ({ text, italic, y, fontSize, width, height, fontFamily, direction }) => (
+  <div
+    style={{
+      position: "absolute",
+      left: width * 0.12,
+      width: width * 0.76,
+      top: y * height,
+      transform: "translateY(-50%)",
+      textAlign: "center",
+      direction,
+      fontFamily,
+      fontWeight: 500,
+      fontStyle: italic ? "italic" : undefined,
+      fontSize,
+      lineHeight: 1.25,
+      letterSpacing: "0.01em",
+      color: "#f4f1ea",
+      textShadow: `0 ${Math.max(1, Math.round(fontSize * 0.05))}px ${Math.round(fontSize * 0.25)}px rgba(0,0,0,0.85)`,
+      whiteSpace: "pre-wrap",
+    }}
+  >
+    {text}
+  </div>
+);
+
+/** Look 2.0 colours for subtitles: cream words, the spoken one in amber. */
+export const MODERN_SUBTITLE = { fill: "#F4EEE1", highlight: "#FFB000" } as const;
+
+/**
+ * Look 2.0 subtitles: the page's words, cream, weight 650, a soft blurred shadow for contrast (no
+ * stroke). The spoken word turns amber and gains a little weight; nothing moves or pops. Voice-over
+ * stays upright (the narrator carries these videos, so italics would be most of the film).
+ */
+const ModernSubtitle: React.FC<{ page: CaptionPage; ms: number; y: number; fontSize: number; width: number; height: number; safeArea: SafeArea; fontFamily: string; direction: "ltr" | "rtl" }> = ({ page, ms, y, fontSize, width, height, safeArea, fontFamily, direction }) => {
+  const safe = safeRect(safeArea, width, height);
+  const cy = clamp(y * height, safe.y + fontSize * 1.3, safe.y + safe.h - fontSize * 1.3);
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: safe.x,
+        width: safe.w,
+        top: cy,
+        transform: "translateY(-50%)",
+        textAlign: "center",
+        direction,
+        fontFamily,
+        fontWeight: 650,
+        fontSize,
+        lineHeight: 1.2,
+        letterSpacing: "-0.01em",
+        color: MODERN_SUBTITLE.fill,
+        textShadow: `0 ${Math.round(fontSize * 0.04)}px ${Math.round(fontSize * 0.36)}px rgba(0,0,0,0.75), 0 0 ${Math.max(1, Math.round(fontSize * 0.04))}px rgba(0,0,0,0.6)`,
+        whiteSpace: "pre-wrap",
+      }}
+    >
+      {page.tokens.map((t, i) => {
+        const active = ms >= t.fromMs && ms < t.toMs;
+        return (
+          <React.Fragment key={i}>
+            {i > 0 ? " " : null}
+            <span style={active ? { color: MODERN_SUBTITLE.highlight, fontWeight: 750 } : undefined}>{t.text.trimStart()}</span>
+          </React.Fragment>
+        );
+      })}
+    </div>
+  );
+};
+
+/** The whole spoken line `page` belongs to (film subtitles don't page through a line). */
+const lineText = (pages: readonly CaptionPage[], page: CaptionPage): string => {
+  let i = pages.indexOf(page);
+  while (i > 0 && !pages[i]!.lineStart) i--;
+  const words: string[] = [];
+  for (let j = i; j < pages.length && (j === i || !pages[j]!.lineStart); j++) words.push(...pages[j]!.tokens.map((t) => t.text.trim()));
+  return words.join(" ");
 };

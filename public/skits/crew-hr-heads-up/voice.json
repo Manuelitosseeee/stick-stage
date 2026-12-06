@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "lines": [
+    {
+      "id": "l1",
+      "speaker": "maya",
+      "text": "My manager just warned me. HR wants to talk to me.",
+      "audio": "voice/l1.wav",
+      "durationMs": 3426
+    },
+    {
+      "id": "l2",
+      "speaker": "ollie",
+      "text": "HR? What did you do?",
+      "audio": "voice/l2.wav",
+      "durationMs": 1721
+    },
+    {
+      "id": "l3",
+      "speaker": "maya",
+      "text": "That's what I asked. He goes, \"They mentioned your social media.\" \"They just want to have a conversation with you.\"",
+      "audio": "voice/l3.wav",
+      "durationMs": 6236
+    },
+    {
+      "id": "l5",
+      "speaker": "mitch",
+      "text": "A conversation about what?",
+      "audio": "voice/l5.wav",
+      "durationMs": 1720
+    },
+    {
+      "id": "l6",
+      "speaker": "maya",
+      "text": "\"Making sure you're not hurting the company. With these videos.\"",
+      "audio": "voice/l6.wav",
+      "durationMs": 3484
+    },
+    {
+      "id": "l7",
+      "speaker": "ollie",
+      "text": "Your videos? The ones about your rights at work?",
+      "audio": "voice/l7.wav",
+      "durationMs": 2998
+    },
+    {
+      "id": "l8",
+      "speaker": "maya",
+      "text": "That's what I said. \"You mean the ones teaching people their rights?\"",
+      "audio": "voice/l8.wav",
+      "durationMs": 3682
+    },
+    {
+      "id": "l9",
+      "speaker": "maya",
+      "text": "He goes, \"Well… yes and no.\" \"You've got a big following. I don't want it to backfire.\"",
+      "audio": "voice/l9.wav",
+      "durationMs": 5709
+    },
+    {
+      "id": "l11",
+      "speaker": "mitch",
+      "text": "Backfire how?",
+      "audio": "voice/l11.wav",
+      "durationMs": 971
+    },
+    {
+      "id": "l12",
+      "speaker": "maya",
+      "text": "\"I don't want people taking your videos as fact.\"",
+      "audio": "voice/l12.wav",
+      "durationMs": 2896
+    },
+    {
+      "id": "l13",
+      "speaker": "ollie",
+      "text": "Okay. So what did you say?",
+      "audio": "voice/l13.wav",
+      "durationMs": 2155
+    },
+    {
+      "id": "l14",
+      "speaker": "maya",
+      "text": "I said, \"Quick question.\" \"When my lawyer calls about my free speech…\"",
+      "audio": "voice/l14.wav",
+      "durationMs": 4451
+    },
+    {
+      "id": "l16",
+      "speaker": "maya",
+      "text": "\"…should they call you, or HR?\"",
+      "audio": "voice/l16.wav",
+      "durationMs": 1869
+    }
+  ]
+}

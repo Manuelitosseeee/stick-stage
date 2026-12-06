@@ -23,7 +23,7 @@ Guide: `docs/stories.md`. Plan and history: `../planning/2026-10-24-shape-toon-s
    `speaker-offstage` (give a mark), `emotion-closeups` (move the expression early in the line),
    `contrast` (a shape figure the colour of the place: change the place or the colour).
 4. **Render and review as video.** Run `pnpm render <id>`. Pull frames with
-   `ffmpeg -i out/<id>.mp4 -vf "select='not(mod(n\,90))',scale=640:-1,tile=3x5" -frames:v 1 out/<id>-frames.png`
+   `W=$(npx tsx scripts/out.ts <id>); ffmpeg -i $W/<id>.mp4 -vf "select='not(mod(n\,90))',scale=640:-1,tile=3x5" -frames:v 1 $W/<id>-frames.png`
    and look: everyone on stage who speaks, nobody floating, props in paws, captions clear of faces.
 5. **Hand back.** Give the MP4 path and the frame sheet. Nothing is approved or posted. New
    characters or props promoted to `src/data/` change the catalog hash, so say t-shoot needs a

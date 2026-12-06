@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "lines": [
+    {
+      "id": "l1",
+      "speaker": "ollie",
+      "text": "Boss messaged. \"Quick chat at four.\"",
+      "audio": "voice/l1.wav",
+      "durationMs": 2429
+    },
+    {
+      "id": "l2",
+      "speaker": "maya",
+      "text": "No emoji.",
+      "audio": "voice/l2.wav",
+      "durationMs": 791
+    },
+    {
+      "id": "l3",
+      "speaker": "mitch",
+      "text": "Legend. Free meeting, mate. Probably a pay rise.",
+      "audio": "voice/l3.wav",
+      "durationMs": 4576
+    },
+    {
+      "id": "l4",
+      "speaker": "ollie",
+      "text": "Nobody gets a pay rise from a quick chat.",
+      "audio": "voice/l4.wav",
+      "durationMs": 2395
+    },
+    {
+      "id": "l5",
+      "speaker": "ollie",
+      "text": "Five years here. And this is how it ends.",
+      "audio": "voice/l5.wav",
+      "durationMs": 2680
+    },
+    {
+      "id": "l6",
+      "speaker": "mitch",
+      "text": "Take a box, mate. And the good stapler.",
+      "audio": "voice/l6.wav",
+      "durationMs": 2968
+    },
+    {
+      "id": "l7",
+      "speaker": "ollie",
+      "text": "I've drafted three goodbye emails. Sad, brave, or bitter?",
+      "audio": "voice/l7.wav",
+      "durationMs": 4241
+    },
+    {
+      "id": "l8",
+      "speaker": "mitch",
+      "text": "Bitter. Copy in the whole company.",
+      "audio": "voice/l8.wav",
+      "durationMs": 2714
+    },
+    {
+      "id": "l9",
+      "speaker": "ollie",
+      "text": "It's nearly four. Maya, say something!",
+      "audio": "voice/l9.wav",
+      "durationMs": 2673
+    },
+    {
+      "id": "l10",
+      "speaker": "maya",
+      "text": "Ollie. It's your five years. I signed the card.",
+      "audio": "voice/l10.wav",
+      "durationMs": 3242
+    },
+    {
+      "id": "l11",
+      "speaker": "maya",
+      "text": "Five years of good work. Undone by one missing emoji.",
+      "audio": "voice/l11.wav",
+      "durationMs": 3515
+    }
+  ]
+}

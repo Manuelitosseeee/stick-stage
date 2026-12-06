@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "city-morning-aerial",
+  "aspect": "16:9",
+  "kit": "street",
+  "palette": "city-morning",
+  "description": "A city from above on a fresh morning: pale sky, soft haze, one glass tower in the middle with a sign. Establishing shot, no cast.",
+  "tags": ["widescreen", "city", "exterior", "establishing", "b-roll", "office", "company", "morning", "aerial"],
+  "groundY": 1000,
+  "figureHeightPx": 620,
+  "layers": [{ "part": "city-aerial", "x": 0.5, "text": "BRIGHTWELL" }],
+  "marks": { "left": 0.3, "center": 0.5, "right": 0.7 }
+}

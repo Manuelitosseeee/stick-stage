@@ -42,6 +42,40 @@
           "source": {
             "type": "string",
             "minLength": 1
+          },
+          "duck": {
+            "type": "object",
+            "properties": {
+              "attackMs": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 2000
+              },
+              "releaseMs": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 4000
+              },
+              "bridgeMs": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 4000
+              }
+            },
+            "required": [
+              "attackMs",
+              "releaseMs",
+              "bridgeMs"
+            ],
+            "additionalProperties": false
+          },
+          "artist": {
+            "type": "string",
+            "minLength": 1
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
           }
         },
         "required": [

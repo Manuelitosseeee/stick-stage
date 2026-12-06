@@ -293,3 +293,39 @@ Plan: `../planning/2026-10-02-toon-characters/plan.md` (owner approved the v2 lo
 - **Variety tightens to 4 s under `finish: "night"`**, and act tags (`hook`, `promise`, `rehook`, `reveal`) gate the story (`qa/acts.ts`).
 - **Every long case ships a 30 s short** for Thin Lines Theory with `meta.links` backlinks (owner rule, 2026-10-30).
 - Not built: `stacks` and neon `line` (Case 001 has no comparison or time series), AI background plates (owner's call), real voices (local Tamtree).
+
+## 2026-11-13: format plugins, F1 seams (plan: planning/2026-11-13-format-plugins)
+
+- **Formats are passed in, not registered.** `CompileInput.formats` (and `checkDraft`'s `formats`, `Project.formats`) carries the plugins, like `lib` or `sets`. The core keeps no global registry, and a caller that passes none compiles exactly as before.
+- **A plugin (`defineFormat`)** names itself in `format`, keeps its data in `extensions.<id>` (validated by its `schema`), and may set `defaultAspect` / `defaultStyle`, add `checks` (before the error gate), `finish` the program, and `review` it (warnings).
+- **`format` accepts any slug.** `skit` and `explainer` stay built in; any other value must be a plugin the compiler was given (`unknown-format`). `parseSkit` without a list (voice, prep and other line-only tools) accepts any well-formed value; `compileSkit` always checks.
+- **Legacy resolver** `legacyFormatsOf(doc)` names what `format: "explainer"`, `claims`/myth-flip and `overlay.verdict` already switch on. Documents are never rewritten. The built-ins still live in the director until F3.
+- **Plugins live in `src/formats/`** (same repo), published as `stickstage/formats`. ESLint: `src/engine` may not import them; they may import only `engine/core`, `/schemas`, `/remotion`, and nothing from node, server, app or data.
+- **Golden snapshot** (`pnpm golden`, `tests/golden.test.ts`): every skit in `public/skits` compiled and self-checked on a stable fake voice (spoken text included), hashed in `tests/golden/compile.json`. Moving format code must leave it unchanged.
+- **Core size budget** in `pnpm lib:pack-test`: the root entry plus its chunks, 600 KB, warning only (566 KB at F1).
+- **Fixed on the way:** the package now declares `mathjax-full` (`stickstage/node` imported it since the science channel, so the pack test failed on a clean install). The committed JSON Schemas had drifted from the code and are regenerated.
+
+## 2026-11-13: format plugins, F2 (series format and drama cues)
+
+- **Drama cues are core beat fields, not series code.** `push`, `light`, `black` and `score` (`director/cinemaSchema.ts`, compiled in `director/cinema.ts`, drawn in `director/CinemaLayers.tsx`) work in any format. Close-ups stay the existing `shot`. Every timeline field is added only when used, so the golden snapshot is unchanged for all 73 existing skits.
+- **A beat `score` cue switches the skit to one cued track** (`Program.score`): the old bed path (`music`/`musicCues`, step ducking, silent punchline) holds for every skit that names no cue. Ducking ramps (4 frames in, 10 out). The score is offset by a cold open; the old `Bed` still isn't (unchanged on purpose).
+- **Lighting is a grade over the stage only** (CSS filter on the stage, multiply tint, vignette). Captions, cards and plugin views stay clean. A mood carries into the next scene until that scene names one.
+- **A black on a scene's last beat holds through the tail**, so a cliffhanger never cuts back to the picture.
+- **Plugins draw through `Timeline.overlays` + a `views` map.** `finish` places `{ view, from, to, props }` events; `SkitProgram` takes `views` (`OverlayViews`) and a missing view draws a red tag, never nothing. Views live in `src/formats/<id>/views.tsx`, exported as `stickstage/formats/views`, so `stickstage/formats` (compile) never loads React.
+- **`series` format** (`src/formats/series`): `extensions.series` = show, season, episode, title, `previously` (leading recap scenes: memory grade + banner), `countdown`, `inserts` (laptop / phone / monitor screens with rows and a toast). Defaults: 16:9, `story` style. Lab: `serieslab` (placeholder lines, not The List's story).
+- **Fixed on the way:** the Remotion entry's `calculateMetadata` compiled without `formats`, so no plugin skit could render; `checkDraft` / `POST /validate` never received the music manifest, so any skit with `music` failed validation at the service.
+- Not built: the self-check's comedy close-up rules (`closeup-budget`, back-to-back face shots) still apply to series skits and warn on drama coverage. That's a series-style decision for G1.
+
+## 2026-11-14: cinematic pass on the series lab (OTS, letterbox, plain subtitles, low-key light)
+
+- `ots` is a core framing, not a series view: any format can cut over a shoulder. The stage is one
+  plane, so a real OTS is impossible; the listener is drawn again as a foreground layer (1.75× the
+  subject, blurred, dark) and hidden on the stage for that cut. `shot.over` is required, so the
+  director never guesses whose shoulder it is.
+- `overlay.letterbox` changes the camera, not just the picture: the clamp uses the picture band's
+  height, and two-shots aim the highest head under the top bar. Without that, scope bars cut every
+  wide-office head (the heads sit ~45 px from the top of the stage).
+- `overlay.captions.look: "plain"` skips the safe-area clamp so a subtitle can sit on a bar.
+- New moods `lowkey` and `window` carry a screen-space key-light pool; existing moods are unchanged.
+- Every new field is optional and absent from old timelines: the golden snapshot is unchanged for
+  every skit but `serieslab`, which was rewritten.

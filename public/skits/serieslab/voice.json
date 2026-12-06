@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "lines": [
+    {
+      "id": "r1",
+      "speaker": "boss",
+      "text": "Thirty percent. By Friday.",
+      "audio": "voice/r1.wav",
+      "durationMs": 2462
+    },
+    {
+      "id": "r2",
+      "speaker": "dev",
+      "text": "And a program decides who goes?",
+      "audio": "voice/r2.wav",
+      "durationMs": 1826
+    },
+    {
+      "id": "r3",
+      "speaker": "boss",
+      "text": "Not us.",
+      "audio": "voice/r3.wav",
+      "durationMs": 605
+    },
+    {
+      "id": "a1",
+      "speaker": "boss",
+      "text": "You're still here.",
+      "audio": "voice/a1.wav",
+      "durationMs": 735
+    },
+    {
+      "id": "a2",
+      "speaker": "dev",
+      "text": "So are you.",
+      "audio": "voice/a2.wav",
+      "durationMs": 619
+    },
+    {
+      "id": "a2b",
+      "speaker": "boss",
+      "text": "Go home, Reed.",
+      "audio": "voice/a2b.wav",
+      "durationMs": 1335
+    },
+    {
+      "id": "a2c",
+      "speaker": "dev",
+      "text": "I will. When it finishes.",
+      "audio": "voice/a2c.wav",
+      "durationMs": 1790
+    },
+    {
+      "id": "a3",
+      "speaker": "boss",
+      "text": "It finished.",
+      "audio": "voice/a3.wav",
+      "durationMs": 1900
+    },
+    {
+      "id": "c3",
+      "speaker": "dev",
+      "text": "Forty-one. We're last.",
+      "audio": "voice/c3.wav",
+      "durationMs": 2855
+    },
+    {
+      "id": "c4",
+      "speaker": "dev",
+      "text": "We shipped more than anyone this year.",
+      "audio": "voice/c4.wav",
+      "durationMs": 1630
+    },
+    {
+      "id": "c5",
+      "speaker": "boss",
+      "text": "It doesn't count shipping.",
+      "audio": "voice/c5.wav",
+      "durationMs": 1312
+    },
+    {
+      "id": "c6",
+      "speaker": "dev",
+      "text": "Then what does it count?",
+      "audio": "voice/c6.wav",
+      "durationMs": 783
+    },
+    {
+      "id": "c7",
+      "speaker": "boss",
+      "text": "I asked. Nobody could tell me.",
+      "audio": "voice/c7.wav",
+      "durationMs": 2385
+    },
+    {
+      "id": "e1",
+      "speaker": "dev",
+      "text": "How many of mine?",
+      "audio": "voice/e1.wav",
+      "durationMs": 842
+    },
+    {
+      "id": "e2",
+      "speaker": "boss",
+      "text": "Two of them.",
+      "audio": "voice/e2.wav",
+      "durationMs": 698
+    },
+    {
+      "id": "e3",
+      "speaker": "dev",
+      "text": "Out of five.",
+      "audio": "voice/e3.wav",
+      "durationMs": 689
+    },
+    {
+      "id": "e4",
+      "speaker": "boss",
+      "text": "And they want you to choose. By nine tomorrow.",
+      "audio": "voice/e4.wav",
+      "durationMs": 2751
+    },
+    {
+      "id": "e5",
+      "speaker": "dev",
+      "text": "No.",
+      "audio": "voice/e5.wav",
+      "durationMs": 461
+    },
+    {
+      "id": "e6",
+      "speaker": "boss",
+      "text": "Then Tally decides. And Priya's at the bottom of its list.",
+      "audio": "voice/e6.wav",
+      "durationMs": 3331
+    },
+    {
+      "id": "e7",
+      "speaker": "dev",
+      "text": "Priya's been back from leave three weeks.",
+      "audio": "voice/e7.wav",
+      "durationMs": 1802
+    },
+    {
+      "id": "e8",
+      "speaker": "boss",
+      "text": "I know. That's why her score is low.",
+      "audio": "voice/e8.wav",
+      "durationMs": 2420
+    },
+    {
+      "id": "e10",
+      "speaker": "dev",
+      "text": "Does she know?",
+      "audio": "voice/e10.wav",
+      "durationMs": 669
+    },
+    {
+      "id": "e11",
+      "speaker": "boss",
+      "text": "Nobody knows. Not till Friday.",
+      "audio": "voice/e11.wav",
+      "durationMs": 2284
+    },
+    {
+      "id": "e12",
+      "speaker": "boss",
+      "text": "Two names, Reed. I'm sorry.",
+      "audio": "voice/e12.wav",
+      "durationMs": 2630
+    }
+  ]
+}
