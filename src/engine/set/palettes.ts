@@ -280,6 +280,8 @@ export const PALETTES: Record<string, Palette> = {
     sky: "#d8ed9f",
     detail: "#f6ffe0",
   },
+  /** Look 2.0 `cipher-wash` (ink-teal): accent amber, sky mint, detail cream digits; cream rim. */
+  "explainer-cipher": { wallA: "#0B1D26", wallB: "#12313B", floor: "#0B1D26", accent: "#FFB000", shade: "#071318", sky: "#3DDC97", detail: "#F4EEE1", rim: "#F4EEE1" },
   /** A bright, clean lab. */
   "lab-white": {
     wallA: "#e6eef0",

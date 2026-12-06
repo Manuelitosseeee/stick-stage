@@ -33,12 +33,33 @@ export const SYMBOL_FALLBACKS: readonly { family: string; file: string; weight?:
 export const withSymbolFallbacks = (family: string): string => [family, ...SYMBOL_FALLBACKS.map((f) => f.family)].map((f) => `"${f}"`).join(", ");
 
 /**
- * Skit lettering for titles, cards and figure labels (subtitles stay on the text font).
- * `hand`: Kalam Bold (OFL), hand-lettered to sit with drawn stick figures.
+ * Skit lettering for titles, cards and figure labels.
+ * `hand`: Kalam Bold (OFL), hand-lettered to sit with drawn stick figures (subtitles stay on the text font).
+ * `modern`: Look 2.0 (2026-12). Every text voice has one job and nothing carries an outline:
+ * Fraunces titles, Bricolage Grotesque body and subtitles, IBM Plex Mono numbers, Kalam only for
+ * hand annotations. See `MODERN_FONTS`.
  */
-export const LETTERINGS = ["sans", "hand"] as const;
+export const LETTERINGS = ["sans", "hand", "modern"] as const;
 export type Lettering = (typeof LETTERINGS)[number];
 export const HAND_FONT = { family: "StickStage Hand", file: "fonts/Kalam-Bold.ttf", weight: "100 900" } as const;
 
-/** The title `font-family`: the hand face first (glyphs it lacks fall through to `base`), or `base`. */
-export const letteringFont = (lettering: Lettering | undefined, base: string): string => (lettering === "hand" ? `"${HAND_FONT.family}", ${base}` : base);
+/** Look 2.0 faces (all OFL, local files). Fraunces has an italic file for the key word in a title. */
+export const MODERN_FONTS = {
+  title: { family: "StickStage Title", file: "fonts/Fraunces-Variable.ttf", italic: "fonts/Fraunces-Italic-Variable.ttf", weight: "100 900" },
+  display: { family: "StickStage Display", file: "fonts/BricolageGrotesque-Variable.ttf", weight: "200 800" },
+  digits: { family: "StickStage Digits", file: "fonts/IBMPlexMono-SemiBold.ttf", weight: "600" },
+} as const;
+
+/** A text voice under `lettering: "modern"`. */
+export type TypeRole = "title" | "display" | "digits" | "hand";
+
+/** The `font-family` for a Look 2.0 voice; glyphs a face lacks fall through to `base`. */
+export const roleFont = (role: TypeRole, base: string): string =>
+  `"${role === "hand" ? HAND_FONT.family : MODERN_FONTS[role].family}", ${base}`;
+
+/** Fraunces' soft, slightly wonky cut (its SOFT and WONK axes), as in the D1 mock-ups. */
+export const TITLE_VARIATION = '"SOFT" 100, "WONK" 1';
+
+/** The title `font-family`: the lettering face first (glyphs it lacks fall through to `base`), or `base`. */
+export const letteringFont = (lettering: Lettering | undefined, base: string): string =>
+  lettering === "hand" ? `"${HAND_FONT.family}", ${base}` : lettering === "modern" ? roleFont("title", base) : base;

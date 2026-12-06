@@ -4,7 +4,7 @@ import { AbsoluteFill, Html5Audio, Sequence, staticFile, useCurrentFrame } from 
 import type { Library } from "../rig/actorState";
 import type { SetDef } from "../set/schema";
 import type { Finish } from "../shots/finishKinds";
-import { letteringFont, type Lettering } from "../text/fonts";
+import { letteringFont, roleFont, type Lettering } from "../text/fonts";
 import { Stage } from "../shots/Stage";
 import { OtsShoulder } from "../shots/OtsShoulder";
 import { CastLabels } from "../text/CastLabels";
@@ -46,6 +46,9 @@ export type SkitProps = {
 export const Skit: React.FC<SkitProps> = ({ timeline: tl, lib, set, safeArea, fontFamily, showLabels, audio = true, finish, lettering, views }) => {
   const frame = useCurrentFrame();
   const titleFont = letteringFont(lettering, fontFamily);
+  // Look 2.0: subtitles and body text move to the display face; nothing carries an outline.
+  const modern = lettering === "modern";
+  const bodyFont = modern ? roleFont("display", fontFamily) : fontFamily;
   const { width: W, height: H, fps } = tl;
   const actors = stageActorsAt(lib, tl.cast, set, frame, fps, W);
   const camera = cameraAt(tl, frame);
@@ -65,7 +68,7 @@ export const Skit: React.FC<SkitProps> = ({ timeline: tl, lib, set, safeArea, fo
   return (
     <AbsoluteFill style={{ background: "#ffffff" }}>
       <LightGrade keys={tl.lights} frame={frame}>
-        <Stage set={set} actors={staged} width={W} height={H} frame={frame} camera={camera} fontFamily={titleFont} labels={tl.labels} figures={tl.figures} fps={fps} finish={finish} backgroundBlur={blur} />
+        <Stage set={set} actors={staged} width={W} height={H} frame={frame} camera={camera} fontFamily={modern ? bodyFont : titleFont} labels={tl.labels} figures={tl.figures} fps={fps} finish={finish} backgroundBlur={blur} lettering={lettering} />
         {ots?.over && ots.on ? <OtsShoulder over={ots.over} on={ots.on} camera={camera} width={W} height={H} groundY={set.groundY} frame={frame} fontFamily={titleFont} /> : null}
       </LightGrade>
       {audio && tl.audio.map((a) => (
@@ -88,19 +91,19 @@ export const Skit: React.FC<SkitProps> = ({ timeline: tl, lib, set, safeArea, fo
         fontFamily={fontFamily}
       />
       {tl.pov && !faceShot ? <PovCard text={tl.pov.text} frame={frame} from={tl.pov.from} to={tl.pov.to} width={W} height={H} safeArea={safeArea} fontFamily={titleFont} direction={direction} /> : null}
-      {tl.card ? <CardText card={tl.card} title={tl.card.lines.join("\n")} frame={frame} width={W} height={H} safeArea={safeArea} fontFamily={titleFont} direction={direction} /> : null}
+      {tl.card ? <CardText card={tl.card} title={tl.card.lines.join("\n")} frame={frame} width={W} height={H} safeArea={safeArea} fontFamily={titleFont} direction={direction} modern={modern} /> : null}
       {tl.lists.map((l, i) => (
-        <ListText key={`list-${i}`} list={l} frame={frame} width={W} height={H} safeArea={safeArea} fontFamily={titleFont} direction={direction} />
+        <ListText key={`list-${i}`} list={l} frame={frame} width={W} height={H} safeArea={safeArea} fontFamily={titleFont} direction={direction} modern={modern} />
       ))}
       {tl.verdict ? <VerdictMeter verdict={tl.verdict} frame={frame} width={W} height={H} safeArea={safeArea} fontFamily={fontFamily} /> : null}
       {bar > 0 ? <Letterbox bar={bar} /> : null}
       <Overlays events={tl.overlays} views={views} frame={frame} fps={fps} width={W} height={H} safeArea={safeArea} fontFamily={fontFamily} titleFont={titleFont} picture={{ top: bar, height: H - 2 * bar }} />
       <Blackout tl={tl} frame={frame} />
-      <Subtitles hidden={slamUp} {...subtitleSpec(tl.directing)} {...tl.captionSpot} pages={tl.pages} frame={frame} fps={fps} width={W} height={H} safeArea={safeArea} style={{ fontFamily }} narratorStyle={tl.narratorCaption} direction={tl.direction} />
+      <Subtitles hidden={slamUp} {...subtitleSpec(tl.directing)} {...(modern ? { look: "modern" as const } : {})} {...tl.captionSpot} pages={tl.pages} frame={frame} fps={fps} width={W} height={H} safeArea={safeArea} style={{ fontFamily: bodyFont }} narratorStyle={tl.narratorCaption} direction={tl.direction} />
       {tl.slams.map((s, i) => (
-        <SlamText key={i} seed={`${tl.title}-${i}`} text={s.text} frame={frame} from={s.from} to={s.to} width={W} height={H} safeArea={safeArea} fontFamily={titleFont} direction={direction} />
+        <SlamText key={i} seed={`${tl.title}-${i}`} text={s.text} frame={frame} from={s.from} to={s.to} width={W} height={H} safeArea={safeArea} fontFamily={titleFont} direction={direction} modern={modern} />
       ))}
-      {credits.length ? <CreditLine text={credits.join(" · ")} width={W} height={H} safeArea={safeArea} fontFamily={fontFamily} /> : null}
+      {credits.length ? <CreditLine text={credits.join(" · ")} width={W} height={H} safeArea={safeArea} fontFamily={modern ? roleFont("digits", fontFamily) : fontFamily} modern={modern} /> : null}
       {showLabels ? <QaOverlay tl={tl} lib={lib} set={set} safeArea={safeArea} camera={camera} frame={frame} /> : null}
       {showLabels ? <SkitLabel tl={tl} frame={frame} /> : null}
     </AbsoluteFill>

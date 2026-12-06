@@ -16,6 +16,7 @@ import { StoryBush, StoryFence, StoryFlowers, StoryGround, StoryHills, StoryPond
 import { StoryBed, StoryBench, StoryClubhouse, StoryDoor, StoryFloor, StoryHouse, StoryRug, StoryShelf, StorySofa, StoryTable, StoryWall, StoryWindow } from "./storyPlaces";
 import { Galaxy, MoonFloor, NebulaSky, RingedPlanet } from "./cosmos";
 import { ScienceWash } from "./scienceThemes";
+import { CipherWash } from "./cipherWash";
 import { CrewTrainBay, CrewTrainPole } from "./crewTrain";
 import { CrewTrainNearSeats, CrewTrainSeat, CrewTrainStrap, CrewTrainTable } from "./crewTrainFurniture";
 import { CrewMeetingRoom, CrewMeetingTable, CrewOfficeChair, CrewOfficeChairFront, CrewOfficeNear, CrewWhiteboard } from "./crewOffice";
@@ -80,6 +81,8 @@ export const PART_INFO: Record<string, PartInfo> = {
   drafting: { draw: DraftingTable, kits: ["abstract"], backdrop: true },
   // Themed, animated cutaway grounds for the shorts (variant: dawn | tide | cosmos | lab).
   "science-wash": { draw: ScienceWash, kits: ["abstract"], backdrop: true },
+  // Look 2.0 ground (series 007): ink-teal, light pools, edge digit rain, grain, vignette.
+  "cipher-wash": { draw: CipherWash, kits: ["abstract"], backdrop: true },
   starfield: { draw: Starfield, kits: ["space"], backdrop: true },
   nebula: { draw: Nebula, kits: ["space"] },
   planet: { draw: Planet, kits: ["space"] },

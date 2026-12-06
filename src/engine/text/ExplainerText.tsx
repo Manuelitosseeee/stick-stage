@@ -3,11 +3,12 @@ import { easeOutBack } from "../lib/easing";
 import { clamp } from "../lib/math";
 import type { CardEvent, ListEvent } from "../director/timeline";
 import { CARD, cardLayout, LIST, listLayout } from "./layout";
+import { modernTitle } from "./modern";
 import type { SafeArea } from "./safeArea";
 
 /** Explainer text for 9:16: title cards and list reveals in the band above the subtitles. */
 
-type Common = { frame: number; width: number; height: number; safeArea: SafeArea; fontFamily: string; direction?: "ltr" | "rtl" };
+type Common = { frame: number; width: number; height: number; safeArea: SafeArea; fontFamily: string; direction?: "ltr" | "rtl"; /** Look 2.0: no outline, Fraunces weight and a soft shadow. */ modern?: boolean };
 
 const POP_FRAMES = 4;
 const OUT_FRAMES = 3;
@@ -33,7 +34,7 @@ const line = (text: string, cy: number, size: number, style: React.CSSProperties
 );
 
 /** Full-frame title card over the (dimmed) set: kicker pill, then the title's lines pop in on their anchors. */
-export const CardText: React.FC<Common & { card: CardEvent; title: string }> = ({ card, title, frame, width, height, safeArea, fontFamily, direction = "ltr" }) => {
+export const CardText: React.FC<Common & { card: CardEvent; title: string }> = ({ card, title, frame, width, height, safeArea, fontFamily, direction = "ltr", modern }) => {
   if (frame >= card.to) return null;
   const layout = cardLayout(title, card.kicker, width, height, safeArea);
   const out = clamp((card.to - frame) / OUT_FRAMES, 0, 1);
@@ -50,8 +51,8 @@ export const CardText: React.FC<Common & { card: CardEvent; title: string }> = (
               maxWidth: width * 0.8,
               whiteSpace: k.lines.length === 1 ? "nowrap" : undefined,
               padding: `${k.fontSize * 0.2}px ${k.fontSize * 0.5}px`,
-              background: "#ffffff",
-              color: "#16161a",
+              background: modern ? "rgba(244,238,225,0.10)" : "#ffffff",
+              color: modern ? "#FFB000" : "#16161a",
               borderRadius: k.fontSize * 0.4,
               fontFamily,
               fontWeight: 800,
@@ -68,15 +69,16 @@ export const CardText: React.FC<Common & { card: CardEvent; title: string }> = (
       {layout.lines.map((l, i) => {
         const p = pop(frame, card.at[i] ?? card.at[0]!, 2.3);
         if (!p) return null;
-        const t = `translateY(-50%) rotate(-3deg) scale(${p.scale.toFixed(3)})`;
-        return line(l, layout.lineY[i]!, layout.fontSize, { fontWeight: 900, lineHeight: CARD.lineHeight, letterSpacing: "-0.01em", ...outlined(layout.fontSize, CARD.fill, CARD.outline) }, t, p.opacity * out, fontFamily, i, direction);
+        const t = `translateY(-50%) rotate(${modern ? 0 : -3}deg) scale(${p.scale.toFixed(3)})`;
+        const look = modern ? modernTitle(layout.fontSize) : { fontWeight: 900, letterSpacing: "-0.01em", ...outlined(layout.fontSize, CARD.fill, CARD.outline) };
+        return line(l, layout.lineY[i]!, layout.fontSize, { lineHeight: CARD.lineHeight, ...look }, t, p.opacity * out, fontFamily, i, direction);
       })}
     </div>
   );
 };
 
 /** Stacked list: each item pops in on its anchor and the list leaves at the next cut. */
-export const ListText: React.FC<Common & { list: ListEvent }> = ({ list, frame, width, height, safeArea, fontFamily, direction = "ltr" }) => {
+export const ListText: React.FC<Common & { list: ListEvent }> = ({ list, frame, width, height, safeArea, fontFamily, direction = "ltr", modern }) => {
   if (frame >= list.to || frame < list.at[0]! - POP_FRAMES) return null;
   const layout = listLayout(list.items, width, height, safeArea);
   const out = clamp((list.to - frame) / OUT_FRAMES, 0, 1);
@@ -86,7 +88,8 @@ export const ListText: React.FC<Common & { list: ListEvent }> = ({ list, frame, 
         const p = pop(frame, list.at[i]!);
         if (!p) return null;
         const t = `translateY(-50%) scale(${p.scale.toFixed(3)})`;
-        return line(item, layout.itemY[i]!, layout.fontSize, { fontWeight: 900, lineHeight: 1, ...outlined(layout.fontSize, LIST.fill, LIST.outline) }, t, p.opacity * out, fontFamily, i, direction);
+        const look = modern ? modernTitle(layout.fontSize) : { fontWeight: 900, ...outlined(layout.fontSize, LIST.fill, LIST.outline) };
+        return line(item, layout.itemY[i]!, layout.fontSize, { lineHeight: 1, ...look }, t, p.opacity * out, fontFamily, i, direction);
       })}
     </>
   );

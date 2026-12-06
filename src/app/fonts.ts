@@ -1,14 +1,14 @@
 import { loadFont } from "@remotion/fonts";
 import { staticFile } from "remotion";
-import { FONT_STACK, HAND_FONT, SYMBOL_FALLBACKS, withSymbolFallbacks } from "../engine/text/fonts";
+import { FONT_STACK, HAND_FONT, MODERN_FONTS, SYMBOL_FALLBACKS, withSymbolFallbacks } from "../engine/text/fonts";
 
 /** Montserrat (OFL, `public/fonts/`), bundled locally so renders never fetch fonts. */
 const TEXT_FAMILY = "StickStage Sans";
 /** The text font, then Greek and maths fallbacks: a `font-family` value. */
 export const TEXT_FONT = withSymbolFallbacks(TEXT_FAMILY);
 
-const load = (family: string, file: string, weight?: string) =>
-  loadFont({ family, url: staticFile(file), ...(weight ? { weight } : {}) }).catch((err) => {
+const load = (family: string, file: string, weight?: string, style?: "italic") =>
+  loadFont({ family, url: staticFile(file), ...(weight ? { weight } : {}), ...(style ? { style } : {}) }).catch((err) => {
     throw new Error(`Could not load ${family} (${file}): ${String(err)}`);
   });
 
@@ -16,6 +16,9 @@ load(TEXT_FAMILY, "fonts/Montserrat-Variable.ttf", "100 900");
 for (const font of SYMBOL_FALLBACKS) load(font.family, font.file, font.weight);
 for (const font of FONT_STACK) load(font.family, font.file);
 load(HAND_FONT.family, HAND_FONT.file, HAND_FONT.weight);
+// Look 2.0 (`lettering: "modern"`): Fraunces titles (+ italic), Bricolage body, Plex Mono numbers.
+for (const font of Object.values(MODERN_FONTS)) load(font.family, font.file, font.weight);
+load(MODERN_FONTS.title.family, MODERN_FONTS.title.italic, MODERN_FONTS.title.weight, "italic");
 
 // The Catch's night-shift fonts (OFL, `public/fonts/`), named by `CATCH_FONTS`.
 load("Catch Display", "fonts/BricolageGrotesque-Variable.ttf", "200 800");

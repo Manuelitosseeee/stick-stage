@@ -2,7 +2,7 @@ import React from "react";
 import { easeOutBack } from "../lib/easing";
 import { f2 } from "../lib/math";
 import { figureFontSize, figureUnit } from "./geometry";
-import { Txt, type DrawProps } from "./draw/common";
+import { ModernType, Txt, type DrawProps } from "./draw/common";
 import { Equation, ImageFigure } from "./draw/media";
 import { Orbit, Particles } from "./draw/orbitParticles";
 import { Axes, Plot } from "./draw/plot";
@@ -280,11 +280,13 @@ const FigureView: React.FC<Omit<FiguresProps, "figures" | "layer"> & { f: Figure
 
 /** Figures on one layer of the stage, under the camera. */
 export const Figures: React.FC<FiguresProps> = ({ figures, layer, ...rest }) => (
-  <g>
-    {figures
-      .filter((f) => f.layer === layer)
-      .map((f) => (
-        <FigureView key={f.id} f={f} {...rest} />
-      ))}
-  </g>
+  <ModernType.Provider value={rest.theme.modern === true}>
+    <g>
+      {figures
+        .filter((f) => f.layer === layer)
+        .map((f) => (
+          <FigureView key={f.id} f={f} {...rest} />
+        ))}
+    </g>
+  </ModernType.Provider>
 );

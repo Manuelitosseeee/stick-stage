@@ -189,6 +189,11 @@ export const LabelParams = z.strictObject({
   italic: z.boolean().default(false),
   /** A rounded backing card. */
   pill: z.boolean().default(false),
+  /**
+   * Look 2.0 voice (`lettering: "modern"` only): "title" (Fraunces, the default), "display"
+   * (Bricolage), "digits" (Plex Mono, for kickers, dates and chips) or "hand" (Kalam annotations).
+   */
+  font: z.enum(["title", "display", "digits", "hand"]).optional(),
 });
 
 export const CalloutParams = z.strictObject({
