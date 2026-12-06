@@ -135,7 +135,9 @@
               "globe",
               "clock",
               "growth",
-              "earthmoon"
+              "earthmoon",
+              "decay",
+              "deeptime"
             ]
           },
           "at": {
@@ -857,7 +859,9 @@
                     "globe",
                     "clock",
                     "growth",
-                    "earthmoon"
+                    "earthmoon",
+                    "decay",
+                    "deeptime"
                   ]
                 },
                 "at": {

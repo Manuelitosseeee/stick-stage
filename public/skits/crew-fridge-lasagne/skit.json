@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 2,
+  "meta": {
+    "title": "Someone ate his labelled lunch",
+    "description": "Every office fridge has a lunch thief. Which one are you? Tag your Maya.",
+    "hashtags": [
+      "relatable",
+      "stickfigure",
+      "officelife",
+      "officefridge",
+      "friends"
+    ],
+    "series": {
+      "id": "crew",
+      "season": 1,
+      "episode": 6
+    }
+  },
+  "set": "crew-meeting-room",
+  "style": "snappy",
+  "coldOpen": "pov",
+  "cast": [
+    {
+      "id": "mitch",
+      "character": "crew-mitch",
+      "mark": "center",
+      "seated": true
+    },
+    {
+      "id": "ollie",
+      "character": "crew-ollie",
+      "mark": "left",
+      "seated": true,
+      "facing": "right"
+    },
+    {
+      "id": "maya",
+      "character": "crew-maya",
+      "mark": "right",
+      "seated": true,
+      "facing": "left"
+    }
+  ],
+  "overlay": {
+    "pov": "POV: someone ate your lunch at work",
+    "subtitles": true
+  },
+  "scenes": [
+    {
+      "id": "fridge",
+      "beats": [
+        {
+          "id": "l1",
+          "speaker": "ollie",
+          "line": "Someone ate my lasagne. From the office fridge.",
+          "expression": "worried",
+          "shot": {
+            "framing": "wide"
+          }
+        },
+        {
+          "id": "l2",
+          "speaker": "maya",
+          "line": "Tragic.",
+          "expression": "deadpan",
+          "shot": {
+            "framing": "wide"
+          }
+        },
+        {
+          "id": "l3",
+          "speaker": "ollie",
+          "line": "It was labelled! Name, date, and \"please don't\".",
+          "expression": "worried",
+          "shot": {
+            "framing": "medium",
+            "on": "ollie"
+          }
+        },
+        {
+          "id": "l4",
+          "speaker": "mitch",
+          "line": "Wasn't me, mate. Check my bin. Sandwich wrapper.",
+          "expression": "smug",
+          "shot": {
+            "framing": "medium",
+            "on": "mitch"
+          }
+        },
+        {
+          "id": "l5",
+          "speaker": "ollie",
+          "line": "I'm emailing the whole floor. With a photo.",
+          "expression": "worried",
+          "shot": {
+            "framing": "wide"
+          }
+        },
+        {
+          "id": "l6",
+          "speaker": "mitch",
+          "line": "A photo of what? The empty box?",
+          "expression": "happy",
+          "shot": {
+            "framing": "medium",
+            "on": "mitch"
+          }
+        },
+        {
+          "id": "l7",
+          "speaker": "ollie",
+          "line": "Of the label! It's evidence.",
+          "expression": "shocked",
+          "shot": {
+            "framing": "medium",
+            "on": "ollie"
+          }
+        },
+        {
+          "id": "l8",
+          "speaker": "mitch",
+          "line": "Mate, you're doing forensics on a lasagne.",
+          "expression": "happy",
+          "shot": {
+            "framing": "close",
+            "on": "mitch"
+          }
+        },
+        {
+          "id": "l9",
+          "speaker": "ollie",
+          "line": "It's theft! Maya, back me up.",
+          "expression": "worried",
+          "shot": {
+            "framing": "wide"
+          }
+        },
+        {
+          "id": "l10",
+          "speaker": "maya",
+          "line": "To be fair, it did say please.",
+          "expression": "deadpan",
+          "shot": {
+            "framing": "close",
+            "on": "maya"
+          },
+          "pauseBeforeMs": 300,
+          "punchline": true
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "leadInMs": 200,
+    "gapMs": 120,
+    "tailMs": 1400
+  }
+}

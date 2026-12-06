@@ -12,80 +12,52 @@
       "countdown": {
         "beat": "k0",
         "atMs": 0,
-        "durationMs": 5600,
+        "durationMs": 5200,
         "value": "8",
         "label": "WEEKS",
         "style": "card"
       },
       "titles": [
         {
-          "beat": "f1",
-          "atMs": 300,
-          "durationMs": 2700,
-          "text": "Twelve hours earlier"
+          "beat": "f3",
+          "atMs": 200,
+          "durationMs": 2300,
+          "text": "Fourteen hours earlier"
         },
         {
           "beat": "e0",
           "atMs": 0,
-          "durationMs": 2200,
-          "text": "Next week"
+          "durationMs": 2000,
+          "text": "Next week · Need to Know"
         },
         {
-          "beat": "e3",
+          "beat": "e5",
           "atMs": 400,
-          "durationMs": 3400,
+          "durationMs": 3600,
           "text": "The List · new episodes weekly"
-        }
-      ],
-      "panels": [
-        {
-          "beat": "f0",
-          "atMs": 0,
-          "onMs": [
-            2600,
-            5200
-          ],
-          "xs": [
-            0.04,
-            0.16
-          ]
-        },
-        {
-          "beat": "c0",
-          "atMs": 0,
-          "onMs": [
-            700,
-            2300,
-            3800
-          ],
-          "xs": [
-            0.02,
-            0.1,
-            0.2
-          ]
         }
       ],
       "names": [
         {
-          "beat": "h3",
+          "beat": "s1",
           "atMs": 0,
-          "durationMs": 2400,
-          "name": "Jonah",
-          "role": "QA lead"
+          "durationMs": 2600,
+          "name": "Jonah Reyes",
+          "role": "QA lead · Theo's best friend"
         },
         {
-          "beat": "h4",
+          "beat": "s2",
           "atMs": 0,
           "durationMs": 1800,
-          "name": "Theo",
+          "name": "Theo Grant",
           "role": "Backend developer"
         },
         {
-          "beat": "h8",
+          "beat": "h9",
           "atMs": 300,
-          "durationMs": 2600,
+          "durationMs": 2800,
           "name": "Helen Marsh",
-          "role": "Head of Engineering"
+          "role": "Head of Engineering · their boss"
         }
       ],
       "inserts": [
@@ -95,128 +67,52 @@
           "app": "Brightwell",
           "heading": "Daniel Kerr · CEO",
           "body": "All Hands · recorded",
-          "durationMs": 9000
-        },
-        {
-          "beat": "h5",
-          "device": "tv",
-          "app": "Brightwell",
-          "heading": "Daniel Kerr · CEO",
-          "body": "Horizon · a clearer Brightwell"
+          "durationMs": 14000
         },
         {
           "beat": "h7",
-          "device": "phone",
-          "app": "Clarity",
-          "heading": "Clarity is live",
-          "body": "Your profile is ready.\nSee how you're doing."
-        },
-        {
-          "beat": "v0",
-          "device": "laptop",
-          "app": "Mail",
-          "heading": "Horizon · Engineering",
-          "body": "From: Vance (COO)\n\nYour draft list (v3) is attached.\nFinal by Friday. Clarity will validate."
-        },
-        {
-          "beat": "n0",
-          "device": "monitor",
-          "app": "Terminal",
-          "mono": true,
-          "heading": "$ clarity-import --team eng",
-          "body": "Import failed\n4,117 rows: contributor not found",
-          "staggerMs": 0
-        },
-        {
-          "beat": "n3",
-          "device": "monitor",
-          "app": "Terminal",
-          "mono": true,
-          "heading": "$ clarity-import --team eng",
-          "body": "Import failed\n3,982 rows: contributor not found\n\nmapping: author.email -> person.id ?",
-          "staggerMs": 0
-        },
-        {
-          "beat": "m0",
-          "device": "monitor",
-          "app": "Clarity Admin",
-          "heading": "Field mapping · Engineering",
-          "staggerMs": 450,
-          "rows": [
-            {
-              "label": "Commits",
-              "value": "Output"
-            },
-            {
-              "label": "Reviews",
-              "value": "Collaboration"
-            },
-            {
-              "label": "Salary",
-              "value": "Cost"
-            },
-            {
-              "label": "Horizon input",
-              "value": "YES",
-              "flag": true
-            }
-          ]
+          "device": "tv",
+          "app": "Brightwell",
+          "heading": "Daniel Kerr · CEO",
+          "body": "Horizon · scored by Clarity"
         },
         {
           "beat": "a0",
           "device": "monitor",
-          "app": "Terminal",
-          "mono": true,
-          "heading": "$ clarity-import --team eng",
-          "body": "Mapping fixed. Importing...\n412 / 412",
-          "toast": "Clarity · Import complete · 412 profiles scored",
-          "toastMs": 3000,
-          "staggerMs": 0
-        },
-        {
-          "beat": "a2",
-          "device": "monitor",
           "app": "Clarity",
-          "heading": "Recent",
-          "staggerMs": 250,
-          "rows": [
-            {
-              "label": "Eng dashboard (shared)",
-              "value": ""
-            },
-            {
-              "label": "Horizon_Eng_v3.xlsx",
-              "value": "shared with you"
-            }
-          ]
+          "heading": "Import complete · 412 people scored",
+          "staggerMs": 0,
+          "body": "Linked file: Horizon_Eng_v3 (cut list, draft)",
+          "toast": "Opening Horizon_Eng_v3...",
+          "toastMs": 1200
         },
         {
-          "beat": "a4",
+          "beat": "a1",
           "device": "monitor",
           "app": "Horizon_Eng_v3",
-          "heading": "Engineering · draft v3",
-          "staggerMs": 550,
+          "heading": "Engineering cut list · draft 3 · 11 of 36 leave",
+          "staggerMs": 650,
           "rows": [
             {
               "label": "Amira Haddad · Platform",
-              "value": "KEEP"
+              "value": "88 · STAYS"
             },
             {
               "label": "Ben Okafor · Payments",
-              "value": "KEEP"
-            },
-            {
-              "label": "Jonah Reyes · QA",
-              "value": "EXIT",
-              "flag": true
+              "value": "79 · STAYS"
             },
             {
               "label": "Lena Brandt · Support",
-              "value": "KEEP"
+              "value": "74 · STAYS"
             },
             {
               "label": "Marco Ruiz · Web",
-              "value": "EXIT",
+              "value": "52 · LEAVES",
+              "flag": true
+            },
+            {
+              "label": "Jonah Reyes · QA",
+              "value": "41 · LEAVES",
               "flag": true
             }
           ]
@@ -225,34 +121,24 @@
           "beat": "a6",
           "device": "monitor",
           "app": "Horizon_Eng_v3",
-          "heading": "Find in sheet",
-          "typing": [
-            {
-              "atMs": 500,
-              "text": "Theo"
-            }
-          ],
-          "toast": "No results",
-          "toastMs": 2600
-        },
-        {
-          "beat": "a8",
-          "device": "monitor",
-          "app": "Horizon_Eng_v3",
           "heading": "Version history",
-          "staggerMs": 400,
+          "staggerMs": 900,
           "rows": [
             {
-              "label": "Last edited by",
-              "value": "Helen Marsh",
+              "label": "Vance (COO) shared draft 3",
+              "value": "6:10 PM"
+            },
+            {
+              "label": "Clarity added scores",
+              "value": "10:41 PM"
+            },
+            {
+              "label": "Helen removed: Theo Grant",
+              "value": "10:58 PM",
               "flag": true
             },
             {
-              "label": "Today",
-              "value": "10:58 PM"
-            },
-            {
-              "label": "Now",
+              "label": "You opened this file",
               "value": "11:02 PM"
             }
           ]
@@ -262,7 +148,7 @@
   },
   "meta": {
     "title": "The List · S1 E1 · All Hands",
-    "description": "A software company has eight weeks to cut 30% of its staff. Theo stays late to fix an import, and finds the list. Episode 1 of The List.",
+    "description": "Brightwell has eight weeks to cut 30% of its staff, and a program scores who goes. Theo stays late to fix the import that feeds it, and finds the list. His best friend is on it. He isn't, because his boss took him off. Episode 1 of The List.",
     "hashtags": [
       "thelist",
       "officedrama",
@@ -292,6 +178,11 @@
       "id": "ceo",
       "name": "CEO",
       "captionStyle": "italic"
+    },
+    {
+      "id": "vance",
+      "name": "Vance (phone)",
+      "captionStyle": "italic"
     }
   ],
   "overlay": {
@@ -313,12 +204,13 @@
     {
       "id": "ff",
       "set": "brightwell-floor",
-      "light": "lowkey",
+      "light": "tense",
       "cast": [
         {
           "id": "theo",
           "mark": "left",
           "facing": "right",
+          "seated": true,
           "expression": "worried"
         }
       ],
@@ -326,7 +218,7 @@
         {
           "id": "f0",
           "silent": true,
-          "durationMs": 7200,
+          "durationMs": 2600,
           "shot": {
             "framing": "close",
             "on": "theo"
@@ -337,29 +229,243 @@
           },
           "score": {
             "cue": "tick",
-            "fadeMs": 400
+            "fadeMs": 300
           },
           "sfx": [
             {
               "id": "neon-on",
               "at": {
-                "ms": 2600
+                "ms": 1700
               },
-              "volume": 0.5
-            },
-            {
-              "id": "neon-on",
-              "at": {
-                "ms": 5200
-              },
-              "volume": 0.7
+              "volume": 0.6
             }
           ]
         },
         {
           "id": "f1",
+          "speaker": "theo",
+          "line": "No... not Jonah.",
+          "expression": "sad",
+          "shot": {
+            "framing": "close",
+            "on": "theo"
+          },
+          "delivery": "whisper"
+        },
+        {
+          "id": "f2",
           "silent": true,
-          "durationMs": 3200
+          "durationMs": 900,
+          "black": true,
+          "score": {
+            "cue": "stop",
+            "fadeMs": 200
+          }
+        },
+        {
+          "id": "f3",
+          "silent": true,
+          "durationMs": 2600,
+          "black": true
+        }
+      ]
+    },
+    {
+      "id": "street",
+      "set": "brightwell-street",
+      "light": "day",
+      "transition": {
+        "type": "fade",
+        "durationMs": 600
+      },
+      "cast": [
+        {
+          "id": "theo",
+          "mark": "off-left",
+          "facing": "right"
+        },
+        {
+          "id": "jonah",
+          "mark": "off-left",
+          "facing": "right"
+        }
+      ],
+      "beats": [
+        {
+          "id": "s0",
+          "silent": true,
+          "durationMs": 3000,
+          "shot": {
+            "framing": "wide"
+          },
+          "score": {
+            "cue": "the-list-warm",
+            "fadeMs": 1200
+          },
+          "actions": [
+            {
+              "who": "jonah",
+              "do": "walkTo",
+              "at": {
+                "ms": 0
+              },
+              "mark": "center",
+              "facing": "left"
+            },
+            {
+              "who": "theo",
+              "do": "walkTo",
+              "at": {
+                "ms": 500
+              },
+              "mark": "left",
+              "facing": "right"
+            }
+          ]
+        },
+        {
+          "id": "s1",
+          "speaker": "jonah",
+          "line": "Friday at four, I sign the mortgage.",
+          "expression": "happy",
+          "shot": {
+            "framing": "two"
+          }
+        },
+        {
+          "id": "s2",
+          "speaker": "theo",
+          "line": "You got the house?",
+          "expression": "happy",
+          "shot": {
+            "framing": "ots",
+            "on": "theo",
+            "over": "jonah"
+          }
+        },
+        {
+          "id": "s3",
+          "speaker": "jonah",
+          "line": "Sam and I got the house. The one with the yellow door.",
+          "expression": "happy",
+          "shot": {
+            "framing": "ots",
+            "on": "jonah",
+            "over": "theo"
+          }
+        },
+        {
+          "id": "s4",
+          "speaker": "jonah",
+          "line": "Sam cried. Not at the house. At the door.",
+          "expression": "happy",
+          "shot": {
+            "framing": "ots",
+            "on": "jonah",
+            "over": "theo"
+          }
+        },
+        {
+          "id": "s5",
+          "speaker": "theo",
+          "line": "Thirty years of yellow door.",
+          "expression": "happy",
+          "shot": {
+            "framing": "ots",
+            "on": "theo",
+            "over": "jonah"
+          }
+        },
+        {
+          "id": "s6",
+          "silent": true,
+          "durationMs": 1300,
+          "shot": {
+            "framing": "close",
+            "on": "jonah"
+          },
+          "actions": [
+            {
+              "who": "jonah",
+              "do": "expression",
+              "at": {
+                "ms": 300
+              },
+              "expression": "thinking"
+            }
+          ]
+        },
+        {
+          "id": "s7",
+          "speaker": "jonah",
+          "line": "Thirty years, Theo. And they pick today to say it.",
+          "expression": "worried",
+          "shot": {
+            "framing": "close",
+            "on": "jonah"
+          },
+          "delivery": "slow"
+        },
+        {
+          "id": "s8",
+          "speaker": "theo",
+          "line": "Nobody's cutting the man who fixes everything.",
+          "expression": "neutral",
+          "shot": {
+            "framing": "ots",
+            "on": "theo",
+            "over": "jonah"
+          }
+        },
+        {
+          "id": "s9",
+          "speaker": "jonah",
+          "line": "Nobody knows I fix everything. My fixes go out under your merges.",
+          "expression": "deadpan",
+          "shot": {
+            "framing": "ots",
+            "on": "jonah",
+            "over": "theo"
+          }
+        },
+        {
+          "id": "s10",
+          "speaker": "theo",
+          "line": "And I buy the coffee. That's the deal.",
+          "expression": "happy",
+          "shot": {
+            "framing": "two"
+          }
+        },
+        {
+          "id": "s11",
+          "silent": true,
+          "durationMs": 2200,
+          "shot": {
+            "framing": "wide"
+          },
+          "actions": [
+            {
+              "who": "jonah",
+              "do": "walkTo",
+              "at": {
+                "ms": 200
+              },
+              "mark": "off-right"
+            },
+            {
+              "who": "theo",
+              "do": "walkTo",
+              "at": {
+                "ms": 500
+              },
+              "mark": "off-right"
+            }
+          ],
+          "score": {
+            "cue": "stop",
+            "fadeMs": 1800
+          }
         }
       ]
     },
@@ -369,22 +475,21 @@
       "cast": [],
       "light": "neutral",
       "transition": {
-        "type": "fade",
-        "durationMs": 600
+        "type": "cut"
       },
       "beats": [
         {
           "id": "t0",
           "silent": true,
-          "durationMs": 6800,
+          "durationMs": 5200,
           "push": {
-            "factor": 1.6,
+            "factor": 1.5,
             "pan": 0.02,
             "rise": 0.1
           },
           "score": {
-            "cue": "calm",
-            "fadeMs": 1500
+            "cue": "the-list-calm",
+            "fadeMs": 800
           }
         }
       ]
@@ -395,7 +500,7 @@
       "light": "day",
       "transition": {
         "type": "fade",
-        "durationMs": 700
+        "durationMs": 600
       },
       "cast": [
         {
@@ -419,23 +524,19 @@
         {
           "id": "h0",
           "silent": true,
-          "durationMs": 2600,
+          "durationMs": 1800,
           "shot": {
             "framing": "wide"
           },
-          "push": {
-            "factor": 1.06,
-            "pan": 0.02
-          },
           "score": {
             "cue": "stop",
-            "fadeMs": 2500
+            "fadeMs": 1800
           }
         },
         {
           "id": "h1",
           "speaker": "ceo",
-          "line": "Brightwell is starting an exciting new chapter.",
+          "line": "Good morning, Brightwell.",
           "shot": {
             "framing": "wide"
           }
@@ -443,13 +544,45 @@
         {
           "id": "h2",
           "speaker": "ceo",
-          "line": "Over the next eight weeks, we'll restructure around what we do best. We're calling it Horizon."
+          "line": "Our new owners have asked us to become a leaner company."
         },
         {
           "id": "h3",
+          "speaker": "ceo",
+          "line": "Over the next eight weeks, we will reduce our workforce by thirty percent.",
+          "shot": {
+            "framing": "wide"
+          },
+          "pauseBeforeMs": 700
+        },
+        {
+          "id": "h4",
+          "silent": true,
+          "durationMs": 1800,
+          "shot": {
+            "framing": "close",
+            "on": "jonah"
+          },
+          "push": {
+            "factor": 1.06,
+            "on": "jonah"
+          },
+          "actions": [
+            {
+              "who": "jonah",
+              "do": "expression",
+              "at": {
+                "ms": 300
+              },
+              "expression": "worried"
+            }
+          ]
+        },
+        {
+          "id": "h5",
           "speaker": "jonah",
-          "line": "Exciting new chapter. That's never good.",
-          "expression": "skeptical",
+          "line": "Thirty percent. That's one in three of us.",
+          "expression": "worried",
           "shot": {
             "framing": "ots",
             "on": "jonah",
@@ -458,9 +591,9 @@
           "delivery": "hushed"
         },
         {
-          "id": "h4",
+          "id": "h6",
           "speaker": "theo",
-          "line": "Not now, Jonah.",
+          "line": "It won't be us. Keep your head down.",
           "expression": "deadpan",
           "shot": {
             "framing": "ots",
@@ -470,17 +603,17 @@
           "delivery": "hushed"
         },
         {
-          "id": "h5",
+          "id": "h7",
           "speaker": "ceo",
-          "line": "And so every team can see clearly, Clarity is live from today.",
+          "line": "To keep it fair, every role will be scored by Clarity. It goes live today.",
           "shot": {
             "framing": "wide"
           }
         },
         {
-          "id": "h6",
+          "id": "h8",
           "silent": true,
-          "durationMs": 3000,
+          "durationMs": 2600,
           "shot": {
             "framing": "wide"
           },
@@ -534,14 +667,64 @@
               },
               "volume": 0.55
             }
+          ],
+          "actions": [
+            {
+              "who": "theo",
+              "do": "pose",
+              "at": {
+                "ms": 300
+              },
+              "pose": "hold-phone"
+            },
+            {
+              "who": "jonah",
+              "do": "pose",
+              "at": {
+                "ms": 500
+              },
+              "pose": "hold-phone"
+            }
           ]
         },
         {
-          "id": "h7",
+          "id": "h9",
           "silent": true,
-          "durationMs": 2800,
+          "durationMs": 3400,
           "shot": {
-            "framing": "medium",
+            "framing": "close",
+            "on": "helen"
+          },
+          "push": {
+            "factor": 1.08,
+            "on": "helen"
+          },
+          "sfx": [
+            {
+              "id": "clarity-chime",
+              "at": {
+                "ms": 400
+              },
+              "volume": 0.6
+            }
+          ],
+          "actions": [
+            {
+              "who": "helen",
+              "do": "look",
+              "at": {
+                "ms": 1600
+              },
+              "to": "theo"
+            }
+          ]
+        },
+        {
+          "id": "h10",
+          "silent": true,
+          "durationMs": 1600,
+          "shot": {
+            "framing": "close",
             "on": "theo"
           },
           "actions": [
@@ -551,29 +734,15 @@
               "at": {
                 "ms": 0
               },
-              "pose": "hold-phone"
-            }
-          ]
-        },
-        {
-          "id": "h8",
-          "silent": true,
-          "durationMs": 3200,
-          "shot": {
-            "framing": "close",
-            "on": "helen"
-          },
-          "push": {
-            "factor": 1.06,
-            "on": "helen"
-          },
-          "sfx": [
+              "pose": "idle"
+            },
             {
-              "id": "clarity-chime",
+              "who": "theo",
+              "do": "expression",
               "at": {
-                "ms": 300
+                "ms": 200
               },
-              "volume": 0.6
+              "expression": "worried"
             }
           ]
         }
@@ -591,9 +760,9 @@
         {
           "id": "k0",
           "silent": true,
-          "durationMs": 5600,
+          "durationMs": 5200,
           "score": {
-            "cue": "theme",
+            "cue": "the-list-theme",
             "fadeMs": 300
           },
           "sfx": [
@@ -607,6 +776,425 @@
               "id": "clock-tick",
               "at": {
                 "ms": 1250
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "office",
+      "set": "brightwell-glass-office",
+      "light": "blinds",
+      "transition": {
+        "type": "fade",
+        "durationMs": 600
+      },
+      "cast": [
+        {
+          "id": "theo",
+          "mark": "off-left",
+          "facing": "right"
+        },
+        {
+          "id": "helen",
+          "mark": "right",
+          "facing": "left",
+          "seated": true,
+          "expression": "deadpan"
+        }
+      ],
+      "beats": [
+        {
+          "id": "o0",
+          "silent": true,
+          "durationMs": 2400,
+          "shot": {
+            "framing": "wide"
+          },
+          "actions": [
+            {
+              "who": "theo",
+              "do": "walkTo",
+              "at": {
+                "ms": 200
+              },
+              "mark": "left"
+            }
+          ],
+          "score": {
+            "cue": "stop",
+            "fadeMs": 1800
+          }
+        },
+        {
+          "id": "o1",
+          "speaker": "theo",
+          "line": "You wanted me?",
+          "expression": "neutral",
+          "shot": {
+            "framing": "two"
+          }
+        },
+        {
+          "id": "o2",
+          "speaker": "helen",
+          "line": "Close the door, Theo.",
+          "expression": "deadpan",
+          "shot": {
+            "framing": "ots",
+            "on": "helen",
+            "over": "theo"
+          },
+          "sfx": [
+            {
+              "id": "click",
+              "at": {
+                "ms": 700
+              },
+              "volume": 0.4
+            }
+          ]
+        },
+        {
+          "id": "o3",
+          "speaker": "helen",
+          "line": "Clarity reads our code history tonight. Every commit, every name.",
+          "expression": "deadpan",
+          "shot": {
+            "framing": "ots",
+            "on": "helen",
+            "over": "theo"
+          }
+        },
+        {
+          "id": "o4",
+          "speaker": "helen",
+          "line": "The import keeps failing. I need you to fix it.",
+          "expression": "deadpan",
+          "shot": {
+            "framing": "ots",
+            "on": "helen",
+            "over": "theo"
+          }
+        },
+        {
+          "id": "o5",
+          "speaker": "theo",
+          "line": "By when?",
+          "expression": "neutral",
+          "shot": {
+            "framing": "ots",
+            "on": "theo",
+            "over": "helen"
+          }
+        },
+        {
+          "id": "o6",
+          "speaker": "helen",
+          "line": "Eight tomorrow morning. That's when leadership sees the scores.",
+          "expression": "deadpan",
+          "shot": {
+            "framing": "ots",
+            "on": "helen",
+            "over": "theo"
+          }
+        },
+        {
+          "id": "o7",
+          "silent": true,
+          "durationMs": 1300,
+          "shot": {
+            "framing": "close",
+            "on": "theo"
+          },
+          "push": {
+            "factor": 1.06,
+            "on": "theo"
+          },
+          "actions": [
+            {
+              "who": "theo",
+              "do": "expression",
+              "at": {
+                "ms": 300
+              },
+              "expression": "thinking"
+            }
+          ]
+        },
+        {
+          "id": "o8",
+          "speaker": "theo",
+          "line": "The scores that decide who goes.",
+          "expression": "worried",
+          "shot": {
+            "framing": "close",
+            "on": "theo"
+          },
+          "delivery": "slow"
+        },
+        {
+          "id": "o9",
+          "speaker": "helen",
+          "line": "You're fixing an import. That's all you're doing.",
+          "expression": "deadpan",
+          "shot": {
+            "framing": "close",
+            "on": "helen"
+          },
+          "pauseBeforeMs": 1100,
+          "push": {
+            "factor": 1.1,
+            "on": "helen"
+          }
+        },
+        {
+          "id": "o10",
+          "speaker": "theo",
+          "line": "And if I say no?",
+          "expression": "skeptical",
+          "shot": {
+            "framing": "ots",
+            "on": "theo",
+            "over": "helen"
+          },
+          "pauseBeforeMs": 0
+        },
+        {
+          "id": "o11",
+          "speaker": "helen",
+          "line": "Then the new COO sends someone who doesn't know any of you.",
+          "expression": "deadpan",
+          "shot": {
+            "framing": "ots",
+            "on": "helen",
+            "over": "theo"
+          },
+          "pauseBeforeMs": 0
+        },
+        {
+          "id": "o12",
+          "silent": true,
+          "durationMs": 1400,
+          "shot": {
+            "framing": "close",
+            "on": "theo"
+          }
+        },
+        {
+          "id": "o13",
+          "speaker": "theo",
+          "line": "Tonight, then.",
+          "expression": "neutral",
+          "shot": {
+            "framing": "ots",
+            "on": "theo",
+            "over": "helen"
+          }
+        },
+        {
+          "id": "o14",
+          "silent": true,
+          "durationMs": 1600,
+          "shot": {
+            "framing": "wide"
+          },
+          "actions": [
+            {
+              "who": "theo",
+              "do": "walkTo",
+              "at": {
+                "ms": 200
+              },
+              "mark": "off-left"
+            }
+          ]
+        },
+        {
+          "id": "o15",
+          "speaker": "helen",
+          "line": "Theo, just the import.",
+          "expression": "deadpan",
+          "shot": {
+            "framing": "medium",
+            "on": "helen"
+          },
+          "delivery": "hushed",
+          "pauseBeforeMs": 0
+        }
+      ]
+    },
+    {
+      "id": "vance",
+      "set": "brightwell-glass-office",
+      "light": "blinds",
+      "transition": {
+        "type": "cut"
+      },
+      "cast": [
+        {
+          "id": "helen",
+          "mark": "right",
+          "facing": "left",
+          "seated": true,
+          "expression": "deadpan"
+        }
+      ],
+      "beats": [
+        {
+          "id": "v0",
+          "silent": true,
+          "durationMs": 1600,
+          "shot": {
+            "framing": "medium",
+            "on": "helen"
+          },
+          "sfx": [
+            {
+              "id": "buzzer",
+              "at": {
+                "ms": 200
+              },
+              "volume": 0.25
+            }
+          ],
+          "actions": [
+            {
+              "who": "helen",
+              "do": "pose",
+              "at": {
+                "ms": 900
+              },
+              "pose": "hold-phone"
+            }
+          ]
+        },
+        {
+          "id": "v1",
+          "speaker": "helen",
+          "line": "Vance, go ahead.",
+          "expression": "deadpan",
+          "shot": {
+            "framing": "medium",
+            "on": "helen"
+          }
+        },
+        {
+          "id": "v2",
+          "speaker": "vance",
+          "line": "Engineering's list. I need your draft by Friday.",
+          "score": {
+            "cue": "the-list-tension",
+            "fadeMs": 2500
+          }
+        },
+        {
+          "id": "v3",
+          "speaker": "helen",
+          "line": "It's Monday. Clarity hasn't scored anyone yet.",
+          "expression": "annoyed",
+          "shot": {
+            "framing": "medium",
+            "on": "helen"
+          }
+        },
+        {
+          "id": "v4",
+          "speaker": "vance",
+          "line": "It will by morning. After that, the names are easy."
+        },
+        {
+          "id": "v5",
+          "speaker": "helen",
+          "line": "They're not names to me. They're my team.",
+          "expression": "worried",
+          "shot": {
+            "framing": "close",
+            "on": "helen"
+          },
+          "delivery": "slow"
+        },
+        {
+          "id": "v6",
+          "speaker": "vance",
+          "line": "Then maybe you're not the one who should be choosing, Helen.",
+          "pauseBeforeMs": 900
+        },
+        {
+          "id": "v7",
+          "silent": true,
+          "durationMs": 2200,
+          "shot": {
+            "framing": "close",
+            "on": "helen"
+          },
+          "push": {
+            "factor": 1.1,
+            "on": "helen"
+          },
+          "light": {
+            "mood": "window",
+            "fadeMs": 2200
+          },
+          "actions": [
+            {
+              "who": "helen",
+              "do": "expression",
+              "at": {
+                "ms": 400
+              },
+              "expression": "sad"
+            }
+          ]
+        },
+        {
+          "id": "v8",
+          "speaker": "helen",
+          "line": "Friday. You'll have it.",
+          "expression": "deadpan",
+          "shot": {
+            "framing": "close",
+            "on": "helen"
+          },
+          "delivery": "hushed",
+          "actions": [
+            {
+              "who": "helen",
+              "do": "expression",
+              "at": {
+                "ms": 0
+              },
+              "expression": "deadpan"
+            }
+          ]
+        },
+        {
+          "id": "v9",
+          "silent": true,
+          "durationMs": 2400,
+          "shot": {
+            "framing": "medium",
+            "on": "helen"
+          },
+          "actions": [
+            {
+              "who": "helen",
+              "do": "pose",
+              "at": {
+                "ms": 300
+              },
+              "pose": "idle"
+            },
+            {
+              "who": "helen",
+              "do": "look",
+              "at": {
+                "ms": 900
+              },
+              "to": {
+                "x": 0.1,
+                "y": 0.45
               }
             }
           ]
@@ -637,19 +1225,19 @@
         {
           "id": "i0",
           "silent": true,
-          "durationMs": 1800,
+          "durationMs": 1400,
           "shot": {
             "framing": "two"
           },
           "score": {
-            "cue": "warm",
+            "cue": "the-list-warm",
             "fadeMs": 1500
           }
         },
         {
           "id": "i1",
           "speaker": "jonah",
-          "line": "Come on. Not today.",
+          "line": "Come on, not today, please.",
           "expression": "annoyed",
           "shot": {
             "framing": "two"
@@ -667,20 +1255,9 @@
         },
         {
           "id": "i2",
-          "speaker": "theo",
-          "line": "It's been not today for three months.",
-          "expression": "deadpan",
-          "shot": {
-            "framing": "ots",
-            "on": "theo",
-            "over": "jonah"
-          }
-        },
-        {
-          "id": "i3",
           "speaker": "jonah",
-          "line": "It responds to respect.",
-          "expression": "smug",
+          "line": "What did Helen want?",
+          "expression": "neutral",
           "shot": {
             "framing": "ots",
             "on": "jonah",
@@ -698,7 +1275,40 @@
           ]
         },
         {
-          "id": "i3b",
+          "id": "i3",
+          "speaker": "theo",
+          "line": "The Clarity import, by tonight.",
+          "expression": "deadpan",
+          "shot": {
+            "framing": "ots",
+            "on": "theo",
+            "over": "jonah"
+          }
+        },
+        {
+          "id": "i4",
+          "speaker": "jonah",
+          "line": "So you're feeding the robot that scores us.",
+          "expression": "skeptical",
+          "shot": {
+            "framing": "ots",
+            "on": "jonah",
+            "over": "theo"
+          }
+        },
+        {
+          "id": "i5",
+          "speaker": "theo",
+          "line": "I'm moving data from one place to another.",
+          "expression": "deadpan",
+          "shot": {
+            "framing": "ots",
+            "on": "theo",
+            "over": "jonah"
+          }
+        },
+        {
+          "id": "i6",
           "silent": true,
           "durationMs": 1300,
           "shot": {
@@ -722,60 +1332,7 @@
           ]
         },
         {
-          "id": "i4",
-          "speaker": "jonah",
-          "line": "See? Respect.",
-          "expression": "happy",
-          "shot": {
-            "framing": "two"
-          }
-        },
-        {
-          "id": "i5",
-          "speaker": "theo",
-          "line": "What do you think Horizon is?",
-          "expression": "thinking",
-          "shot": {
-            "framing": "ots",
-            "on": "theo",
-            "over": "jonah"
-          }
-        },
-        {
-          "id": "i6",
-          "speaker": "jonah",
-          "line": "A word they paid a consultant forty grand to pick.",
-          "expression": "sarcastic",
-          "shot": {
-            "framing": "ots",
-            "on": "jonah",
-            "over": "theo"
-          }
-        },
-        {
           "id": "i7",
-          "speaker": "theo",
-          "line": "And Clarity?",
-          "expression": "skeptical",
-          "shot": {
-            "framing": "ots",
-            "on": "theo",
-            "over": "jonah"
-          }
-        },
-        {
-          "id": "i8",
-          "speaker": "jonah",
-          "line": "Another dashboard nobody opens.",
-          "expression": "deadpan",
-          "shot": {
-            "framing": "ots",
-            "on": "jonah",
-            "over": "theo"
-          }
-        },
-        {
-          "id": "i9",
           "silent": true,
           "durationMs": 1500,
           "shot": {
@@ -785,13 +1342,23 @@
           "push": {
             "factor": 1.05,
             "on": "jonah"
-          }
+          },
+          "actions": [
+            {
+              "who": "jonah",
+              "do": "expression",
+              "at": {
+                "ms": 200
+              },
+              "expression": "worried"
+            }
+          ]
         },
         {
-          "id": "i10",
+          "id": "i8",
           "speaker": "jonah",
-          "line": "Friday I sign the mortgage. Thirty years, Theo.",
-          "expression": "neutral",
+          "line": "Theo, if you see something in there...",
+          "expression": "worried",
           "shot": {
             "framing": "close",
             "on": "jonah"
@@ -799,10 +1366,21 @@
           "delivery": "slow"
         },
         {
-          "id": "i11",
+          "id": "i9",
+          "speaker": "jonah",
+          "line": "You tell me, before Friday.",
+          "expression": "worried",
+          "shot": {
+            "framing": "close",
+            "on": "jonah"
+          },
+          "delivery": "hushed"
+        },
+        {
+          "id": "i10",
           "speaker": "theo",
-          "line": "You got the house?",
-          "expression": "happy",
+          "line": "There's nothing to see. It's an import.",
+          "expression": "neutral",
           "shot": {
             "framing": "ots",
             "on": "theo",
@@ -810,10 +1388,10 @@
           }
         },
         {
-          "id": "i12",
+          "id": "i11",
           "speaker": "jonah",
-          "line": "The one with the yellow door. Sam cried at the yellow door.",
-          "expression": "happy",
+          "line": "Promise me anyway.",
+          "expression": "sad",
           "shot": {
             "framing": "ots",
             "on": "jonah",
@@ -821,280 +1399,34 @@
           }
         },
         {
+          "id": "i12",
+          "silent": true,
+          "durationMs": 1200,
+          "shot": {
+            "framing": "close",
+            "on": "theo"
+          }
+        },
+        {
           "id": "i13",
           "speaker": "theo",
-          "line": "Then nobody's restructuring you.",
+          "line": "I promise. Now drink your coffee.",
           "expression": "happy",
           "shot": {
-            "framing": "ots",
-            "on": "theo",
-            "over": "jonah"
+            "framing": "two"
           }
         },
         {
           "id": "i14",
-          "speaker": "jonah",
-          "line": "To nobody restructuring me.",
-          "expression": "happy",
-          "shot": {
-            "framing": "two"
-          },
-          "actions": [
-            {
-              "who": "jonah",
-              "do": "pose",
-              "at": {
-                "ms": 0
-              },
-              "pose": "hold-up"
-            }
-          ]
-        },
-        {
-          "id": "i15",
           "silent": true,
-          "durationMs": 1600,
+          "durationMs": 1800,
           "shot": {
             "framing": "two"
           },
           "score": {
             "cue": "stop",
-            "fadeMs": 1500
+            "fadeMs": 1600
           }
-        }
-      ]
-    },
-    {
-      "id": "office",
-      "set": "brightwell-glass-office",
-      "light": "blinds",
-      "transition": {
-        "type": "fade",
-        "durationMs": 600
-      },
-      "cast": [
-        {
-          "id": "theo",
-          "mark": "off-left",
-          "facing": "right"
-        },
-        {
-          "id": "helen",
-          "mark": "right",
-          "facing": "left",
-          "seated": true
-        }
-      ],
-      "beats": [
-        {
-          "id": "o0",
-          "silent": true,
-          "durationMs": 2600,
-          "shot": {
-            "framing": "wide"
-          },
-          "actions": [
-            {
-              "who": "theo",
-              "do": "walkTo",
-              "at": {
-                "ms": 200
-              },
-              "mark": "left"
-            }
-          ]
-        },
-        {
-          "id": "o1",
-          "speaker": "theo",
-          "line": "You wanted me?",
-          "expression": "neutral",
-          "shot": {
-            "framing": "two"
-          }
-        },
-        {
-          "id": "o2",
-          "speaker": "helen",
-          "line": "Close the door.",
-          "expression": "deadpan",
-          "shot": {
-            "framing": "ots",
-            "on": "helen",
-            "over": "theo"
-          }
-        },
-        {
-          "id": "o3",
-          "speaker": "theo",
-          "line": "Is this about the all-hands?",
-          "expression": "worried",
-          "shot": {
-            "framing": "ots",
-            "on": "theo",
-            "over": "helen"
-          }
-        },
-        {
-          "id": "o4",
-          "speaker": "helen",
-          "line": "It's about the Clarity import. It's failing on our data.",
-          "expression": "deadpan",
-          "shot": {
-            "framing": "ots",
-            "on": "helen",
-            "over": "theo"
-          }
-        },
-        {
-          "id": "o5",
-          "speaker": "theo",
-          "line": "I'll look at it this week.",
-          "expression": "neutral",
-          "shot": {
-            "framing": "ots",
-            "on": "theo",
-            "over": "helen"
-          }
-        },
-        {
-          "id": "o6",
-          "speaker": "helen",
-          "line": "Tonight. Leadership reads it at eight tomorrow.",
-          "expression": "deadpan",
-          "shot": {
-            "framing": "ots",
-            "on": "helen",
-            "over": "theo"
-          }
-        },
-        {
-          "id": "o7",
-          "speaker": "theo",
-          "line": "Reads what?",
-          "expression": "skeptical",
-          "shot": {
-            "framing": "ots",
-            "on": "theo",
-            "over": "helen"
-          }
-        },
-        {
-          "id": "o8",
-          "speaker": "helen",
-          "line": "The data, Theo. It's an import.",
-          "expression": "deadpan",
-          "shot": {
-            "framing": "close",
-            "on": "helen"
-          },
-          "pauseBeforeMs": 1400,
-          "push": {
-            "factor": 1.1,
-            "on": "helen"
-          },
-          "delivery": "slow"
-        },
-        {
-          "id": "o9",
-          "speaker": "theo",
-          "line": "Okay. Tonight.",
-          "expression": "neutral",
-          "shot": {
-            "framing": "ots",
-            "on": "theo",
-            "over": "helen"
-          }
-        },
-        {
-          "id": "o10",
-          "speaker": "helen",
-          "line": "And Theo. Just the import.",
-          "expression": "deadpan",
-          "shot": {
-            "framing": "ots",
-            "on": "helen",
-            "over": "theo"
-          },
-          "delivery": "hushed"
-        },
-        {
-          "id": "o11",
-          "silent": true,
-          "durationMs": 2000,
-          "shot": {
-            "framing": "wide"
-          },
-          "actions": [
-            {
-              "who": "theo",
-              "do": "walkTo",
-              "at": {
-                "ms": 200
-              },
-              "mark": "off-left"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "vance",
-      "set": "brightwell-glass-office",
-      "light": "blinds",
-      "transition": {
-        "type": "cut"
-      },
-      "cast": [
-        {
-          "id": "helen",
-          "mark": "right",
-          "facing": "left",
-          "seated": true,
-          "expression": "deadpan"
-        }
-      ],
-      "beats": [
-        {
-          "id": "v0",
-          "silent": true,
-          "durationMs": 5600,
-          "shot": {
-            "framing": "medium",
-            "on": "helen"
-          },
-          "score": {
-            "cue": "tension",
-            "gain": 0.12,
-            "fadeMs": 2500
-          }
-        },
-        {
-          "id": "v1",
-          "silent": true,
-          "durationMs": 3600,
-          "shot": {
-            "framing": "close",
-            "on": "helen"
-          },
-          "push": {
-            "factor": 1.08,
-            "on": "helen"
-          },
-          "light": {
-            "mood": "window",
-            "fadeMs": 2500
-          },
-          "actions": [
-            {
-              "who": "helen",
-              "do": "expression",
-              "at": {
-                "ms": 900
-              },
-              "expression": "sad"
-            }
-          ]
         }
       ]
     },
@@ -1105,21 +1437,21 @@
       "light": "neutral",
       "transition": {
         "type": "fade",
-        "durationMs": 1000
+        "durationMs": 900
       },
       "beats": [
         {
           "id": "d0",
           "silent": true,
-          "durationMs": 6400,
+          "durationMs": 5600,
           "push": {
             "factor": 1.4,
             "pan": 0.03,
             "rise": 0.12
           },
           "score": {
-            "cue": "calm",
-            "fadeMs": 2500
+            "cue": "the-list-calm",
+            "fadeMs": 2000
           }
         }
       ]
@@ -1127,17 +1459,18 @@
     {
       "id": "leaving",
       "set": "brightwell-floor",
-      "light": "fluorescent",
+      "light": "dusk",
       "transition": {
         "type": "fade",
-        "durationMs": 800
+        "durationMs": 700
       },
       "cast": [
         {
           "id": "theo",
           "mark": "left",
           "facing": "right",
-          "seated": true
+          "seated": true,
+          "expression": "annoyed"
         },
         {
           "id": "jonah",
@@ -1149,28 +1482,20 @@
         {
           "id": "j0",
           "silent": true,
-          "durationMs": 2200,
+          "durationMs": 1800,
           "shot": {
             "framing": "two"
           },
-          "push": {
-            "factor": 1.06,
-            "pan": 0.03
-          },
-          "light": {
-            "mood": "dusk",
-            "fadeMs": 4000
-          },
           "score": {
-            "cue": "warm",
-            "fadeMs": 2000
+            "cue": "the-list-warm",
+            "fadeMs": 1500
           }
         },
         {
           "id": "j1",
           "speaker": "jonah",
-          "line": "You're not staying late for an import.",
-          "expression": "skeptical",
+          "line": "It's seven o'clock. Go home.",
+          "expression": "neutral",
           "shot": {
             "framing": "ots",
             "on": "jonah",
@@ -1180,8 +1505,8 @@
         {
           "id": "j2",
           "speaker": "theo",
-          "line": "Helen wants it by eight.",
-          "expression": "neutral",
+          "line": "It keeps choking on old commits.",
+          "expression": "annoyed",
           "shot": {
             "framing": "ots",
             "on": "theo",
@@ -1190,9 +1515,20 @@
         },
         {
           "id": "j3",
+          "speaker": "theo",
+          "line": "Thousands of them with no owner. Mostly yours.",
+          "expression": "deadpan",
+          "shot": {
+            "framing": "ots",
+            "on": "theo",
+            "over": "jonah"
+          }
+        },
+        {
+          "id": "j4",
           "speaker": "jonah",
-          "line": "Helen wants everything by eight. Don't fix the whole company.",
-          "expression": "smug",
+          "line": "Then give them to me.",
+          "expression": "happy",
           "shot": {
             "framing": "ots",
             "on": "jonah",
@@ -1200,9 +1536,9 @@
           }
         },
         {
-          "id": "j4",
+          "id": "j5",
           "speaker": "theo",
-          "line": "Just the import.",
+          "line": "No time tonight. Whoever merged it gets it.",
           "expression": "neutral",
           "shot": {
             "framing": "ots",
@@ -1211,9 +1547,29 @@
           }
         },
         {
-          "id": "j5",
+          "id": "j6",
           "speaker": "jonah",
-          "line": "Yellow door. Friday. You're coming.",
+          "line": "Whoever merged it is you.",
+          "expression": "deadpan",
+          "shot": {
+            "framing": "ots",
+            "on": "jonah",
+            "over": "theo"
+          }
+        },
+        {
+          "id": "j7",
+          "speaker": "theo",
+          "line": "Then I'm having a very good year.",
+          "expression": "happy",
+          "shot": {
+            "framing": "two"
+          }
+        },
+        {
+          "id": "j8",
+          "speaker": "jonah",
+          "line": "Friday, four o'clock. You're my witness.",
           "expression": "happy",
           "shot": {
             "framing": "two"
@@ -1223,26 +1579,184 @@
               "who": "jonah",
               "do": "walkTo",
               "at": {
-                "ms": 900
+                "ms": 1200
               },
               "mark": "off-right"
             }
           ]
         },
         {
-          "id": "j6",
+          "id": "j9",
           "silent": true,
-          "durationMs": 3000,
+          "durationMs": 2400,
           "shot": {
-            "framing": "two"
+            "framing": "medium",
+            "on": "theo"
           },
           "light": {
             "mood": "lowkey",
-            "fadeMs": 2800
+            "fadeMs": 2400
           },
           "score": {
             "cue": "stop",
-            "fadeMs": 2600
+            "fadeMs": 2200
+          }
+        }
+      ]
+    },
+    {
+      "id": "walk",
+      "set": "brightwell-street-night",
+      "light": "night",
+      "transition": {
+        "type": "fade",
+        "durationMs": 900
+      },
+      "cast": [
+        {
+          "id": "jonah",
+          "mark": "off-left",
+          "facing": "right"
+        }
+      ],
+      "beats": [
+        {
+          "id": "w0",
+          "silent": true,
+          "durationMs": 3000,
+          "shot": {
+            "framing": "wide"
+          },
+          "push": {
+            "factor": 1.05,
+            "pan": 0.02
+          },
+          "score": {
+            "cue": "the-list-sad",
+            "fadeMs": 1500
+          },
+          "actions": [
+            {
+              "who": "jonah",
+              "do": "walkTo",
+              "at": {
+                "ms": 0
+              },
+              "mark": "center"
+            },
+            {
+              "who": "jonah",
+              "do": "pose",
+              "at": {
+                "ms": 2400
+              },
+              "pose": "hold-phone"
+            }
+          ]
+        },
+        {
+          "id": "w1",
+          "speaker": "jonah",
+          "line": "Hey, Sam. I'm on my way.",
+          "expression": "happy",
+          "shot": {
+            "framing": "medium",
+            "on": "jonah"
+          }
+        },
+        {
+          "id": "w2",
+          "silent": true,
+          "durationMs": 1500,
+          "shot": {
+            "framing": "medium",
+            "on": "jonah"
+          }
+        },
+        {
+          "id": "w3",
+          "speaker": "jonah",
+          "line": "Yeah. A normal day. Nothing happened.",
+          "expression": "happy",
+          "shot": {
+            "framing": "medium",
+            "on": "jonah"
+          }
+        },
+        {
+          "id": "w4",
+          "silent": true,
+          "durationMs": 1800,
+          "shot": {
+            "framing": "close",
+            "on": "jonah"
+          },
+          "push": {
+            "factor": 1.08,
+            "on": "jonah"
+          },
+          "actions": [
+            {
+              "who": "jonah",
+              "do": "expression",
+              "at": {
+                "ms": 500
+              },
+              "expression": "sad"
+            }
+          ]
+        },
+        {
+          "id": "w5",
+          "speaker": "jonah",
+          "line": "Sam? Don't buy the paint yet.",
+          "expression": "sad",
+          "shot": {
+            "framing": "close",
+            "on": "jonah"
+          },
+          "delivery": "hushed"
+        },
+        {
+          "id": "w6",
+          "silent": true,
+          "durationMs": 2200,
+          "shot": {
+            "framing": "wide"
+          },
+          "push": {
+            "factor": 0.6
+          },
+          "score": {
+            "cue": "stop",
+            "fadeMs": 2000
+          }
+        }
+      ]
+    },
+    {
+      "id": "nighttower",
+      "set": "city-night-brightwell",
+      "cast": [],
+      "light": "neutral",
+      "transition": {
+        "type": "fade",
+        "durationMs": 900
+      },
+      "beats": [
+        {
+          "id": "n0",
+          "silent": true,
+          "durationMs": 5400,
+          "push": {
+            "factor": 2.0,
+            "pan": 0.035,
+            "rise": 0.145
+          },
+          "score": {
+            "cue": "tick",
+            "gain": 0.16,
+            "fadeMs": 1500
           }
         }
       ]
@@ -1253,7 +1767,7 @@
       "light": "lowkey",
       "transition": {
         "type": "fade",
-        "durationMs": 900
+        "durationMs": 700
       },
       "cast": [
         {
@@ -1266,50 +1780,9 @@
       ],
       "beats": [
         {
-          "id": "n0",
-          "silent": true,
-          "durationMs": 4400,
-          "shot": {
-            "framing": "medium",
-            "on": "theo"
-          },
-          "score": {
-            "cue": "tick",
-            "gain": 0.16,
-            "fadeMs": 1500
-          }
-        },
-        {
           "id": "n1",
           "silent": true,
-          "durationMs": 3000,
-          "shot": {
-            "framing": "wide"
-          },
-          "push": {
-            "factor": 1.5,
-            "pan": -0.12,
-            "rise": 0.18
-          },
-          "sfx": [
-            {
-              "id": "clock-tick",
-              "at": {
-                "ms": 600
-              }
-            },
-            {
-              "id": "clock-tick",
-              "at": {
-                "ms": 1600
-              }
-            }
-          ]
-        },
-        {
-          "id": "n2",
-          "silent": true,
-          "durationMs": 3400,
+          "durationMs": 3200,
           "shot": {
             "framing": "wide"
           },
@@ -1363,18 +1836,9 @@
           ]
         },
         {
-          "id": "n3",
+          "id": "n2",
           "silent": true,
-          "durationMs": 4000,
-          "shot": {
-            "framing": "medium",
-            "on": "theo"
-          }
-        },
-        {
-          "id": "n4",
-          "silent": true,
-          "durationMs": 1800,
+          "durationMs": 2200,
           "shot": {
             "framing": "close",
             "on": "theo"
@@ -1391,178 +1855,47 @@
           ]
         },
         {
-          "id": "m0",
-          "silent": true,
-          "durationMs": 5600,
-          "shot": {
-            "framing": "medium",
-            "on": "theo"
-          },
-          "score": {
-            "cue": "tension",
-            "gain": 0.14,
-            "fadeMs": 3000
-          }
-        },
-        {
-          "id": "m1",
+          "id": "n3",
           "speaker": "theo",
-          "line": "This isn't a dashboard.",
-          "expression": "worried",
-          "shot": {
-            "framing": "close",
-            "on": "theo"
-          },
-          "delivery": "hushed",
-          "push": {
-            "factor": 1.15,
-            "on": "theo"
-          },
-          "light": {
-            "mood": "window",
-            "fadeMs": 3000
-          }
-        },
-        {
-          "id": "m2",
-          "silent": true,
-          "durationMs": 1800,
-          "shot": {
-            "framing": "close",
-            "on": "theo"
-          },
-          "push": {
-            "factor": 1.05,
-            "on": "theo"
-          }
-        },
-        {
-          "id": "a0",
-          "silent": true,
-          "durationMs": 5000,
+          "line": "Fine. Whoever merged it owns it.",
+          "expression": "annoyed",
           "shot": {
             "framing": "medium",
             "on": "theo"
           },
-          "score": {
-            "cue": "stop",
-            "fadeMs": 2500
-          },
-          "sfx": [
-            {
-              "id": "clarity-chime",
-              "at": {
-                "ms": 3000
-              },
-              "volume": 0.8
-            }
-          ]
+          "delivery": "hushed"
         },
         {
-          "id": "a1",
+          "id": "n4",
           "silent": true,
           "durationMs": 2600,
           "shot": {
-            "framing": "close",
-            "on": "theo"
-          },
-          "actions": [
-            {
-              "who": "theo",
-              "do": "expression",
-              "at": {
-                "ms": 0
-              },
-              "expression": "happy"
-            },
-            {
-              "who": "theo",
-              "do": "expression",
-              "at": {
-                "ms": 1300
-              },
-              "expression": "worried"
-            }
-          ]
-        },
-        {
-          "id": "a2",
-          "silent": true,
-          "durationMs": 3800,
-          "shot": {
-            "framing": "medium",
-            "on": "theo"
-          }
-        },
-        {
-          "id": "a3",
-          "silent": true,
-          "durationMs": 2400,
-          "shot": {
-            "framing": "close",
-            "on": "theo"
-          },
-          "push": {
-            "factor": 1.06,
-            "on": "theo"
-          }
-        },
-        {
-          "id": "a4",
-          "silent": true,
-          "durationMs": 6200,
-          "shot": {
             "framing": "medium",
             "on": "theo"
           },
           "sfx": [
             {
-              "id": "click",
+              "id": "clack",
               "at": {
-                "ms": 100
+                "ms": 200
               },
-              "volume": 0.5
-            }
-          ]
-        },
-        {
-          "id": "a5",
-          "silent": true,
-          "durationMs": 2800,
-          "shot": {
-            "framing": "close",
-            "on": "theo"
-          },
-          "push": {
-            "factor": 1.2,
-            "on": "theo"
-          },
-          "light": {
-            "mood": "tense",
-            "fadeMs": 1500
-          },
-          "actions": [
+              "volume": 0.6
+            },
             {
-              "who": "theo",
-              "do": "expression",
+              "id": "clarity-chime",
               "at": {
-                "ms": 400
+                "ms": 1800
               },
-              "expression": "shocked"
+              "volume": 0.8
             }
-          ]
-        },
-        {
-          "id": "a6",
-          "silent": true,
-          "durationMs": 5200,
-          "shot": {
-            "framing": "medium",
-            "on": "theo"
+          ],
+          "score": {
+            "cue": "stop",
+            "fadeMs": 1200
           }
         },
         {
-          "id": "a7",
+          "id": "n5",
           "silent": true,
           "durationMs": 2200,
           "shot": {
@@ -1576,22 +1909,117 @@
               "at": {
                 "ms": 0
               },
-              "expression": "worried"
-            },
-            {
-              "who": "theo",
-              "do": "expression",
-              "at": {
-                "ms": 1200
-              },
-              "expression": "sad"
+              "expression": "neutral"
             }
           ]
         },
         {
-          "id": "a8",
+          "id": "a0",
           "silent": true,
-          "durationMs": 4600,
+          "durationMs": 2400,
+          "shot": {
+            "framing": "medium",
+            "on": "theo"
+          },
+          "score": {
+            "cue": "the-list-reveal",
+            "fadeMs": 2000
+          }
+        },
+        {
+          "id": "a1",
+          "silent": true,
+          "durationMs": 6400,
+          "shot": {
+            "framing": "medium",
+            "on": "theo"
+          },
+          "score": {
+            "cue": "stop",
+            "fadeMs": 600
+          },
+          "sfx": [
+            {
+              "id": "click",
+              "at": {
+                "ms": 100
+              },
+              "volume": 0.5
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "silent": true,
+          "durationMs": 2600,
+          "shot": {
+            "framing": "close",
+            "on": "theo"
+          },
+          "push": {
+            "factor": 1.2,
+            "on": "theo"
+          },
+          "light": {
+            "mood": "tense",
+            "fadeMs": 1200
+          },
+          "actions": [
+            {
+              "who": "theo",
+              "do": "expression",
+              "at": {
+                "ms": 300
+              },
+              "expression": "shocked"
+            }
+          ]
+        },
+        {
+          "id": "a3",
+          "speaker": "theo",
+          "line": "No... not Jonah.",
+          "expression": "sad",
+          "shot": {
+            "framing": "close",
+            "on": "theo"
+          },
+          "delivery": "whisper"
+        },
+        {
+          "id": "a4",
+          "silent": true,
+          "durationMs": 1600,
+          "shot": {
+            "framing": "close",
+            "on": "theo"
+          },
+          "actions": [
+            {
+              "who": "theo",
+              "do": "expression",
+              "at": {
+                "ms": 300
+              },
+              "expression": "thinking"
+            }
+          ]
+        },
+        {
+          "id": "a5",
+          "speaker": "theo",
+          "line": "Where am I?",
+          "expression": "worried",
+          "shot": {
+            "framing": "medium",
+            "on": "theo"
+          },
+          "delivery": "hushed"
+        },
+        {
+          "id": "a6",
+          "silent": true,
+          "durationMs": 6200,
           "shot": {
             "framing": "medium",
             "on": "theo"
@@ -1600,6 +2028,21 @@
             "cue": "tick",
             "gain": 0.22,
             "fadeMs": 800
+          }
+        },
+        {
+          "id": "a7",
+          "speaker": "theo",
+          "line": "She took me off... four minutes ago.",
+          "expression": "worried",
+          "shot": {
+            "framing": "close",
+            "on": "theo"
+          },
+          "delivery": "whisper",
+          "push": {
+            "factor": 1.1,
+            "on": "theo"
           }
         }
       ]
@@ -1617,47 +2060,40 @@
           "mark": "left",
           "facing": "right",
           "seated": true,
-          "expression": "sad"
+          "expression": "worried"
         },
         {
           "id": "helen",
-          "mark": "off-left",
-          "facing": "right"
+          "mark": "off-right",
+          "facing": "left"
         }
       ],
       "beats": [
         {
           "id": "c0",
           "silent": true,
-          "durationMs": 5200,
+          "durationMs": 5600,
           "shot": {
             "framing": "wide"
           },
           "push": {
             "factor": 1.1,
-            "pan": -0.03
+            "pan": 0.03
           },
           "sfx": [
             {
               "id": "neon-on",
               "at": {
-                "ms": 700
+                "ms": 500
               },
-              "volume": 0.4
+              "volume": 0.35
             },
             {
               "id": "neon-on",
               "at": {
-                "ms": 2300
+                "ms": 1700
               },
-              "volume": 0.6
-            },
-            {
-              "id": "neon-on",
-              "at": {
-                "ms": 3800
-              },
-              "volume": 0.85
+              "volume": 0.55
             }
           ],
           "actions": [
@@ -1665,9 +2101,10 @@
               "who": "helen",
               "do": "walkTo",
               "at": {
-                "ms": 3200
+                "ms": 1800
               },
-              "mark": "back"
+              "mark": "center",
+              "facing": "left"
             }
           ]
         },
@@ -1695,9 +2132,17 @@
           "actions": [
             {
               "who": "theo",
-              "do": "expression",
+              "do": "look",
               "at": {
                 "ms": 0
+              },
+              "to": "helen"
+            },
+            {
+              "who": "theo",
+              "do": "expression",
+              "at": {
+                "ms": 200
               },
               "expression": "shocked"
             }
@@ -1705,6 +2150,32 @@
         },
         {
           "id": "c3",
+          "silent": true,
+          "durationMs": 1800,
+          "shot": {
+            "framing": "close",
+            "on": "helen"
+          },
+          "push": {
+            "factor": 1.12,
+            "on": "helen"
+          },
+          "actions": [
+            {
+              "who": "helen",
+              "do": "look",
+              "at": {
+                "ms": 300
+              },
+              "to": {
+                "x": 0.3,
+                "y": 0.6
+              }
+            }
+          ]
+        },
+        {
+          "id": "c4",
           "silent": true,
           "durationMs": 3000,
           "black": true,
@@ -1747,16 +2218,17 @@
         {
           "id": "e0",
           "silent": true,
-          "durationMs": 2200,
+          "durationMs": 2000,
+          "black": true,
           "score": {
-            "cue": "theme",
+            "cue": "the-list-theme",
             "fadeMs": 600
           }
         },
         {
           "id": "e1",
           "speaker": "helen",
-          "line": "There's a tech lead role opening. If Horizon goes well.",
+          "line": "There's a tech lead role opening, if Horizon goes well.",
           "expression": "neutral",
           "shot": {
             "framing": "ots",
@@ -1767,7 +2239,7 @@
         {
           "id": "e2",
           "silent": true,
-          "durationMs": 1800,
+          "durationMs": 1600,
           "shot": {
             "framing": "close",
             "on": "theo"
@@ -1786,14 +2258,72 @@
               "expression": "thinking"
             }
           ]
+        }
+      ]
+    },
+    {
+      "id": "next2",
+      "set": "brightwell-kitchen",
+      "light": "day",
+      "transition": {
+        "type": "cut"
+      },
+      "cast": [
+        {
+          "id": "theo",
+          "mark": "left",
+          "facing": "right"
         },
         {
+          "id": "jonah",
+          "mark": "right",
+          "facing": "left",
+          "pose": "hold-phone"
+        }
+      ],
+      "beats": [
+        {
           "id": "e3",
+          "speaker": "jonah",
+          "line": "Look, Theo, Sam painted it again. Even yellower.",
+          "expression": "happy",
+          "shot": {
+            "framing": "ots",
+            "on": "jonah",
+            "over": "theo"
+          }
+        },
+        {
+          "id": "e4",
           "silent": true,
-          "durationMs": 4000,
+          "durationMs": 1600,
+          "shot": {
+            "framing": "close",
+            "on": "theo"
+          },
+          "push": {
+            "factor": 1.06,
+            "on": "theo"
+          },
+          "actions": [
+            {
+              "who": "theo",
+              "do": "expression",
+              "at": {
+                "ms": 200
+              },
+              "expression": "sad"
+            }
+          ]
+        },
+        {
+          "id": "e5",
+          "silent": true,
+          "durationMs": 4200,
+          "black": true,
           "score": {
             "cue": "stop",
-            "fadeMs": 3500
+            "fadeMs": 3800
           }
         }
       ]

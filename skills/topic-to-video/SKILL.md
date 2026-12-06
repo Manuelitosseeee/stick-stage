@@ -77,7 +77,7 @@ Read `public/skits/<id>/generated/direct.json`:
     `pnpm new <id> --force` and redo the staging).
   - Too long: cut the weakest escalation line in `premise.json` the same way. Never trim the hook or
     the punchline.
-- Look at the contact sheet `out/<id>-sheet.png` (read it as an image) and use the skit-director
+- Look at the contact sheet `<id>-sheet.png` in `out/<date>_<kind>_<id>/` (read it as an image) and use the skit-director
   checklist: faces readable, text not covering faces, the punchline has its camera event, the
   reaction face reads.
 

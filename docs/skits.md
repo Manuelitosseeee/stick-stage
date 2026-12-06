@@ -9,7 +9,7 @@ shots and cuts. Override it only where the joke needs something specific.
 ```
 pnpm voice:say <skitId>     # dev voices (the tamtree harness does this for real)
 pnpm compile <skitId>       # validate + show the director's choices (beats, cuts, punch-ins, SFX)
-pnpm render <skitId>        # prep → compile → out/<skitId>.mp4   (--debug burns in labels)
+pnpm render <skitId>        # prep → compile → out/<date>_<kind>_<skitId>/<skitId>.mp4   (--debug burns in labels)
 ```
 
 Example: `public/skits/fine/skit.json`.

@@ -145,7 +145,7 @@ pnpm test
 pnpm typecheck
 pnpm lint
 pnpm compile <skitId>     # validate, print the director's choices
-pnpm render <skitId>      # prep, compile, out/<skitId>.mp4
+pnpm render <skitId>      # prep, compile, out/<date>_<kind>_<skitId>/<skitId>.mp4
 ```
 
 Run the three checks before a commit. `pnpm compile` writes `public/skits/<id>/generated/timeline.json`.

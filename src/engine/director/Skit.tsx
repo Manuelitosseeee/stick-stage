@@ -97,8 +97,9 @@ export const Skit: React.FC<SkitProps> = ({ timeline: tl, lib, set, safeArea, fo
       ))}
       {tl.verdict ? <VerdictMeter verdict={tl.verdict} frame={frame} width={W} height={H} safeArea={safeArea} fontFamily={fontFamily} /> : null}
       {bar > 0 ? <Letterbox bar={bar} /> : null}
-      <Overlays events={tl.overlays} views={views} frame={frame} fps={fps} width={W} height={H} safeArea={safeArea} fontFamily={fontFamily} titleFont={titleFont} picture={{ top: bar, height: H - 2 * bar }} />
+      {/* Black under the overlays: title cards and series views are meant to sit on black. */}
       <Blackout tl={tl} frame={frame} />
+      <Overlays events={tl.overlays} views={views} frame={frame} fps={fps} width={W} height={H} safeArea={safeArea} fontFamily={fontFamily} titleFont={titleFont} picture={{ top: bar, height: H - 2 * bar }} />
       <Subtitles hidden={slamUp} {...subtitleSpec(tl.directing)} {...(modern ? { look: "modern" as const } : {})} {...tl.captionSpot} pages={tl.pages} frame={frame} fps={fps} width={W} height={H} safeArea={safeArea} style={{ fontFamily: bodyFont }} narratorStyle={tl.narratorCaption} direction={tl.direction} />
       {tl.slams.map((s, i) => (
         <SlamText key={i} seed={`${tl.title}-${i}`} text={s.text} frame={frame} from={s.from} to={s.to} width={W} height={H} safeArea={safeArea} fontFamily={titleFont} direction={direction} modern={modern} />

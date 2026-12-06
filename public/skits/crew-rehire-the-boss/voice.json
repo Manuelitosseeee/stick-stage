@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "lines": [
+    {
+      "id": "l1",
+      "speaker": "ollie",
+      "text": "I've already rehired the boss.",
+      "audio": "voice/l1.wav",
+      "durationMs": 1710
+    },
+    {
+      "id": "l2",
+      "speaker": "maya",
+      "text": "He hasn't left.",
+      "audio": "voice/l2.wav",
+      "durationMs": 1146
+    },
+    {
+      "id": "l3",
+      "speaker": "ollie",
+      "text": "Nvidia's CEO quit with no warning! Shares crashed!",
+      "audio": "voice/l3.wav",
+      "durationMs": 3335
+    },
+    {
+      "id": "l4",
+      "speaker": "mitch",
+      "text": "Then he came back, mate. Eleven days. All fine.",
+      "audio": "voice/l4.wav",
+      "durationMs": 4349
+    },
+    {
+      "id": "l5",
+      "speaker": "ollie",
+      "text": "So I started a petition. The whole floor signed.",
+      "audio": "voice/l5.wav",
+      "durationMs": 3100
+    },
+    {
+      "id": "l6",
+      "speaker": "mitch",
+      "text": "I signed twice. Second one as \"the new boss\".",
+      "audio": "voice/l6.wav",
+      "durationMs": 3926
+    },
+    {
+      "id": "l7",
+      "speaker": "ollie",
+      "text": "He's coming over. He's holding the petition!",
+      "audio": "voice/l7.wav",
+      "durationMs": 2600
+    },
+    {
+      "id": "l8",
+      "speaker": "mitch",
+      "text": "He's gone pale. Maya, what's he saying?",
+      "audio": "voice/l8.wav",
+      "durationMs": 3362
+    },
+    {
+      "id": "l9",
+      "speaker": "maya",
+      "text": "\"Who's the new boss?\"",
+      "audio": "voice/l9.wav",
+      "durationMs": 1161
+    }
+  ]
+}

@@ -72,7 +72,7 @@ first cast member unless `sides` says otherwise.
 ```bash
 pnpm voice:tts <id>          # Kokoro, fast pace from the argument style (or the harness voices it)
 pnpm check <id>              # self-check: dead air, speech rate, first word, line length, wording
-pnpm render <id> out/<id>.mp4
+pnpm render <id>    # → out/<date>_<kind>_<id>/<id>.mp4
 ```
 
 Then watch it as video (not stills): the stamp must not cover a face, the meter should tip

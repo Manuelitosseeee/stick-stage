@@ -90,6 +90,90 @@
       "ducked": 0.16,
       "license": "CC0-1.0",
       "source": "synthesized in code by scripts/music-gen.ts (StickStage, original)"
+    },
+    {
+      "id": "the-list-theme",
+      "file": "music/the-list/theme.wav",
+      "durationMs": 65600,
+      "gain": 0.32,
+      "ducked": 0.2,
+      "license": "Suno output (commercial use needs a paid Suno plan at generation; owner to confirm)",
+      "source": "Suno, generated for The List by the owner: \"D Minor Motif\" (excerpt, levelled to -20 LUFS)",
+      "duck": {
+        "attackMs": 350,
+        "releaseMs": 1200,
+        "bridgeMs": 1800
+      }
+    },
+    {
+      "id": "the-list-calm",
+      "file": "music/the-list/calm.wav",
+      "durationMs": 71000,
+      "gain": 0.32,
+      "ducked": 0.2,
+      "license": "Suno output (commercial use needs a paid Suno plan at generation; owner to confirm)",
+      "source": "Suno, generated for The List by the owner: \"Morning Light\" (excerpt, levelled to -20 LUFS)",
+      "duck": {
+        "attackMs": 350,
+        "releaseMs": 1200,
+        "bridgeMs": 1800
+      }
+    },
+    {
+      "id": "the-list-tension",
+      "file": "music/the-list/tension.wav",
+      "durationMs": 34000,
+      "gain": 0.32,
+      "ducked": 0.2,
+      "license": "Suno output (commercial use needs a paid Suno plan at generation; owner to confirm)",
+      "source": "Suno, generated for The List by the owner: \"Office Tension\" (excerpt, levelled to -20 LUFS)",
+      "duck": {
+        "attackMs": 350,
+        "releaseMs": 1200,
+        "bridgeMs": 1800
+      }
+    },
+    {
+      "id": "the-list-reveal",
+      "file": "music/the-list/reveal.wav",
+      "durationMs": 54000,
+      "gain": 0.32,
+      "ducked": 0.2,
+      "license": "Suno output (commercial use needs a paid Suno plan at generation; owner to confirm)",
+      "source": "Suno, generated for The List by the owner: \"Office Tension\" (excerpt, levelled to -20 LUFS)",
+      "duck": {
+        "attackMs": 350,
+        "releaseMs": 1200,
+        "bridgeMs": 1800
+      }
+    },
+    {
+      "id": "the-list-warm",
+      "file": "music/the-list/warm.wav",
+      "durationMs": 72000,
+      "gain": 0.32,
+      "ducked": 0.2,
+      "license": "Suno output (commercial use needs a paid Suno plan at generation; owner to confirm)",
+      "source": "Suno, generated for The List by the owner: \"Warm Dialogue\" (excerpt, levelled to -20 LUFS)",
+      "duck": {
+        "attackMs": 350,
+        "releaseMs": 1200,
+        "bridgeMs": 1800
+      }
+    },
+    {
+      "id": "the-list-sad",
+      "file": "music/the-list/sad.wav",
+      "durationMs": 60000,
+      "gain": 0.32,
+      "ducked": 0.2,
+      "license": "Suno output (commercial use needs a paid Suno plan at generation; owner to confirm)",
+      "source": "Suno, generated for The List by the owner: \"D Minor\" (excerpt, levelled to -20 LUFS)",
+      "duck": {
+        "attackMs": 350,
+        "releaseMs": 1200,
+        "bridgeMs": 1800
+      }
     }
   ]
 }

@@ -296,6 +296,21 @@ export const PAGES: VizPage[] = [
     ],
   },
   {
+    note: "a molten young Earth cools: lava, then a dark crust with glowing cracks, then today's planet",
+    figures: [{ id: "young", kind: "globe", at: LEFT, params: { lon: 0, spin: 25, molten: 1, night: 0.3 } }],
+    cues: [cue(30, { do: "set", id: "young", params: { molten: 0.5 }, durationMs: 1500 }), cue(100, { do: "set", id: "young", params: { molten: 0 }, durationMs: 1500 })],
+  },
+  {
+    note: "decay: 100 uranium atoms flip to lead, half every half-life, with a tally and a clock",
+    figures: [{ id: "atoms", kind: "decay", at: RIGHT, params: { count: 100, elapsed: 0, perHalf: 4.5 } }],
+    cues: [cue(20, { do: "set", id: "atoms", params: { elapsed: 1 }, durationMs: 1800 }), cue(90, { do: "set", id: "atoms", params: { elapsed: 3 }, durationMs: 1800 })],
+  },
+  {
+    note: "deep time: 4.6 billion years with coloured eons, zooming to the last 6,000 years",
+    figures: [{ id: "time", kind: "deeptime", at: BAND, params: { span: 9.66, bands: [{ from: 4.6e9, to: 4e9, label: "Hadean", color: "myth" }, { from: 4e9, to: 2.5e9, label: "Archean", color: "a2" }, { from: 2.5e9, to: 5.4e8, label: "Proterozoic", color: "a3" }, { from: 5.4e8, to: 0, label: "animals", color: "truth" }], marks: [{ ago: 4.4e9, label: "oldest crystal" }, { ago: 6000, label: "4004 BC", color: "a1" }] } }],
+    cues: [cue(60, { do: "set", id: "time", params: { span: 3.9 }, durationMs: 3000 })],
+  },
+  {
     note: "an eclipse track slides west by three hours of spin",
     figures: [{ id: "track", kind: "map", at: BAND, params: { zoom: [-15, 20, 60, 50], points: [{ lon: 44.4, lat: 32.5, label: "Babylon" }], variant: "bold", bands: [{ points: [[30, 24], [44.4, 32.5], [51.7, 39.6], [60, 46]], label: "totality" }] } }],
     cues: [cue(40, { do: "set", id: "track", params: { bandShift: -48.8 }, durationMs: 2500 })],

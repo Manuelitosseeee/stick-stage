@@ -14,7 +14,8 @@ import { MapFig } from "./draw/map";
 import { MoleculeFig } from "./draw/molecule";
 import { Globe } from "./draw/globe";
 import { Clock, EarthMoon, Growth } from "./draw/time";
-import type { ClockP, EarthMoonP, GlobeP, GrowthP } from "./paramsTime";
+import { Decay, DeepTime } from "./draw/deep";
+import type { ClockP, DecayP, DeepTimeP, EarthMoonP, GlobeP, GrowthP } from "./paramsTime";
 import { Crowd, Flap, Phrase, Stamp } from "./draw/night/board";
 import { Evidence, Phone } from "./draw/night/evidence";
 import { Maya } from "./draw/night/maya";
@@ -145,6 +146,10 @@ const Body: React.FC<{
       return <Growth {...as<GrowthP>()} id={f.id} />;
     case "earthmoon":
       return <EarthMoon {...as<EarthMoonP>()} fs={fs} id={f.id} />;
+    case "decay":
+      return <Decay {...as<DecayP>()} fs={fs} />;
+    case "deeptime":
+      return <DeepTime {...as<DeepTimeP>()} fs={fs} id={f.id} />;
     case "equation":
       return <Equation {...as<EquationP>()} typeset={f.typeset} />;
     case "image": {

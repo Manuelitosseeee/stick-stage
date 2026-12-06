@@ -197,7 +197,7 @@ Wait until `bundle` is `ready`. A 30 second skit under amd64 emulation on a Mac 
 | `pnpm compile <id>` | Checks the skit and prints the director's choices. |
 | `pnpm check <id>` | The self-check only. |
 | `pnpm direct <id> --say` | Validate, draft voices if needed, prep, compile, check, contact sheet, MP4. |
-| `pnpm render <id>` | Prep, compile, `out/<id>.mp4`. `--debug` burns in labels. `--quality=draft` is 540 by 960. `--lang=es` renders a dub. |
+| `pnpm render <id>` | Prep, compile, `out/<date>_<kind>_<id>/<id>.mp4`. `--debug` burns in labels. `--quality=draft` is 540 by 960. `--lang=es` renders a dub. |
 | `pnpm batch <id>` | The posting bundle in `out/posts/<id>/`. |
 | `pnpm serve` | The HTTP service in the foreground. |
 | `pnpm test && pnpm typecheck && pnpm lint` | Run all three before a commit. |

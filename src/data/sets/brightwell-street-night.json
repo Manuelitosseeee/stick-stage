@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "brightwell-street-night",
+  "aspect": "16:9",
+  "kit": "street",
+  "palette": "night",
+  "description": "The same street outside Brightwell at night: stars, two streetlamps, the café closed. Someone walking home alone; stop under a lamp for a phone call.",
+  "tags": ["widescreen", "city", "street", "night", "alone", "walk", "phone", "drama"],
+  "groundY": 900,
+  "figureHeightPx": 620,
+  "layers": [
+    { "part": "sky", "variant": "night" },
+    { "part": "buildings" },
+    { "part": "sidewalk" },
+    { "part": "shopfront", "x": 0.5, "size": 1.05 },
+    { "part": "lamp", "x": 0.18 },
+    { "part": "lamp", "x": 0.82 }
+  ],
+  "marks": { "left": 0.3, "center": 0.5, "right": 0.7 }
+}

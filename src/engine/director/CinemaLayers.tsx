@@ -1,7 +1,7 @@
 import React from "react";
 import { AbsoluteFill, Html5Audio, Sequence, staticFile } from "remotion";
 import type { SafeArea } from "../text/safeArea";
-import { blackAt, duckAmount, lightAt, scoreVolume, type LightKey } from "./cinema";
+import { blackAt, bridgeSpans, duckAmount, lightAt, scoreVolume, type LightKey } from "./cinema";
 import type { OverlayEvent, Program, Timeline } from "./timeline";
 
 /** What a format plugin's view gets: its own local frame, the frame size and fonts, and its event's props. */
@@ -95,9 +95,26 @@ export const Score: React.FC<{ program: Program; audio?: boolean }> = ({ program
         const start = offset + c.frame;
         const end = Math.min(program.durationInFrames, next ? offset + next.frame + next.fadeFrames : program.durationInFrames);
         if (end <= start) return null;
+        const d = c.duck;
+        const bridged = d ? bridgeSpans(spans, d.bridge) : spans;
+        const duck = d ? (x: number) => duckAmount(bridged, x + offset, d.attack, d.release) : (x: number) => duckAmount(spans, x + offset);
+        const src = staticFile(c.src);
+        // Known length: loop as back-to-back clips. `loop` would make Remotion load an <audio> tag for
+        // its duration on every frame chunk, and a long render can stall waiting on one.
+        if (c.loopFrames) {
+          const n = Math.ceil((end - start) / c.loopFrames);
+          return Array.from({ length: n }, (_, k) => {
+            const from = start + k * c.loopFrames!;
+            return (
+              <Sequence key={`score-${i}-${k}`} from={from} durationInFrames={Math.min(c.loopFrames!, end - from)} layout="none">
+                <Html5Audio src={src} volume={(f) => scoreVolume(cues, i, c.frame + k * c.loopFrames! + f, duck)} />
+              </Sequence>
+            );
+          });
+        }
         return (
           <Sequence key={`score-${i}`} from={start} durationInFrames={end - start} layout="none">
-            <Html5Audio src={staticFile(c.src)} loop volume={(f) => scoreVolume(cues, i, c.frame + f, (x) => duckAmount(spans, x + offset))} />
+            <Html5Audio src={src} loop volume={(f) => scoreVolume(cues, i, c.frame + f, duck)} />
           </Sequence>
         );
       })}

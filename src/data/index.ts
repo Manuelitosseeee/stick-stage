@@ -102,6 +102,9 @@ import brightwellGlassOffice from "./sets/brightwell-glass-office.json";
 import brightwellFloor from "./sets/brightwell-floor.json";
 import cityMorningAerial from "./sets/city-morning-aerial.json";
 import cityDuskBrightwell from "./sets/city-dusk-brightwell.json";
+import cityNightBrightwell from "./sets/city-night-brightwell.json";
+import brightwellStreet from "./sets/brightwell-street.json";
+import brightwellStreetNight from "./sets/brightwell-street-night.json";
 import widePark from "./sets/wide-park.json";
 import wideStreet from "./sets/wide-street.json";
 import wideCafe from "./sets/wide-cafe.json";
@@ -173,7 +176,7 @@ const STORY_SETS: SetDef[] = [
 
 export const sets: Record<string, SetDef> = createSets([
   plain1, living1, lounge1, office1, park1, street1, kitchen1, bedroom1, cafe1, classroom1, meeting1, living2, park2, streetNight1, beach1, stage1,
-  widePlain, wideLiving, wideLounge, wideOffice, cityDuskAerial, cityNightAerial, brightwellAllhands, brightwellKitchen, brightwellGlassOffice, brightwellFloor, cityMorningAerial, cityDuskBrightwell, widePark, wideStreet, wideCafe, wideClassroom,
+  widePlain, wideLiving, wideLounge, wideOffice, cityDuskAerial, cityNightAerial, brightwellAllhands, brightwellKitchen, brightwellGlassOffice, brightwellFloor, cityMorningAerial, cityDuskBrightwell, cityNightBrightwell, brightwellStreet, brightwellStreetNight, widePark, wideStreet, wideCafe, wideClassroom,
   explainerPaper, explainerNight, explainerGrid, explainerDrafting, explainerDraftingIndigo,
   kitchenNight, cardVault, ledgerRoom, cafeNight, lostAndFound, evidenceBoard, bookshopMorning,
   void1, blueprint1, space1, space2, lab1,

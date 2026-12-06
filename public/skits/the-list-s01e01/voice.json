@@ -2,256 +2,445 @@
   "schemaVersion": 1,
   "lines": [
     {
+      "id": "f1",
+      "speaker": "theo",
+      "text": "No... not Jonah.",
+      "audio": "voice/f1.wav",
+      "durationMs": 1960
+    },
+    {
+      "id": "s1",
+      "speaker": "jonah",
+      "text": "Friday at four, I sign the mortgage.",
+      "audio": "voice/s1.wav",
+      "durationMs": 2890
+    },
+    {
+      "id": "s2",
+      "speaker": "theo",
+      "text": "You got the house?",
+      "audio": "voice/s2.wav",
+      "durationMs": 1030
+    },
+    {
+      "id": "s3",
+      "speaker": "jonah",
+      "text": "Sam and I got the house. The one with the yellow door.",
+      "audio": "voice/s3.wav",
+      "durationMs": 3220
+    },
+    {
+      "id": "s4",
+      "speaker": "jonah",
+      "text": "Sam cried. Not at the house. At the door.",
+      "audio": "voice/s4.wav",
+      "durationMs": 3630
+    },
+    {
+      "id": "s5",
+      "speaker": "theo",
+      "text": "Thirty years of yellow door.",
+      "audio": "voice/s5.wav",
+      "durationMs": 1710
+    },
+    {
+      "id": "s7",
+      "speaker": "jonah",
+      "text": "Thirty years, Theo. And they pick today to say it.",
+      "audio": "voice/s7.wav",
+      "durationMs": 3070
+    },
+    {
+      "id": "s8",
+      "speaker": "theo",
+      "text": "Nobody's cutting the man who fixes everything.",
+      "audio": "voice/s8.wav",
+      "durationMs": 2450
+    },
+    {
+      "id": "s9",
+      "speaker": "jonah",
+      "text": "Nobody knows I fix everything. My fixes go out under your merges.",
+      "audio": "voice/s9.wav",
+      "durationMs": 4430
+    },
+    {
+      "id": "s10",
+      "speaker": "theo",
+      "text": "And I buy the coffee. That's the deal.",
+      "audio": "voice/s10.wav",
+      "durationMs": 2450
+    },
+    {
       "id": "h1",
       "speaker": "ceo",
-      "text": "Brightwell is starting an exciting new chapter.",
+      "text": "Good morning, Brightwell.",
       "audio": "voice/h1.wav",
-      "durationMs": 2526
+      "durationMs": 1080
     },
     {
       "id": "h2",
       "speaker": "ceo",
-      "text": "Over the next eight weeks, we'll restructure around what we do best. We're calling it Horizon.",
+      "text": "Our new owners have asked us to become a leaner company.",
       "audio": "voice/h2.wav",
-      "durationMs": 6458
+      "durationMs": 3130
     },
     {
       "id": "h3",
-      "speaker": "jonah",
-      "text": "Exciting new chapter. That's never good.",
+      "speaker": "ceo",
+      "text": "Over the next eight weeks, we will reduce our workforce by thirty percent.",
       "audio": "voice/h3.wav",
-      "durationMs": 2749
-    },
-    {
-      "id": "h4",
-      "speaker": "theo",
-      "text": "Not now, Jonah.",
-      "audio": "voice/h4.wav",
-      "durationMs": 1295
+      "durationMs": 4450
     },
     {
       "id": "h5",
-      "speaker": "ceo",
-      "text": "And so every team can see clearly, Clarity is live from today.",
+      "speaker": "jonah",
+      "text": "Thirty percent. That's one in three of us.",
       "audio": "voice/h5.wav",
-      "durationMs": 5164
+      "durationMs": 3070
     },
     {
-      "id": "i1",
-      "speaker": "jonah",
-      "text": "Come on. Not today.",
-      "audio": "voice/i1.wav",
-      "durationMs": 1440
-    },
-    {
-      "id": "i2",
+      "id": "h6",
       "speaker": "theo",
-      "text": "It's been not today for three months.",
-      "audio": "voice/i2.wav",
-      "durationMs": 1833
+      "text": "It won't be us. Keep your head down.",
+      "audio": "voice/h6.wav",
+      "durationMs": 2110
     },
     {
-      "id": "i3",
-      "speaker": "jonah",
-      "text": "It responds to respect.",
-      "audio": "voice/i3.wav",
-      "durationMs": 1358
-    },
-    {
-      "id": "i4",
-      "speaker": "jonah",
-      "text": "See? Respect.",
-      "audio": "voice/i4.wav",
-      "durationMs": 1525
-    },
-    {
-      "id": "i5",
-      "speaker": "theo",
-      "text": "What do you think Horizon is?",
-      "audio": "voice/i5.wav",
-      "durationMs": 1199
-    },
-    {
-      "id": "i6",
-      "speaker": "jonah",
-      "text": "A word they paid a consultant forty grand to pick.",
-      "audio": "voice/i6.wav",
-      "durationMs": 2993
-    },
-    {
-      "id": "i7",
-      "speaker": "theo",
-      "text": "And Clarity?",
-      "audio": "voice/i7.wav",
-      "durationMs": 806
-    },
-    {
-      "id": "i8",
-      "speaker": "jonah",
-      "text": "Another dashboard nobody opens.",
-      "audio": "voice/i8.wav",
-      "durationMs": 2183
-    },
-    {
-      "id": "i10",
-      "speaker": "jonah",
-      "text": "Friday I sign the mortgage. Thirty years, Theo.",
-      "audio": "voice/i10.wav",
-      "durationMs": 4378
-    },
-    {
-      "id": "i11",
-      "speaker": "theo",
-      "text": "You got the house?",
-      "audio": "voice/i11.wav",
-      "durationMs": 839
-    },
-    {
-      "id": "i12",
-      "speaker": "jonah",
-      "text": "The one with the yellow door. Sam cried at the yellow door.",
-      "audio": "voice/i12.wav",
-      "durationMs": 4375
-    },
-    {
-      "id": "i13",
-      "speaker": "theo",
-      "text": "Then nobody's restructuring you.",
-      "audio": "voice/i13.wav",
-      "durationMs": 1409
-    },
-    {
-      "id": "i14",
-      "speaker": "jonah",
-      "text": "To nobody restructuring me.",
-      "audio": "voice/i14.wav",
-      "durationMs": 1852
+      "id": "h7",
+      "speaker": "ceo",
+      "text": "To keep it fair, every role will be scored by Clarity. It goes live today.",
+      "audio": "voice/h7.wav",
+      "durationMs": 4150
     },
     {
       "id": "o1",
       "speaker": "theo",
       "text": "You wanted me?",
       "audio": "voice/o1.wav",
-      "durationMs": 759
+      "durationMs": 790
     },
     {
       "id": "o2",
       "speaker": "helen",
-      "text": "Close the door.",
+      "text": "Close the door, Theo.",
       "audio": "voice/o2.wav",
-      "durationMs": 677
+      "durationMs": 1240
     },
     {
       "id": "o3",
-      "speaker": "theo",
-      "text": "Is this about the all-hands?",
+      "speaker": "helen",
+      "text": "Clarity reads our code history tonight. Every commit, every name.",
       "audio": "voice/o3.wav",
-      "durationMs": 1486
+      "durationMs": 4500
     },
     {
       "id": "o4",
       "speaker": "helen",
-      "text": "It's about the Clarity import. It's failing on our data.",
+      "text": "The import keeps failing. I need you to fix it.",
       "audio": "voice/o4.wav",
-      "durationMs": 2862
+      "durationMs": 2680
     },
     {
       "id": "o5",
       "speaker": "theo",
-      "text": "I'll look at it this week.",
+      "text": "By when?",
       "audio": "voice/o5.wav",
-      "durationMs": 1011
+      "durationMs": 690
     },
     {
       "id": "o6",
       "speaker": "helen",
-      "text": "Tonight. Leadership reads it at eight tomorrow.",
+      "text": "Eight tomorrow morning. That's when leadership sees the scores.",
       "audio": "voice/o6.wav",
-      "durationMs": 2727
-    },
-    {
-      "id": "o7",
-      "speaker": "theo",
-      "text": "Reads what?",
-      "audio": "voice/o7.wav",
-      "durationMs": 532
+      "durationMs": 3140
     },
     {
       "id": "o8",
-      "speaker": "helen",
-      "text": "The data, Theo. It's an import.",
+      "speaker": "theo",
+      "text": "The scores that decide who goes.",
       "audio": "voice/o8.wav",
-      "durationMs": 3218
+      "durationMs": 2040
     },
     {
       "id": "o9",
-      "speaker": "theo",
-      "text": "Okay. Tonight.",
+      "speaker": "helen",
+      "text": "You're fixing an import. That's all you're doing.",
       "audio": "voice/o9.wav",
-      "durationMs": 1397
+      "durationMs": 2010
     },
     {
       "id": "o10",
-      "speaker": "helen",
-      "text": "And Theo. Just the import.",
+      "speaker": "theo",
+      "text": "And if I say no?",
       "audio": "voice/o10.wav",
-      "durationMs": 2299
+      "durationMs": 1470
+    },
+    {
+      "id": "o11",
+      "speaker": "helen",
+      "text": "Then the new COO sends someone who doesn't know any of you.",
+      "audio": "voice/o11.wav",
+      "durationMs": 4500
+    },
+    {
+      "id": "o13",
+      "speaker": "theo",
+      "text": "Tonight, then.",
+      "audio": "voice/o13.wav",
+      "durationMs": 670
+    },
+    {
+      "id": "o15",
+      "speaker": "helen",
+      "text": "Theo, just the import.",
+      "audio": "voice/o15.wav",
+      "durationMs": 1650
+    },
+    {
+      "id": "v1",
+      "speaker": "helen",
+      "text": "Vance, go ahead.",
+      "audio": "voice/v1.wav",
+      "durationMs": 930
+    },
+    {
+      "id": "v2",
+      "speaker": "vance",
+      "text": "Engineering's list. I need your draft by Friday.",
+      "audio": "voice/v2.wav",
+      "durationMs": 2810
+    },
+    {
+      "id": "v3",
+      "speaker": "helen",
+      "text": "It's Monday. Clarity hasn't scored anyone yet.",
+      "audio": "voice/v3.wav",
+      "durationMs": 5240
+    },
+    {
+      "id": "v4",
+      "speaker": "vance",
+      "text": "It will by morning. After that, the names are easy.",
+      "audio": "voice/v4.wav",
+      "durationMs": 3650
+    },
+    {
+      "id": "v5",
+      "speaker": "helen",
+      "text": "They're not names to me. They're my team.",
+      "audio": "voice/v5.wav",
+      "durationMs": 3300
+    },
+    {
+      "id": "v6",
+      "speaker": "vance",
+      "text": "Then maybe you're not the one who should be choosing, Helen.",
+      "audio": "voice/v6.wav",
+      "durationMs": 2830
+    },
+    {
+      "id": "v8",
+      "speaker": "helen",
+      "text": "Friday. You'll have it.",
+      "audio": "voice/v8.wav",
+      "durationMs": 2050
+    },
+    {
+      "id": "i1",
+      "speaker": "jonah",
+      "text": "Come on, not today, please.",
+      "audio": "voice/i1.wav",
+      "durationMs": 2920
+    },
+    {
+      "id": "i2",
+      "speaker": "jonah",
+      "text": "What did Helen want?",
+      "audio": "voice/i2.wav",
+      "durationMs": 1530
+    },
+    {
+      "id": "i3",
+      "speaker": "theo",
+      "text": "The Clarity import, by tonight.",
+      "audio": "voice/i3.wav",
+      "durationMs": 1870
+    },
+    {
+      "id": "i4",
+      "speaker": "jonah",
+      "text": "So you're feeding the robot that scores us.",
+      "audio": "voice/i4.wav",
+      "durationMs": 2530
+    },
+    {
+      "id": "i5",
+      "speaker": "theo",
+      "text": "I'm moving data from one place to another.",
+      "audio": "voice/i5.wav",
+      "durationMs": 2230
+    },
+    {
+      "id": "i8",
+      "speaker": "jonah",
+      "text": "Theo, if you see something in there...",
+      "audio": "voice/i8.wav",
+      "durationMs": 1800
+    },
+    {
+      "id": "i9",
+      "speaker": "jonah",
+      "text": "You tell me, before Friday.",
+      "audio": "voice/i9.wav",
+      "durationMs": 1950
+    },
+    {
+      "id": "i10",
+      "speaker": "theo",
+      "text": "There's nothing to see. It's an import.",
+      "audio": "voice/i10.wav",
+      "durationMs": 2530
+    },
+    {
+      "id": "i11",
+      "speaker": "jonah",
+      "text": "Promise me anyway.",
+      "audio": "voice/i11.wav",
+      "durationMs": 960
+    },
+    {
+      "id": "i13",
+      "speaker": "theo",
+      "text": "I promise. Now drink your coffee.",
+      "audio": "voice/i13.wav",
+      "durationMs": 2220
     },
     {
       "id": "j1",
       "speaker": "jonah",
-      "text": "You're not staying late for an import.",
+      "text": "It's seven o'clock. Go home.",
       "audio": "voice/j1.wav",
-      "durationMs": 1808
+      "durationMs": 2270
     },
     {
       "id": "j2",
       "speaker": "theo",
-      "text": "Helen wants it by eight.",
+      "text": "It keeps choking on old commits.",
       "audio": "voice/j2.wav",
-      "durationMs": 1156
+      "durationMs": 2090
     },
     {
       "id": "j3",
-      "speaker": "jonah",
-      "text": "Helen wants everything by eight. Don't fix the whole company.",
+      "speaker": "theo",
+      "text": "Thousands of them with no owner. Mostly yours.",
       "audio": "voice/j3.wav",
-      "durationMs": 3612
+      "durationMs": 3590
     },
     {
       "id": "j4",
-      "speaker": "theo",
-      "text": "Just the import.",
+      "speaker": "jonah",
+      "text": "Then give them to me.",
       "audio": "voice/j4.wav",
-      "durationMs": 909
+      "durationMs": 950
     },
     {
       "id": "j5",
-      "speaker": "jonah",
-      "text": "Yellow door. Friday. You're coming.",
+      "speaker": "theo",
+      "text": "No time tonight. Whoever merged it gets it.",
       "audio": "voice/j5.wav",
-      "durationMs": 3032
+      "durationMs": 2460
     },
     {
-      "id": "m1",
+      "id": "j6",
+      "speaker": "jonah",
+      "text": "Whoever merged it is you.",
+      "audio": "voice/j6.wav",
+      "durationMs": 2270
+    },
+    {
+      "id": "j7",
       "speaker": "theo",
-      "text": "This isn't a dashboard.",
-      "audio": "voice/m1.wav",
-      "durationMs": 1138
+      "text": "Then I'm having a very good year.",
+      "audio": "voice/j7.wav",
+      "durationMs": 2170
+    },
+    {
+      "id": "j8",
+      "speaker": "jonah",
+      "text": "Friday, four o'clock. You're my witness.",
+      "audio": "voice/j8.wav",
+      "durationMs": 2940
+    },
+    {
+      "id": "w1",
+      "speaker": "jonah",
+      "text": "Hey, Sam. I'm on my way.",
+      "audio": "voice/w1.wav",
+      "durationMs": 1570
+    },
+    {
+      "id": "w3",
+      "speaker": "jonah",
+      "text": "Yeah. A normal day. Nothing happened.",
+      "audio": "voice/w3.wav",
+      "durationMs": 1930
+    },
+    {
+      "id": "w5",
+      "speaker": "jonah",
+      "text": "Sam? Don't buy the paint yet.",
+      "audio": "voice/w5.wav",
+      "durationMs": 2340
+    },
+    {
+      "id": "n3",
+      "speaker": "theo",
+      "text": "Fine. Whoever merged it owns it.",
+      "audio": "voice/n3.wav",
+      "durationMs": 2260
+    },
+    {
+      "id": "a3",
+      "speaker": "theo",
+      "text": "No... not Jonah.",
+      "audio": "voice/a3.wav",
+      "durationMs": 2180
+    },
+    {
+      "id": "a5",
+      "speaker": "theo",
+      "text": "Where am I?",
+      "audio": "voice/a5.wav",
+      "durationMs": 920
+    },
+    {
+      "id": "a7",
+      "speaker": "theo",
+      "text": "She took me off... four minutes ago.",
+      "audio": "voice/a7.wav",
+      "durationMs": 1940
     },
     {
       "id": "c1",
       "speaker": "helen",
       "text": "You're here late.",
       "audio": "voice/c1.wav",
-      "durationMs": 850
+      "durationMs": 1090
     },
     {
       "id": "e1",
       "speaker": "helen",
-      "text": "There's a tech lead role opening. If Horizon goes well.",
+      "text": "There's a tech lead role opening, if Horizon goes well.",
       "audio": "voice/e1.wav",
-      "durationMs": 2996
+      "durationMs": 3650
+    },
+    {
+      "id": "e3",
+      "speaker": "jonah",
+      "text": "Look, Theo, Sam painted it again. Even yellower.",
+      "audio": "voice/e3.wav",
+      "durationMs": 3550
     }
   ]
 }

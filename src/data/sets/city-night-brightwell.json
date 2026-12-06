@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "city-night-brightwell",
+  "aspect": "16:9",
+  "kit": "street",
+  "palette": "city-night",
+  "description": "The Brightwell tower late at night from above: stars, most offices dark, one window still lit. Establishing shot, no cast; push in to the lit window.",
+  "tags": ["widescreen", "city", "exterior", "establishing", "b-roll", "office", "night", "late", "aerial", "alone"],
+  "groundY": 1000,
+  "figureHeightPx": 620,
+  "layers": [{ "part": "city-aerial", "x": 0.5, "text": "BRIGHTWELL", "variant": "night" }],
+  "marks": { "left": 0.3, "center": 0.5, "right": 0.7 }
+}

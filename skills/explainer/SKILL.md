@@ -29,7 +29,7 @@ params: `docs/figures.md` (kinds `line`, `bars`, `counter`, `map`, plus `label`,
    a line), `variety-kinds` (use more kinds), `variety-run` (switch kind sooner), `variety-change`
    (a cue at least every 8 s), `variety-hook` (open on a figure moving), `data-ref`, `map-zoom`.
 6. **Render and look as video.** `pnpm render <id>`, then a frame sheet:
-   `ffmpeg -i out/<id>.mp4 -vf "select='not(mod(n\,150))',scale=640:-1,tile=3x5" -frames:v 1 out/<id>-frames.png`.
+   `W=$(npx tsx scripts/out.ts <id>); ffmpeg -i $W/<id>.mp4 -vf "select='not(mod(n\,150))',scale=640:-1,tile=3x5" -frames:v 1 $W/<id>-frames.png`.
    Look for text over captions, crowded labels, and stretches where nothing changes.
 7. **Hand back** the MP4, the frame sheet, the chapters from the post text, and which numbers are
    illustrative. Nothing is approved or posted.

@@ -45,6 +45,14 @@ cd ../.. && pnpm tsx scripts/short.ts packages/shorts/$W/props-<id>.json [--draf
 - `--shots` replaces scene detection with a known shot table.
 - `overrides` in shorts.json, per shot id: `layout: "letterbox"`, a fixed `x`, or a `target` speaker.
 
+## shorts.json options
+
+- **Brand** (`brand`, shared by every short): `look: "pop"` (animated brand captions and cards), `palette` (a named palette, default `ember`: orange `#EA5A0C`, navy `#0B1C24`, cream `#F2EBE0`; `accent`, `ink` and `paper` override single colours), `font` (display font, must be loaded in `src/app/fonts.ts`), `nameAccent: "last"` (last word of the show name in the accent), `grade: "warm"`, `cta`, `host`.
+- **Per short:** `emphasis` (words in the accent colour), `endHold` (seconds after the last clip, default 3.5).
+- **Quote trailers:** `quotes: [{at, text, who}]`. At `at` (source seconds, inside a segment), a big card replaces the captions over blurred footage until that segment ends. `*word*` in `text` is set in the accent. The last card stays up to the end and gains the call to action. Good for 20–30 s reels with 2–3 lines.
+- **Locked edges:** `"lock": true` on a segment makes `snap` keep its `t0`/`t1`. Use it when you've set edges from the audio itself, since Whisper's word times can be off by about 0.3 s. Leave at least one frame (1/24 s) of quiet before the first word, because the cut lands on a frame.
+- **Rendering under load:** `scripts/short.ts --concurrency=2` if frame fetches time out on a long source.
+
 ## Blender films (tam3d)
 
 `blender/groundtruth.py` reads every character's on-screen head position from the `.blend` (no

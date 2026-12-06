@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 2,
+  "meta": {
+    "title": "AI replaced him. Now they want him back.",
+    "description": "One in five people laid off for AI are getting the call back. Every office also has someone who says sorry for everything. Tag your Ollie.",
+    "hashtags": [
+      "relatable",
+      "stickfigure",
+      "officelife",
+      "ailayoffs",
+      "friends"
+    ],
+    "series": {
+      "id": "crew",
+      "season": 1,
+      "episode": 12
+    }
+  },
+  "set": "crew-meeting-room",
+  "style": "snappy",
+  "coldOpen": "pov",
+  "cast": [
+    {
+      "id": "mitch",
+      "character": "crew-mitch",
+      "mark": "center",
+      "seated": true
+    },
+    {
+      "id": "ollie",
+      "character": "crew-ollie",
+      "mark": "left",
+      "seated": true,
+      "facing": "right"
+    },
+    {
+      "id": "maya",
+      "character": "crew-maya",
+      "mark": "right",
+      "seated": true,
+      "facing": "left"
+    }
+  ],
+  "overlay": {
+    "pov": "POV: the AI that replaced you flopped",
+    "subtitles": true
+  },
+  "scenes": [
+    {
+      "id": "rehired",
+      "beats": [
+        {
+          "id": "l1",
+          "speaker": "ollie",
+          "line": "AI took my job. They want me back.",
+          "expression": "worried",
+          "shot": {
+            "framing": "wide"
+          }
+        },
+        {
+          "id": "l2",
+          "speaker": "maya",
+          "line": "That was quick.",
+          "expression": "deadpan",
+          "shot": {
+            "framing": "medium",
+            "on": "maya"
+          }
+        },
+        {
+          "id": "l3",
+          "speaker": "mitch",
+          "line": "It's all over the news, mate. One in five get the call.",
+          "expression": "happy",
+          "shot": {
+            "framing": "medium",
+            "on": "mitch"
+          }
+        },
+        {
+          "id": "l4",
+          "speaker": "ollie",
+          "line": "Should I ask for more money? Is that rude? I feel rude.",
+          "expression": "worried",
+          "shot": {
+            "framing": "medium",
+            "on": "ollie"
+          }
+        },
+        {
+          "id": "l5",
+          "speaker": "mitch",
+          "line": "Ask for double. And your old chair back.",
+          "expression": "smug",
+          "shot": {
+            "framing": "wide"
+          }
+        },
+        {
+          "id": "l6",
+          "speaker": "ollie",
+          "line": "What did it even do wrong? I left really good notes.",
+          "expression": "worried",
+          "shot": {
+            "framing": "medium",
+            "on": "ollie"
+          }
+        },
+        {
+          "id": "l7",
+          "speaker": "mitch",
+          "line": "It wrote \"sorry for the delay\" on every email. Even new ones.",
+          "expression": "happy",
+          "shot": {
+            "framing": "close",
+            "on": "mitch"
+          }
+        },
+        {
+          "id": "l8",
+          "speaker": "ollie",
+          "line": "That's just good manners. Maya, back me up.",
+          "expression": "worried",
+          "shot": {
+            "framing": "wide"
+          }
+        },
+        {
+          "id": "l9",
+          "speaker": "maya",
+          "line": "Ollie. They trained it on your emails.",
+          "expression": "deadpan",
+          "shot": {
+            "framing": "close",
+            "on": "maya"
+          },
+          "pauseBeforeMs": 300,
+          "punchline": true
+        },
+        {
+          "id": "l10",
+          "speaker": "maya",
+          "line": "They spent a fortune replacing Ollie. And built another Ollie.",
+          "expression": "neutral",
+          "shot": {
+            "framing": "wide"
+          },
+          "pauseBeforeMs": 300,
+          "punchline": false
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "leadInMs": 200,
+    "gapMs": 120,
+    "tailMs": 1400
+  }
+}

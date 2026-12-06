@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 2,
+  "meta": {
+    "title": "\"Should my lawyer call you, or HR?\" (Part 2)",
+    "description": "Every office has someone who knows the policy better than their manager. Which one are you? Tag your Maya.",
+    "hashtags": [
+      "relatable",
+      "stickfigure",
+      "officelife",
+      "hr",
+      "friends"
+    ],
+    "series": {
+      "id": "crew",
+      "season": 1,
+      "episode": 14
+    }
+  },
+  "set": "crew-meeting-room",
+  "style": "snappy",
+  "coldOpen": "pov",
+  "cast": [
+    {
+      "id": "mitch",
+      "character": "crew-mitch",
+      "mark": "center",
+      "seated": true
+    },
+    {
+      "id": "ollie",
+      "character": "crew-ollie",
+      "mark": "left",
+      "seated": true,
+      "facing": "right"
+    },
+    {
+      "id": "maya",
+      "character": "crew-maya",
+      "mark": "right",
+      "seated": true,
+      "facing": "left"
+    }
+  ],
+  "overlay": {
+    "pov": "POV: you asked who your lawyer calls",
+    "subtitles": true
+  },
+  "scenes": [
+    {
+      "id": "the-story",
+      "beats": [
+        {
+          "id": "l1",
+          "speaker": "maya",
+          "line": "So I asked my manager, should my lawyer call you, or HR?",
+          "expression": "deadpan",
+          "shot": {
+            "framing": "wide"
+          }
+        },
+        {
+          "id": "l2",
+          "speaker": "ollie",
+          "line": "What did he say?",
+          "expression": "worried",
+          "shot": {
+            "framing": "medium",
+            "on": "ollie"
+          }
+        },
+        {
+          "id": "l3",
+          "speaker": "maya",
+          "line": "\"No, no, no. We're not questioning your videos.\" \"That's not what I'm trying to say. At all.\"",
+          "expression": "neutral",
+          "shot": {
+            "framing": "medium",
+            "on": "maya"
+          }
+        },
+        {
+          "id": "l5",
+          "speaker": "maya",
+          "line": "I said, \"No, that's exactly what it sounds like.\" \"So I'll just give my lawyer your desk number.\"",
+          "expression": "deadpan",
+          "shot": {
+            "framing": "wide"
+          }
+        },
+        {
+          "id": "l7",
+          "speaker": "ollie",
+          "line": "His desk number?",
+          "expression": "shocked",
+          "shot": {
+            "framing": "medium",
+            "on": "ollie"
+          }
+        },
+        {
+          "id": "l8",
+          "speaker": "maya",
+          "line": "He goes, \"Anything about this goes straight to HR.\"",
+          "expression": "neutral",
+          "shot": {
+            "framing": "medium",
+            "on": "maya"
+          }
+        },
+        {
+          "id": "l9",
+          "speaker": "maya",
+          "line": "I said, \"HR hasn't emailed me. HR hasn't said a word.\" \"So my lawyer's getting your number.\"",
+          "expression": "deadpan",
+          "shot": {
+            "framing": "wide"
+          }
+        },
+        {
+          "id": "l11",
+          "speaker": "maya",
+          "line": "\"If you want to throw HR under the bus, go ahead.\"",
+          "expression": "deadpan",
+          "shot": {
+            "framing": "medium",
+            "on": "maya"
+          }
+        },
+        {
+          "id": "l12",
+          "speaker": "ollie",
+          "line": "Maya. He's your manager.",
+          "expression": "worried",
+          "shot": {
+            "framing": "medium",
+            "on": "ollie"
+          }
+        },
+        {
+          "id": "l13",
+          "speaker": "maya",
+          "line": "He goes, \"It's not an attack. They just asked me to tell you.\"",
+          "expression": "neutral",
+          "shot": {
+            "framing": "wide"
+          }
+        },
+        {
+          "id": "l14",
+          "speaker": "maya",
+          "line": "So I said, \"As a manager, you should know three things.\" \"One, free speech. Two, I'm not breaking any policy.\"",
+          "expression": "deadpan",
+          "shot": {
+            "framing": "medium",
+            "on": "maya"
+          }
+        },
+        {
+          "id": "l16",
+          "speaker": "maya",
+          "line": "\"Three, none of it uses work stuff.\"",
+          "expression": "deadpan",
+          "shot": {
+            "framing": "medium",
+            "on": "maya"
+          }
+        },
+        {
+          "id": "l17",
+          "speaker": "mitch",
+          "line": "And then?",
+          "expression": "happy",
+          "shot": {
+            "framing": "wide"
+          }
+        },
+        {
+          "id": "l18",
+          "speaker": "maya",
+          "line": "He said HR would email me. Still waiting.",
+          "expression": "deadpan",
+          "shot": {
+            "framing": "close",
+            "on": "maya"
+          },
+          "pauseBeforeMs": 300,
+          "punchline": true
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "leadInMs": 200,
+    "gapMs": 120,
+    "tailMs": 1400
+  }
+}

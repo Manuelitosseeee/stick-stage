@@ -75,12 +75,12 @@ pnpm direct <id> --say --json          # validate → dev voices → prep → co
      `punch-gap`. `info` is informational (`length`: skits target 15–30 s).
    - `generated/timeline.json` has every shot with its `reason`, punch-ins, beats with `kind` /
      `punchline`, for reasoning about what the director did.
-4. **Look at the contact sheet** (`out/<id>-sheet.png`, read it as an image). Self-review:
+4. **Look at the contact sheet** (`<id>-sheet.png` in the work folder `out/<date>_<kind>_<id>/`, read it as an image). Self-review:
    - Every face is readable, nothing important is covered by text.
    - The punchline has its camera event and the reaction face reads.
    - Gestures don't happen on top of each other; the silent beats actually read as pauses.
    - Screen direction holds (nobody swaps sides across cuts).
-5. **Hand back**: the MP4 path (`out/<id>.mp4`), the sheet, and a short list of the staging choices
+5. **Hand back**: the MP4 path (`out/<date>_<kind>_<id>/<id>.mp4`), the sheet, and a short list of the staging choices
    you made and why, plus anything you'd like a human to judge (timing, a gag that might not read).
    Motion is judged as video by a person; don't claim it's funny.
 

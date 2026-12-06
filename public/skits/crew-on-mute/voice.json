@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "lines": [
+    {
+      "id": "l1",
+      "speaker": "ollie",
+      "text": "We're on the all-hands. Is this room muted?",
+      "audio": "voice/l1.wav",
+      "durationMs": 2754
+    },
+    {
+      "id": "l2",
+      "speaker": "maya",
+      "text": "The whole company.",
+      "audio": "voice/l2.wav",
+      "durationMs": 1012
+    },
+    {
+      "id": "l3",
+      "speaker": "mitch",
+      "text": "Relax, mate. I'll check. Red means muted, right?",
+      "audio": "voice/l3.wav",
+      "durationMs": 4692
+    },
+    {
+      "id": "l4",
+      "speaker": "ollie",
+      "text": "It was red. Now it's green.",
+      "audio": "voice/l4.wav",
+      "durationMs": 1907
+    },
+    {
+      "id": "l5",
+      "speaker": "mitch",
+      "text": "Green means good. This slide's been forty minutes.",
+      "audio": "voice/l5.wav",
+      "durationMs": 3574
+    },
+    {
+      "id": "l6",
+      "speaker": "ollie",
+      "text": "Mitch. The CEO's stopped talking.",
+      "audio": "voice/l6.wav",
+      "durationMs": 2428
+    },
+    {
+      "id": "l7",
+      "speaker": "mitch",
+      "text": "...Love this slide. Great slide.",
+      "audio": "voice/l7.wav",
+      "durationMs": 2930
+    },
+    {
+      "id": "l8",
+      "speaker": "ollie",
+      "text": "Everyone's typing in the chat! Maya, back me up.",
+      "audio": "voice/l8.wav",
+      "durationMs": 3138
+    },
+    {
+      "id": "l9",
+      "speaker": "maya",
+      "text": "Red means muted, Mitch.",
+      "audio": "voice/l9.wav",
+      "durationMs": 1766
+    },
+    {
+      "id": "l10",
+      "speaker": "maya",
+      "text": "Forty minutes of slides. Everyone just remembers Mitch.",
+      "audio": "voice/l10.wav",
+      "durationMs": 3666
+    }
+  ]
+}

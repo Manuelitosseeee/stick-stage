@@ -1,0 +1,210 @@
+{
+  "schemaVersion": 2,
+  "meta": {
+    "title": "My manager hates my recap emails (Part 1)",
+    "description": "Every office has someone who emails a recap of every conversation. Which one are you? Tag your Maya.",
+    "hashtags": [
+      "relatable",
+      "stickfigure",
+      "officelife",
+      "email",
+      "friends"
+    ],
+    "series": {
+      "id": "crew",
+      "season": 1,
+      "episode": 15
+    }
+  },
+  "set": "crew-meeting-room",
+  "style": "snappy",
+  "coldOpen": "pov",
+  "cast": [
+    {
+      "id": "mitch",
+      "character": "crew-mitch",
+      "mark": "center",
+      "seated": true
+    },
+    {
+      "id": "ollie",
+      "character": "crew-ollie",
+      "mark": "left",
+      "seated": true,
+      "facing": "right"
+    },
+    {
+      "id": "maya",
+      "character": "crew-maya",
+      "mark": "right",
+      "seated": true,
+      "facing": "left"
+    }
+  ],
+  "overlay": {
+    "pov": "POV: you recap every chat by email",
+    "subtitles": true
+  },
+  "scenes": [
+    {
+      "id": "the-story",
+      "beats": [
+        {
+          "id": "l1",
+          "speaker": "maya",
+          "line": "Janet stopped me. \"Do you have a quick second?\"",
+          "expression": "deadpan",
+          "shot": {
+            "framing": "wide"
+          }
+        },
+        {
+          "id": "l2",
+          "speaker": "ollie",
+          "line": "Uh oh. What's up?",
+          "expression": "worried",
+          "shot": {
+            "framing": "medium",
+            "on": "ollie"
+          }
+        },
+        {
+          "id": "l3",
+          "speaker": "maya",
+          "line": "She goes, \"Every time we have a conversation, by the time I get back to my desk…\"",
+          "expression": "neutral",
+          "shot": {
+            "framing": "medium",
+            "on": "maya"
+          }
+        },
+        {
+          "id": "l4",
+          "speaker": "maya",
+          "line": "\"…I have an email from you recapping the conversation.\"",
+          "expression": "deadpan",
+          "shot": {
+            "framing": "wide"
+          }
+        },
+        {
+          "id": "l5",
+          "speaker": "mitch",
+          "line": "You email her after every chat?",
+          "expression": "confused",
+          "shot": {
+            "framing": "medium",
+            "on": "mitch"
+          }
+        },
+        {
+          "id": "l6",
+          "speaker": "maya",
+          "line": "I said, \"Oh no, I'm just CMA.\"",
+          "expression": "deadpan",
+          "shot": {
+            "framing": "medium",
+            "on": "maya"
+          }
+        },
+        {
+          "id": "l7",
+          "speaker": "ollie",
+          "line": "What's CMA?",
+          "expression": "confused",
+          "shot": {
+            "framing": "medium",
+            "on": "ollie"
+          }
+        },
+        {
+          "id": "l8",
+          "speaker": "maya",
+          "line": "That's what she asked. \"Like CYA. Cover your ass. CMA, covering my ass.\"",
+          "expression": "deadpan",
+          "shot": {
+            "framing": "medium",
+            "on": "maya"
+          }
+        },
+        {
+          "id": "l9",
+          "speaker": "maya",
+          "line": "\"It's important to always have a paper trail. Just in case there's a misunderstanding.\"",
+          "expression": "neutral",
+          "shot": {
+            "framing": "wide"
+          }
+        },
+        {
+          "id": "l10",
+          "speaker": "maya",
+          "line": "\"I email you a recap, so you can correct anything I misunderstood.\"",
+          "expression": "deadpan",
+          "shot": {
+            "framing": "medium",
+            "on": "maya"
+          }
+        },
+        {
+          "id": "l11",
+          "speaker": "mitch",
+          "line": "What did she say?",
+          "expression": "confused",
+          "shot": {
+            "framing": "medium",
+            "on": "mitch"
+          }
+        },
+        {
+          "id": "l12",
+          "speaker": "maya",
+          "line": "\"I just think it's a little unnecessary to recap every single conversation.\"",
+          "expression": "neutral",
+          "shot": {
+            "framing": "medium",
+            "on": "maya"
+          }
+        },
+        {
+          "id": "l13",
+          "speaker": "ollie",
+          "line": "Okay. So what did you say?",
+          "expression": "worried",
+          "shot": {
+            "framing": "wide"
+          }
+        },
+        {
+          "id": "l14",
+          "speaker": "maya",
+          "line": "\"Oh no. I completely understand why someone in management would think that.\"",
+          "expression": "deadpan",
+          "shot": {
+            "framing": "close",
+            "on": "maya"
+          },
+          "pauseBeforeMs": 300,
+          "punchline": true,
+          "reaction": false,
+          "holdAfterMs": 1800,
+          "text": [
+            {
+              "type": "slam",
+              "value": "TO BE CONTINUED…",
+              "at": {
+                "fraction": 1
+              },
+              "durationMs": 3400
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "leadInMs": 200,
+    "gapMs": 120,
+    "tailMs": 1400
+  }
+}

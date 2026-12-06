@@ -89,7 +89,7 @@ lip-sync: the prepared line has `mouthCues: []` and `source.mouth: "none"`.
 ## Then
 
 ```
-pnpm render <skitId>      # prep (Rhubarb + word alignment, cached) → compile → out/<skitId>.mp4
+pnpm render <skitId>      # prep (Rhubarb + word alignment, cached) → compile → out/<date>_<kind>_<skitId>/<skitId>.mp4
 ```
 
 The harness triggers a render with `pnpm render <skitId>` once `voice.json` is in place. It exits non-zero and prints the diagnostics if the skit doesn't compile. `pnpm prep` does no network I/O. A re-run with unchanged audio and text is a full cache hit.

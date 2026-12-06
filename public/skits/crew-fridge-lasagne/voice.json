@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "lines": [
+    {
+      "id": "l1",
+      "speaker": "ollie",
+      "text": "Someone ate my lasagne. From the office fridge.",
+      "audio": "voice/l1.wav",
+      "durationMs": 2894
+    },
+    {
+      "id": "l2",
+      "speaker": "maya",
+      "text": "Tragic.",
+      "audio": "voice/l2.wav",
+      "durationMs": 567
+    },
+    {
+      "id": "l3",
+      "speaker": "ollie",
+      "text": "It was labelled! Name, date, and \"please don't\".",
+      "audio": "voice/l3.wav",
+      "durationMs": 3440
+    },
+    {
+      "id": "l4",
+      "speaker": "mitch",
+      "text": "Wasn't me, mate. Check my bin. Sandwich wrapper.",
+      "audio": "voice/l4.wav",
+      "durationMs": 4204
+    },
+    {
+      "id": "l5",
+      "speaker": "ollie",
+      "text": "I'm emailing the whole floor. With a photo.",
+      "audio": "voice/l5.wav",
+      "durationMs": 2511
+    },
+    {
+      "id": "l6",
+      "speaker": "mitch",
+      "text": "A photo of what? The empty box?",
+      "audio": "voice/l6.wav",
+      "durationMs": 2799
+    },
+    {
+      "id": "l7",
+      "speaker": "ollie",
+      "text": "Of the label! It's evidence.",
+      "audio": "voice/l7.wav",
+      "durationMs": 1814
+    },
+    {
+      "id": "l8",
+      "speaker": "mitch",
+      "text": "Mate, you're doing forensics on a lasagne.",
+      "audio": "voice/l8.wav",
+      "durationMs": 3101
+    },
+    {
+      "id": "l9",
+      "speaker": "ollie",
+      "text": "It's theft! Maya, back me up.",
+      "audio": "voice/l9.wav",
+      "durationMs": 2163
+    },
+    {
+      "id": "l10",
+      "speaker": "maya",
+      "text": "To be fair, it did say please.",
+      "audio": "voice/l10.wav",
+      "durationMs": 1995
+    }
+  ]
+}

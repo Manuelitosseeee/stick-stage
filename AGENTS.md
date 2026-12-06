@@ -12,23 +12,26 @@ Comedy-skit and science-short engine on Remotion. Open source (MIT); Tamtree use
 5. **Small, typed modules.** No file over ~300 lines.
 6. **Original characters only.** Match the genre, not someone's cast.
 
+## Output folders
+New test and work output never goes loose in `out/`. One flat folder per piece of work per day, date, kind and name in its name: `out/<YYYY-MM-DD>_<kind>_<name>/`, holding everything for it (mp4, `-debug`, `-f<a>-<b>` ranges, sheets, stills, covers, logs). `kind` is `short` (9:16), `long` (16:9 / explainer), `episode`, `lab` (labs, compositions, experiments) or anything else that fits (`3d`, …) via `--kind=`. `pnpm render`, `pnpm sheet`, `pnpm direct` and `scripts/short.ts` default to it (`scripts/lib/outPath.ts`). For a path you pick yourself (`pnpm still`, ffmpeg, a cover), get the folder from `npx tsx scripts/out.ts <name> [--kind=…]`. Finished deliverables keep their homes: `out/episodes/<show>/`, `out/posts/<id>/`. The old loose files in `out/` stay where they are.
+
 ## Commands
 - `pnpm bootstrap` / `pnpm diagnose` / `pnpm demo`: first run (Rhubarb + Chrome into place; what's missing; render `fine` without TTS). Not `pnpm setup`/`pnpm doctor`: those are pnpm built-ins
-- `pnpm try "<topic>"`: premise (yours, or `LOCAL_LLM_*`'s) → Kokoro voices → `out/<id>.mp4`
+- `pnpm try "<topic>"`: premise (yours, or `LOCAL_LLM_*`'s) → Kokoro voices → `out/<date>_<kind>_<id>/<id>.mp4`
 - `pnpm dev`: Remotion Studio
 - `pnpm test` / `pnpm typecheck` / `pnpm lint`: run all three before every commit
-- `pnpm still <Comp> out/x.png --frame=N`: single still (layout checks only)
-- `pnpm sheet <Comp> <from> <to> <step> [--cols=6] [--scale=0.25]`: contact sheet PNG in `out/`
+- `pnpm still <Comp> "$(npx tsx scripts/out.ts <Comp>)/x.png" --frame=N`: single still (layout checks only)
+- `pnpm sheet <Comp> <from> <to> <step> [--cols=6] [--scale=0.25]`: contact sheet PNG in the day's work folder
 - `pnpm story prompt|draft|assets|prop|promote`: story episodes (shape cast): writer prompt, reply → skit, missing-asset report, draw a prop, promote a prop (`docs/stories.md`)
-- `pnpm render <skitId> [out.mp4] [--debug] [--frames=a-b]`: prep → compile → `out/<skitId>.mp4` for `public/skits/<id>/skit.json`; a series episode (`format: "series"`) goes to `out/episodes/<show>/s01e01-<title>.mp4` (a `--frames` range still goes to `out/<skitId>.mp4`)
-- `pnpm render <Comp> out/x.mp4 [--frames=a-b]`: any other composition (labs) passes through to `remotion render`. **Motion is reviewed as video, not stills.**
+- `pnpm render <skitId> [out.mp4] [--debug] [--frames=a-b]`: prep → compile → `out/<date>_<kind>_<skitId>/<skitId>.mp4` for `public/skits/<id>/skit.json` (`--kind=` overrides); a full series episode (`format: "series"`) goes to `out/episodes/<show>/s01e01-<title>.mp4` (a `--frames` range goes to the work folder as `<id>-f<a>-<b>.mp4`)
+- `pnpm render <Comp> [out.mp4] [--frames=a-b]`: any other composition (labs) passes through to `remotion render`; no path → `out/<date>_lab_<comp>/<Comp>.mp4`. **Motion is reviewed as video, not stills.**
 - `pnpm compile <skitId>`: validate a skit, print diagnostics or the director's choices (beats, cuts and why, punch-ins, SFX), write `generated/timeline.json`
-- `pnpm sfx`: regenerate the synthesized SFX library (`public/sfx/`, `src/data/sfx.json`); `pnpm render SfxLab out/SfxLab.mp4` plays them all
-- `pnpm still SetLab out/SetLab.png [--props='{"kits":["park"],"tileWidth":200}']`: every set part × 3 palettes × 3 seeds
+- `pnpm sfx`: regenerate the synthesized SFX library (`public/sfx/`, `src/data/sfx.json`); `pnpm render SfxLab` plays them all
+- `pnpm still SetLab "$(npx tsx scripts/out.ts SetLab)/SetLab.png" [--props='{"kits":["park"],"tileWidth":200}']`: every set part × 3 palettes × 3 seeds
 - `pnpm voice:say <skitId>`: dev stand-in for the tamtree harness TTS; macOS `say` → `public/skits/<id>/voice/` + `voice.json`
 - `pnpm voice:tts <skitId>`: the same with Kokoro in-process (or `LOCAL_TTS_BASE_URL`); voice map in `scripts/lib/kokoro-voices.ts`
 - `pnpm approve <skitId> --by=<owner> [--check]`: science skits: list claims, then pin the owner's sign-off to the content hash; `pnpm render <skit> --post` and final service renders refuse an unapproved or changed skit
-- `pnpm viz:lab` then `pnpm render VizLab out/VizLab.mp4`: every figure kind with its cues (typesets the lab's equations first); `--props='{"wide":true}'` shows the explainer kinds at 16:9
+- `pnpm viz:lab` then `pnpm render VizLab`: every figure kind with its cues (typesets the lab's equations first); `--props='{"wide":true}'` shows the explainer kinds at 16:9
 - `pnpm map:data <ne_110m_admin_0_countries.geojson>`: re-bake the `map` figure's world (`src/data/maps/world-110m.json`)
 - `pnpm prep <skitId> [--require-rhubarb]`: voice.json → Rhubarb mouths + script-aligned word timings → `generated/voice.prepared.json` (hash-cached, no network). Rhubarb: `RHUBARB_PATH`, `tools/Rhubarb-Lip-Sync-*/rhubarb` (gitignored), or PATH
 

@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "lines": [
+    {
+      "id": "l1",
+      "speaker": "ollie",
+      "text": "SAP layoff rumours. Look busy.",
+      "audio": "voice/l1.wav",
+      "durationMs": 2627
+    },
+    {
+      "id": "l2",
+      "speaker": "maya",
+      "text": "Look busy.",
+      "audio": "voice/l2.wav",
+      "durationMs": 709
+    },
+    {
+      "id": "l3",
+      "speaker": "mitch",
+      "text": "Ten thousand? Mate, I've looked busy for years.",
+      "audio": "voice/l3.wav",
+      "durationMs": 3932
+    },
+    {
+      "id": "l4",
+      "speaker": "ollie",
+      "text": "The boss just walked past. I opened four spreadsheets.",
+      "audio": "voice/l4.wav",
+      "durationMs": 3634
+    },
+    {
+      "id": "l5",
+      "speaker": "mitch",
+      "text": "I've been typing the same email since nine.",
+      "audio": "voice/l5.wav",
+      "durationMs": 2602
+    },
+    {
+      "id": "l6",
+      "speaker": "ollie",
+      "text": "Should I update my LinkedIn? Is that too obvious?",
+      "audio": "voice/l6.wav",
+      "durationMs": 3146
+    },
+    {
+      "id": "l7",
+      "speaker": "mitch",
+      "text": "Too obvious? Maya's had \"open to work\" up for a year.",
+      "audio": "voice/l7.wav",
+      "durationMs": 4512
+    },
+    {
+      "id": "l8",
+      "speaker": "ollie",
+      "text": "Maya! The boss follows you!",
+      "audio": "voice/l8.wav",
+      "durationMs": 1814
+    },
+    {
+      "id": "l9",
+      "speaker": "maya",
+      "text": "I know. He endorsed me.",
+      "audio": "voice/l9.wav",
+      "durationMs": 1467
+    },
+    {
+      "id": "l10",
+      "speaker": "maya",
+      "text": "Funny. We only look this busy when we might not be here.",
+      "audio": "voice/l10.wav",
+      "durationMs": 3341
+    }
+  ]
+}

@@ -1,17 +1,12 @@
 /**
- * Where a finished render goes. A serialized episode (`format: "series"`) gets one folder per show,
+ * Where a render goes. A full serialized episode (`format: "series"`) gets one folder per show,
  * named so episodes sort in order: out/episodes/<show>/s01e01-<title>.mp4. Everything else, and any
- * partial (`--frames`) render, stays at out/<skitId>.mp4 so a test range never overwrites an episode.
+ * partial (`--frames`) render, goes to the day's work folder (`outPath.ts`):
+ * out/<YYYY-MM-DD>_<kind>_<skitId>/<skitId>[-debug][-f<a>-<b>].mp4, so a test range never overwrites an episode.
  */
 import fs from "node:fs";
 import path from "node:path";
-
-const slug = (s: string) =>
-  s
-    .toLowerCase()
-    .normalize("NFKD")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
+import { slug, workDir } from "./outPath";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -23,18 +18,18 @@ export const episodeFile = (doc: { format?: string; extensions?: Record<string, 
 };
 
 /** The default output path for `pnpm render <id>`. Creates the episode folder when needed. */
-export const defaultRenderOut = (root: string, id: string, o: { debug?: boolean; partial?: boolean } = {}): string => {
-  const flat = path.join(root, "out", `${id}${o.debug ? "-debug" : ""}.mp4`);
-  if (o.partial) return flat;
+export const defaultRenderOut = (root: string, id: string, o: { debug?: boolean; frames?: [number, number]; kind?: string; date?: string } = {}): string => {
+  const work = () => path.join(workDir(root, id, { kind: o.kind, date: o.date }), `${id}${o.debug ? "-debug" : ""}${o.frames ? `-f${o.frames[0]}-${o.frames[1]}` : ""}.mp4`);
+  if (o.frames || o.kind) return work();
   const skit = path.join(root, "public", "skits", id, "skit.json");
-  if (!fs.existsSync(skit)) return flat;
+  if (!fs.existsSync(skit)) return work();
   let ep: ReturnType<typeof episodeFile>;
   try {
     ep = episodeFile(JSON.parse(fs.readFileSync(skit, "utf8")));
   } catch {
-    return flat;
+    return work();
   }
-  if (!ep) return flat;
+  if (!ep) return work();
   const dir = path.join(root, "out", "episodes", ep.show);
   fs.mkdirSync(dir, { recursive: true });
   return path.join(dir, `${ep.file}${o.debug ? "-debug" : ""}.mp4`);

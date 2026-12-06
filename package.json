@@ -16,6 +16,7 @@
     "render": "tsx scripts/render.ts",
     "render:comp": "remotion render src/app/index.ts",
     "sheet": "tsx scripts/sheet.ts",
+    "out": "tsx scripts/out.ts",
     "voice:say": "tsx scripts/voice-say.ts",
     "voice:tts": "tsx scripts/voice-tts.ts",
     "voice:openrouter": "tsx scripts/voice-openrouter.ts",

@@ -57,7 +57,10 @@ export type BlackEvent = { from: number; to: number; fadeFrames: number };
 /** A scene-local score cue; `compileSkit` lifts them into `Program.score`. */
 export type SceneScoreCue = { frame: number; cue: string; fadeFrames: number; gain?: number; ducked?: number; path: string };
 /** A bed from `frame` (absent `src`: silence), crossfading in over `fadeFrames`. Program frames. */
-export type ScoreCue = { frame: number; src?: string; gain: number; ducked: number; fadeFrames: number };
+/** `duck`: per-bed smoothing in frames (attack, release, and gaps shorter than `bridge` stay ducked). */
+export type ScoreDuck = { attack: number; release: number; bridge: number };
+/** `loopFrames`: the bed's length, so the score layer loops it as back-to-back clips (no `<audio>` metadata wait while rendering). */
+export type ScoreCue = { frame: number; src?: string; gain: number; ducked: number; fadeFrames: number; duck?: ScoreDuck; loopFrames?: number };
 
 const blendLook = (a: LightLook, b: LightLook, u: number): LightLook => {
   const m = (x: number, y: number) => x + (y - x) * u;
@@ -155,7 +158,11 @@ export const cinemaEvents = (
       const cue = black === true ? { at: undefined, fadeMs: 0 } : black;
       const frame = anchorFrame(b, cue.at, `${where}.black.at`, fps, diags);
       // A black on the scene's last beat holds through the tail: the picture never comes back.
-      const to = b === lastBeat ? ctx.durationInFrames : end;
+      // Two blacks in a row hold through the gap between them (no flash of the scene).
+      const real = laid.filter((x) => !x.synthetic);
+      const after = real[real.indexOf(b) + 1];
+      const bridged = after?.beat.black && (after.beat.black === true || after.beat.black.at === undefined) ? Math.max(end, msToFrame(after.fromMs, fps)) : end;
+      const to = b === lastBeat ? ctx.durationInFrames : bridged;
       if (frame !== undefined && frame < to) out.blackouts.push({ from: frame, to, fadeFrames: msToFrame(cue.fadeMs, fps) });
     }
     if (score) {
@@ -185,8 +192,9 @@ export const programScore = (
   if (!cues.length) return undefined;
   const fade = msToFrame(800, fps);
   const out: ScoreCue[] = [];
-  if (beds.skit) out.push({ frame: 0, src: beds.skit.file, gain: beds.skit.gain, ducked: beds.skit.ducked, fadeFrames: fade });
-  beds.scenes.forEach((b, i) => b && scenes[i] && out.push({ frame: scenes[i]!.from, src: b.file, gain: b.gain, ducked: b.ducked, fadeFrames: fade }));
+  const loop = (b: { durationMs: number }) => ({ loopFrames: Math.max(1, msToFrame(b.durationMs, fps)) });
+  if (beds.skit) out.push({ frame: 0, src: beds.skit.file, gain: beds.skit.gain, ducked: beds.skit.ducked, fadeFrames: fade, ...loop(beds.skit) });
+  beds.scenes.forEach((b, i) => b && scenes[i] && out.push({ frame: scenes[i]!.from, src: b.file, gain: b.gain, ducked: b.ducked, fadeFrames: fade, ...loop(b) }));
   for (const c of cues) {
     if (c.cue === "stop") {
       out.push({ frame: c.frame, gain: 0, ducked: 0, fadeFrames: c.fadeFrames });
@@ -197,7 +205,8 @@ export const programScore = (
       diags.push({ level: "error", code: "unknown-music", path: c.path, message: `unknown music bed "${c.cue}"`, expected: [...(manifest?.beds.map((x) => x.id) ?? []), "stop"].join(", ") });
       continue;
     }
-    out.push({ frame: c.frame, src: bed.file, gain: c.gain ?? bed.gain, ducked: c.ducked ?? bed.ducked, fadeFrames: c.fadeFrames });
+    const duck = bed.duck ? { duck: { attack: msToFrame(bed.duck.attackMs, fps), release: msToFrame(bed.duck.releaseMs, fps), bridge: msToFrame(bed.duck.bridgeMs, fps) } } : {};
+    out.push({ frame: c.frame, src: bed.file, gain: c.gain ?? bed.gain, ducked: c.ducked ?? bed.ducked, fadeFrames: c.fadeFrames, ...duck, ...loop(bed) });
   }
   return out.sort((a, b) => a.frame - b.frame);
 };
@@ -210,6 +219,18 @@ export const scoreVolume = (cues: readonly ScoreCue[], i: number, f: number, spe
   const fout = !next ? 1 : next.fadeFrames > 0 ? 1 - clamp((f - next.frame) / next.fadeFrames, 0, 1) : f < next.frame ? 1 : 0;
   const level = c.gain + (c.ducked - c.gain) * speechDuck(f);
   return fin * fout * level;
+};
+
+/** Speech spans with gaps shorter than `bridge` frames filled in, so the score stays down between close lines. */
+export const bridgeSpans = (spans: readonly [number, number][], bridge: number): [number, number][] => {
+  const sorted = [...spans].sort((a, b) => a[0] - b[0]);
+  const out: [number, number][] = [];
+  for (const [s, e] of sorted) {
+    const last = out[out.length - 1];
+    if (last && s - last[1] <= bridge) last[1] = Math.max(last[1], e);
+    else out.push([s, e]);
+  }
+  return out;
 };
 
 /** Smooth duck amount (0–1) from speech spans: ramps in ~4 frames ahead, releases over ~10. */

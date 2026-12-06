@@ -2,9 +2,13 @@
  * Contact sheet: pnpm sheet <composition> <from> <to> <step> [--cols=6] [--scale=0.25] [--out=path] [--props=json]
  * Renders every `step`-th frame of a composition and tiles them into one PNG.
  * A skit id instead of a composition renders that skit (`pnpm sheet fine`), ≤ 48 tiles by default.
+ * Default output: the day's work folder, out/<YYYY-MM-DD>_<kind>_<id>/ (`--kind=` overrides; scripts/lib/outPath.ts).
  */
 import { renderSheet } from "./lib/sheet";
+import path from "node:path";
+import { workDir } from "./lib/outPath";
 import { isSkit } from "./lib/skit";
+import { ROOT } from "./lib/tools";
 
 const args = process.argv.slice(2);
 const flags = Object.fromEntries(
@@ -28,7 +32,8 @@ const out = await renderSheet({
   step: num(stepS) ?? (skit ? undefined : 2),
   cols: num(flags.cols),
   scale: num(flags.scale) ?? (skit ? 0.2 : undefined),
-  out: flags.out ?? (skit ? `out/${id}-sheet.png` : undefined),
+  out: flags.out ?? (skit ? path.join(workDir(ROOT, id, { kind: flags.kind }), `${id}-sheet${fromS ? `-${fromS}-${toS ?? "end"}` : ""}.png`) : undefined),
+  kind: flags.kind,
   title: skit ? `${id}` : undefined,
 });
 console.log(out);

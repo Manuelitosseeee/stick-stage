@@ -7,7 +7,7 @@
  *      `--premise=<file>` uses a premise you already have.
  *   2. Staging: premise.json → skit.json (kept if you edited skit.json since; --force restages).
  *   3. Voices: Kokoro on this computer (scripts/lib/tts.ts). Weights download once, ~90 MB.
- *   4. Render: out/<skitId>.mp4, with Rhubarb mouths when it runs, else estimated ones.
+ *   4. Render: out/<date>_<kind>_<skitId>/<skitId>.mp4, with Rhubarb mouths when it runs, else estimated ones.
  */
 import fs from "node:fs";
 import path from "node:path";

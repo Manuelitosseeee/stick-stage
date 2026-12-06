@@ -173,7 +173,7 @@
   "check": "5467eed9bc39b1a1"
  },
  "serieslab": {
-  "program": "5e3c469839d404a4",
+  "program": "a28a8d91e3515ddf",
   "warnings": "4f53cda18c2baa0c",
   "check": "e0ee8ffe9efefbd1"
  },
@@ -223,9 +223,9 @@
   "check": "85243ecbd14aae63"
  },
  "the-list-s01e01": {
-  "program": "ffff483c4e224287",
+  "program": "edb4d80cfa244712",
   "warnings": "4f53cda18c2baa0c",
-  "check": "6a2b8703ba9830c5"
+  "check": "9a34567e9ffcb171"
  },
  "thoughtlab": {
   "program": "21d870c54a341750",
@@ -347,13 +347,23 @@
   "warnings": "4f53cda18c2baa0c",
   "check": "08121ed076e823d8"
  },
+ "tlt-age-of-the-earth-cover": {
+  "program": "772ef65ff97b2aed",
+  "warnings": "4f53cda18c2baa0c",
+  "check": "09b310c3bd1ec56a"
+ },
+ "tlt-age-of-the-earth-long": {
+  "program": "6e83b2cf49120c8b",
+  "warnings": "496a5f9ec7f2bfb5",
+  "check": "0307dbf85093e504"
+ },
  "tlt-lengthening-day-cover": {
-  "program": "a96c0dff3cc5c547",
+  "program": "23f515dbb2653f84",
   "warnings": "4f53cda18c2baa0c",
   "check": "bf088c6a91183fa5"
  },
  "tlt-lengthening-day-long": {
-  "program": "52043db76672c28a",
+  "program": "e4b1cc88070cbc83",
   "warnings": "ae4d86b2889903b3",
   "check": "4379f7debd00c79c"
  },

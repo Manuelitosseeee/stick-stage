@@ -1,0 +1,198 @@
+{
+  "schemaVersion": 2,
+  "meta": {
+    "title": "\"I will continue to send you a recap email\" (Part 2)",
+    "description": "Every office has someone with a paper trail for everything. Which one are you? Tag your Maya.",
+    "hashtags": [
+      "relatable",
+      "stickfigure",
+      "officelife",
+      "email",
+      "friends"
+    ],
+    "series": {
+      "id": "crew",
+      "season": 1,
+      "episode": 16
+    }
+  },
+  "set": "crew-meeting-room",
+  "style": "snappy",
+  "coldOpen": "pov",
+  "cast": [
+    {
+      "id": "mitch",
+      "character": "crew-mitch",
+      "mark": "center",
+      "seated": true
+    },
+    {
+      "id": "ollie",
+      "character": "crew-ollie",
+      "mark": "left",
+      "seated": true,
+      "facing": "right"
+    },
+    {
+      "id": "maya",
+      "character": "crew-maya",
+      "mark": "right",
+      "seated": true,
+      "facing": "left"
+    }
+  ],
+  "overlay": {
+    "pov": "POV: your manager said stop the recap emails",
+    "subtitles": true
+  },
+  "scenes": [
+    {
+      "id": "the-story",
+      "beats": [
+        {
+          "id": "l1",
+          "speaker": "maya",
+          "line": "So I told Janet, \"I understand why management thinks that.\"",
+          "expression": "deadpan",
+          "shot": {
+            "framing": "wide"
+          }
+        },
+        {
+          "id": "l2",
+          "speaker": "ollie",
+          "line": "And then?",
+          "expression": "worried",
+          "shot": {
+            "framing": "medium",
+            "on": "ollie"
+          }
+        },
+        {
+          "id": "l3",
+          "speaker": "maya",
+          "line": "\"In the past, I've had managers who say one thing…\"",
+          "expression": "neutral",
+          "shot": {
+            "framing": "medium",
+            "on": "maya"
+          }
+        },
+        {
+          "id": "l4",
+          "speaker": "maya",
+          "line": "\"…then turn around and say another. Or say they didn't say something.\"",
+          "expression": "deadpan",
+          "shot": {
+            "framing": "wide"
+          }
+        },
+        {
+          "id": "l5",
+          "speaker": "mitch",
+          "line": "Oof. Been there.",
+          "expression": "confused",
+          "shot": {
+            "framing": "medium",
+            "on": "mitch"
+          }
+        },
+        {
+          "id": "l6",
+          "speaker": "maya",
+          "line": "\"This way, with a read receipt, there's no way for them to say…\"",
+          "expression": "neutral",
+          "shot": {
+            "framing": "medium",
+            "on": "maya"
+          }
+        },
+        {
+          "id": "l7",
+          "speaker": "maya",
+          "line": "\"…they didn't know how I understood what they were saying.\"",
+          "expression": "deadpan",
+          "shot": {
+            "framing": "medium",
+            "on": "maya"
+          }
+        },
+        {
+          "id": "l8",
+          "speaker": "ollie",
+          "line": "What did she say to that?",
+          "expression": "worried",
+          "shot": {
+            "framing": "wide"
+          }
+        },
+        {
+          "id": "l9",
+          "speaker": "maya",
+          "line": "Nothing. So I said, \"I will continue to send you a recap email.\"",
+          "expression": "deadpan",
+          "shot": {
+            "framing": "medium",
+            "on": "maya"
+          }
+        },
+        {
+          "id": "l10",
+          "speaker": "maya",
+          "line": "She goes, \"Okay. All righty. Thank you.\" I said, \"You're welcome.\"",
+          "expression": "neutral",
+          "shot": {
+            "framing": "wide"
+          }
+        },
+        {
+          "id": "l11",
+          "speaker": "mitch",
+          "line": "And that was it?",
+          "expression": "confused",
+          "shot": {
+            "framing": "medium",
+            "on": "mitch"
+          }
+        },
+        {
+          "id": "l12",
+          "speaker": "maya",
+          "line": "Then I got back to my desk. \"Hi Janet. Just recapping the conversation we just had.\"",
+          "expression": "neutral",
+          "shot": {
+            "framing": "medium",
+            "on": "maya"
+          }
+        },
+        {
+          "id": "l13",
+          "speaker": "maya",
+          "line": "\"CMA is basically me covering myself, in case of any misunderstandings.\"",
+          "expression": "deadpan",
+          "shot": {
+            "framing": "medium",
+            "on": "maya"
+          }
+        },
+        {
+          "id": "l14",
+          "speaker": "maya",
+          "line": "\"If you have any questions…\" Read receipt on. And send.",
+          "expression": "deadpan",
+          "shot": {
+            "framing": "close",
+            "on": "maya"
+          },
+          "pauseBeforeMs": 300,
+          "punchline": true
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "leadInMs": 200,
+    "gapMs": 120,
+    "tailMs": 1400
+  }
+}
