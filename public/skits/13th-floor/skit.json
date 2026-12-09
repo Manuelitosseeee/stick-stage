@@ -130,7 +130,7 @@
         {
           "id": "a2",
           "speaker": "milo",
-          "line": "Eppure l'ascensore si ferma al tredici.",
+          "line": "Eppure si ferma al tredici.",
           "expression": "confused",
           "role": "escalation",
           "actions": [
@@ -204,7 +204,7 @@
         {
           "id": "b1",
           "speaker": "milo",
-          "line": "Non c'è il tasto tredici. Si accende da solo.",
+          "line": "Non c'è il tasto. Si accende da solo.",
           "expression": "shocked",
           "role": "escalation",
           "punchline": true,
@@ -243,7 +243,7 @@
         {
           "id": "c1",
           "speaker": "milo",
-          "line": "Le porte si aprono sul mio corridoio. Una foto è nuova.",
+          "line": "Il mio corridoio. Una foto che non ho mai visto.",
           "expression": "worried",
           "role": "setup",
           "actions": [
@@ -283,7 +283,7 @@
         {
           "id": "d1",
           "speaker": "milo",
-          "line": "Nella foto ci sono io. Ma qualcuno è alle mie spalle.",
+          "line": "Nella foto ci sono io. E qualcuno dietro di me.",
           "expression": "shocked",
           "role": "escalation",
           "tag": "reveal",
@@ -327,7 +327,7 @@
         {
           "id": "e1",
           "speaker": "milo",
-          "line": "Mi volto: niente. Nello specchio, lui è davanti a me.",
+          "line": "Mi volto: niente. Nello specchio, lui è davanti.",
           "expression": "shocked",
           "role": "punchline",
           "punchline": true,
@@ -349,7 +349,11 @@
               },
               "volume": 0.45
             }
-          ]
+          ],
+          "shot": {
+            "framing": "medium",
+            "on": "milo"
+          }
         }
       ]
     },
@@ -405,7 +409,7 @@
         {
           "id": "f1",
           "speaker": "milo",
-          "line": "Le porte si chiudono. Piano quattordici. «Sei arrivato».",
+          "line": "Piano quattordici. «Sei arrivato».",
           "expression": "shocked",
           "role": "punchline",
           "punchline": true,
