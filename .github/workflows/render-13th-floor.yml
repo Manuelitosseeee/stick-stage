@@ -1,0 +1,62 @@
+name: Render 13th Floor short
+
+on:
+  push:
+    branches:
+      - story/13th-floor-first-render
+    paths:
+      - "public/skits/13th-floor/**"
+      - "src/data/sets/elevator-night.json"
+      - "src/data/sets/corridor-night.json"
+      - "src/data/index.ts"
+      - ".github/workflows/render-13th-floor.yml"
+      - ".github/scripts/voice-italian.py"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.17.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install system tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg libnss3 libgbm1 libxkbcommon0 libxcomposite1 libxdamage1 libxrandr2 libpango-1.0-0 libcairo2
+          python -m pip install --upgrade pip
+          python -m pip install edge-tts
+      - name: Install StickStage
+        run: pnpm install --frozen-lockfile
+      - name: Download Remotion Chrome and Rhubarb
+        run: pnpm bootstrap
+      - name: Generate Italian voices
+        run: python .github/scripts/voice-italian.py
+      - name: Validate story and timing
+        run: pnpm check 13th-floor
+      - name: Render MP4
+        run: pnpm render 13th-floor
+      - name: Upload MP4, subtitles and render report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: 13th-floor-render
+          path: |
+            out/**/13th-floor.mp4
+            out/**/13th-floor*.png
+            public/skits/13th-floor/voice.json
+            public/skits/13th-floor/generated/**
+          if-no-files-found: warn
+          retention-days: 7
