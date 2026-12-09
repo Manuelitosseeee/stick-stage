@@ -1,0 +1,565 @@
+{
+  "$schema": "../../../schemas/skit.schema.json",
+  "schemaVersion": 2,
+  "meta": {
+    "title": "Il tredicesimo piano",
+    "aspect": "9:16",
+    "language": "it-IT",
+    "description": "Un ragazzo entra in ascensore. Il display mostra un piano che non esiste. La fotografia nel corridoio rivela che qualcuno era già con lui.",
+    "hashtags": [
+      "stickman",
+      "horror",
+      "mistero",
+      "shorts",
+      "13piano"
+    ]
+  },
+  "format": "skit",
+  "style": "story",
+  "finish": "night",
+  "lettering": "modern",
+  "overlay": {
+    "subtitles": true,
+    "hook": "IL TREDICESIMO PIANO NON ESISTE"
+  },
+  "timing": {
+    "leadInMs": 120,
+    "gapMs": 120,
+    "tailMs": 700
+  },
+  "characters": [
+    {
+      "schemaVersion": 1,
+      "id": "ombra",
+      "displayName": "Ombra",
+      "aspect": "9:16",
+      "proportions": {
+        "height": 1.02,
+        "headRadius": 0.17,
+        "neck": 0.02,
+        "torso": 0.28,
+        "upperArm": 0.15,
+        "forearm": 0.14,
+        "thigh": 0.17,
+        "shin": 0.17
+      },
+      "style": {
+        "build": "stick",
+        "stroke": "#02050A",
+        "strokeWidth": 19,
+        "headFill": "#02050A",
+        "torso": {
+          "style": "line"
+        }
+      },
+      "face": {
+        "eyes": "dot",
+        "brows": false,
+        "mouthSet": "default",
+        "offsetX": 0.14,
+        "eyeSpacing": 0.46,
+        "eyeY": 0,
+        "mouthY": 0.46
+      }
+    }
+  ],
+  "cast": [
+    {
+      "id": "milo",
+      "character": "milo",
+      "mark": "center",
+      "expression": "worried"
+    },
+    {
+      "id": "ombra",
+      "character": "ombra",
+      "mark": "right",
+      "expression": "deadpan"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "ascensore",
+      "set": "elevator-night",
+      "chapter": "00:13",
+      "music": "mystery",
+      "light": "tense",
+      "cast": [
+        {
+          "id": "milo",
+          "mark": "center",
+          "pose": "idle",
+          "expression": "worried"
+        }
+      ],
+      "figures": [
+        {
+          "id": "display12",
+          "kind": "phrase",
+          "at": {
+            "x": 0.52,
+            "y": 0.13,
+            "w": 0.25,
+            "h": 0.08
+          },
+          "layer": "front",
+          "hidden": false,
+          "reveal": "fade",
+          "params": {
+            "lines": [
+              {
+                "text": "12",
+                "color": "paper"
+              }
+            ],
+            "align": "middle",
+            "size": 0.8
+          }
+        }
+      ],
+      "beats": [
+        {
+          "id": "a1",
+          "speaker": "milo",
+          "line": "Il palazzo ha dodici piani. Il tredicesimo non esiste.",
+          "expression": "worried",
+          "role": "setup",
+          "tag": "hook",
+          "pauseBeforeMs": 100
+        },
+        {
+          "id": "a2",
+          "speaker": "milo",
+          "line": "Eppure stanotte l'ascensore si è fermato al tredici.",
+          "expression": "confused",
+          "role": "escalation",
+          "actions": [
+            {
+              "who": "milo",
+              "do": "look",
+              "to": {
+                "x": 0.52,
+                "y": 0.13
+              },
+              "at": {
+                "word": "tredici"
+              }
+            }
+          ],
+          "sfx": [
+            {
+              "id": "ding",
+              "at": {
+                "word": "tredici"
+              },
+              "volume": 0.45
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pannello",
+      "set": "elevator-night",
+      "transition": {
+        "type": "whip",
+        "durationMs": 350
+      },
+      "chapter": "IL PULSANTE",
+      "light": "tense",
+      "cast": [
+        {
+          "id": "milo",
+          "mark": "center",
+          "pose": "recoil",
+          "expression": "shocked"
+        }
+      ],
+      "figures": [
+        {
+          "id": "display13",
+          "kind": "phrase",
+          "at": {
+            "x": 0.52,
+            "y": 0.13,
+            "w": 0.25,
+            "h": 0.08
+          },
+          "layer": "front",
+          "hidden": false,
+          "reveal": "pop",
+          "params": {
+            "lines": [
+              {
+                "text": "13",
+                "color": "sodium"
+              }
+            ],
+            "align": "middle",
+            "size": 0.8
+          }
+        }
+      ],
+      "beats": [
+        {
+          "id": "b1",
+          "speaker": "milo",
+          "line": "I pulsanti arrivano solo al dodici. Non ho premuto niente.",
+          "expression": "confused",
+          "role": "escalation"
+        },
+        {
+          "id": "b2",
+          "speaker": "milo",
+          "line": "Ma il tredici si è acceso da solo.",
+          "expression": "shocked",
+          "role": "escalation",
+          "punchline": true,
+          "holdAfterMs": 350,
+          "sfx": [
+            {
+              "id": "boom",
+              "at": {
+                "word": "solo"
+              },
+              "volume": 0.35
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "corridoio",
+      "set": "corridor-night",
+      "transition": {
+        "type": "slide",
+        "durationMs": 500
+      },
+      "chapter": "OLTRE LE PORTE",
+      "music": "mystery",
+      "light": "lowkey",
+      "cast": [
+        {
+          "id": "milo",
+          "mark": "left",
+          "pose": "lean-in",
+          "expression": "worried"
+        }
+      ],
+      "figures": [
+        {
+          "id": "photo",
+          "kind": "phrase",
+          "at": {
+            "x": 0.53,
+            "y": 0.23,
+            "w": 0.42,
+            "h": 0.15
+          },
+          "layer": "front",
+          "hidden": false,
+          "reveal": "fade",
+          "params": {
+            "lines": [
+              {
+                "text": "FOTOGRAFIA",
+                "color": "paper"
+              },
+              {
+                "text": "TU. QUI. ORA.",
+                "color": "sodium"
+              }
+            ],
+            "align": "middle",
+            "size": 0.48
+          }
+        }
+      ],
+      "beats": [
+        {
+          "id": "c1",
+          "speaker": "milo",
+          "line": "Le porte si sono aperte su un corridoio identico al mio.",
+          "expression": "worried",
+          "role": "setup"
+        },
+        {
+          "id": "c2",
+          "speaker": "milo",
+          "line": "Stesse porte. Stessa luce. E una fotografia che non avevo mai visto.",
+          "expression": "confused",
+          "role": "escalation",
+          "actions": [
+            {
+              "who": "milo",
+              "do": "look",
+              "to": {
+                "x": 0.53,
+                "y": 0.23
+              },
+              "at": {
+                "word": "fotografia"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fotografia",
+      "set": "corridor-night",
+      "transition": {
+        "type": "fade",
+        "durationMs": 420
+      },
+      "chapter": "LA FOTO",
+      "light": "glow",
+      "cast": [
+        {
+          "id": "milo",
+          "mark": "left",
+          "pose": "recoil",
+          "expression": "shocked"
+        }
+      ],
+      "figures": [
+        {
+          "id": "photo-reveal",
+          "kind": "phrase",
+          "at": {
+            "x": 0.52,
+            "y": 0.24,
+            "w": 0.5,
+            "h": 0.18
+          },
+          "layer": "front",
+          "hidden": false,
+          "reveal": "fade",
+          "params": {
+            "lines": [
+              {
+                "text": "SEI TU",
+                "color": "paper"
+              },
+              {
+                "text": "MA NON SEI SOLO",
+                "color": "sodium"
+              }
+            ],
+            "align": "middle",
+            "size": 0.55
+          }
+        },
+        {
+          "id": "shadow",
+          "kind": "phrase",
+          "at": {
+            "x": 0.75,
+            "y": 0.31,
+            "w": 0.12,
+            "h": 0.08
+          },
+          "layer": "front",
+          "hidden": false,
+          "reveal": "pop",
+          "params": {
+            "lines": [
+              {
+                "text": "●",
+                "color": "sodium"
+              }
+            ],
+            "align": "middle",
+            "size": 0.7
+          }
+        }
+      ],
+      "beats": [
+        {
+          "id": "d1",
+          "speaker": "milo",
+          "line": "Nella foto c'ero io. Dentro l'ascensore. Ma alle mie spalle c'era una figura.",
+          "expression": "shocked",
+          "role": "reveal",
+          "tag": "reveal",
+          "pauseBeforeMs": 250,
+          "sfx": [
+            {
+              "id": "thud",
+              "at": {
+                "word": "figura"
+              },
+              "volume": 0.55
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "speaker": "milo",
+          "line": "Mi sono girato. Non c'era nessuno.",
+          "expression": "worried",
+          "role": "escalation",
+          "holdAfterMs": 300
+        }
+      ]
+    },
+    {
+      "id": "specchio",
+      "set": "corridor-night",
+      "transition": {
+        "type": "whip",
+        "durationMs": 300
+      },
+      "chapter": "NON È ALLE SPALLE",
+      "light": "tense",
+      "cast": [
+        {
+          "id": "milo",
+          "mark": "left",
+          "pose": "recoil",
+          "expression": "shocked"
+        },
+        {
+          "id": "ombra",
+          "mark": "right",
+          "pose": "idle",
+          "expression": "deadpan"
+        }
+      ],
+      "figures": [
+        {
+          "id": "mirror",
+          "kind": "phrase",
+          "at": {
+            "x": 0.76,
+            "y": 0.2,
+            "w": 0.32,
+            "h": 0.12
+          },
+          "layer": "front",
+          "hidden": false,
+          "reveal": "fade",
+          "params": {
+            "lines": [
+              {
+                "text": "SPECCHIO",
+                "color": "paper"
+              }
+            ],
+            "align": "middle",
+            "size": 0.5
+          }
+        }
+      ],
+      "beats": [
+        {
+          "id": "e1",
+          "speaker": "milo",
+          "line": "Poi ho guardato lo specchio.",
+          "expression": "worried",
+          "role": "escalation",
+          "actions": [
+            {
+              "who": "milo",
+              "do": "turn",
+              "at": {
+                "word": "specchio"
+              }
+            }
+          ]
+        },
+        {
+          "id": "e2",
+          "speaker": "milo",
+          "line": "La figura era lì. Non dietro di me. Davanti a me.",
+          "expression": "shocked",
+          "role": "reveal",
+          "punchline": true,
+          "holdAfterMs": 450,
+          "sfx": [
+            {
+              "id": "boom",
+              "at": {
+                "word": "davanti"
+              },
+              "volume": 0.45
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "finale",
+      "set": "elevator-night",
+      "transition": {
+        "type": "clock-wipe",
+        "durationMs": 500
+      },
+      "chapter": "PIANO 14",
+      "light": "glow",
+      "cast": [
+        {
+          "id": "milo",
+          "mark": "center",
+          "pose": "recoil",
+          "expression": "shocked"
+        }
+      ],
+      "figures": [
+        {
+          "id": "display14",
+          "kind": "phrase",
+          "at": {
+            "x": 0.52,
+            "y": 0.13,
+            "w": 0.25,
+            "h": 0.08
+          },
+          "layer": "front",
+          "hidden": false,
+          "reveal": "pop",
+          "params": {
+            "lines": [
+              {
+                "text": "14",
+                "color": "sodium"
+              }
+            ],
+            "align": "middle",
+            "size": 0.8
+          }
+        }
+      ],
+      "beats": [
+        {
+          "id": "f1",
+          "speaker": "milo",
+          "line": "Le porte si sono chiuse. Il display segnava quattordici.",
+          "expression": "shocked",
+          "role": "escalation",
+          "pauseBeforeMs": 200
+        },
+        {
+          "id": "f2",
+          "speaker": "milo",
+          "line": "E una voce ha sussurrato: finalmente sei arrivato.",
+          "expression": "shocked",
+          "role": "punchline",
+          "tag": "reveal",
+          "punchline": true,
+          "delivery": "whispered",
+          "holdAfterMs": 900,
+          "sfx": [
+            {
+              "id": "crickets",
+              "at": {
+                "word": "arrivato"
+              },
+              "volume": 0.35
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
