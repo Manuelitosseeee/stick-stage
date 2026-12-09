@@ -26,7 +26,7 @@ async def main():
     for line in lines:
         mp3 = voice_dir / (line["id"] + ".mp3")
         wav = voice_dir / (line["id"] + ".wav")
-        await edge_tts.Communicate(line.get("spoken", line["text"]), "it-IT-DiegoNeural").save(str(mp3))
+        await edge_tts.Communicate(line.get("spoken", line["text"]), "it-IT-DiegoNeural", rate="+12%").save(str(mp3))
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(mp3), "-ac", "1", "-ar", "24000", str(wav)], check=True)
         with wave.open(str(wav), "rb") as f:
             duration_ms = round(f.getnframes() * 1000 / f.getframerate())
