@@ -22,6 +22,7 @@ import { CrewTrainNearSeats, CrewTrainSeat, CrewTrainStrap, CrewTrainTable } fro
 import { CrewMeetingRoom, CrewMeetingTable, CrewOfficeChair, CrewOfficeChairFront, CrewOfficeNear, CrewWhiteboard } from "./crewOffice";
 import { CrewBackyard, CrewBbqGrill, CrewBbqNear, CrewCampChair, CrewEsky } from "./crewBbq";
 import { Blueprint, DraftingTable, FumeHood, GridFloor, LabBench, Nebula, Planet, Starfield, VoidBackdrop, WallChart } from "./science";
+import { ElevatorInterior, HorrorCorridor } from "./horror";
 
 export const KITS = ["plain", "interior", "office", "park", "street", "beach", "abstract", "space", "lab", "story", "night", "crew"] as const;
 export type Kit = (typeof KITS)[number];
@@ -36,7 +37,7 @@ export type PartInfo = {
   foreground?: boolean;
 };
 
-export const PART_INFO: Record<string, PartInfo> = {
+export const PART_INFO: Record<string, PartInfo> = {\n  "elevator-interior": { draw: ElevatorInterior, kits: ["interior"], backdrop: true },\n  "horror-corridor": { draw: HorrorCorridor, kits: ["interior"], backdrop: true },
   "plain-wall": { draw: PlainWall, kits: ["plain"], backdrop: true },
   wall: { draw: Wall, kits: ["interior", "office"], backdrop: true },
   floor: { draw: Floor, kits: ["interior", "office", "plain"], backdrop: true },
