@@ -37,7 +37,9 @@ export type PartInfo = {
   foreground?: boolean;
 };
 
-export const PART_INFO: Record<string, PartInfo> = {\n  "elevator-interior": { draw: ElevatorInterior, kits: ["interior"], backdrop: true },\n  "horror-corridor": { draw: HorrorCorridor, kits: ["interior"], backdrop: true },
+export const PART_INFO: Record<string, PartInfo> = {
+  "elevator-interior": { draw: ElevatorInterior, kits: ["interior"], backdrop: true },
+  "horror-corridor": { draw: HorrorCorridor, kits: ["interior"], backdrop: true },
   "plain-wall": { draw: PlainWall, kits: ["plain"], backdrop: true },
   wall: { draw: Wall, kits: ["interior", "office"], backdrop: true },
   floor: { draw: Floor, kits: ["interior", "office", "plain"], backdrop: true },
