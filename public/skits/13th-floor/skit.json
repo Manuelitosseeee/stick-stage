@@ -125,12 +125,12 @@
           "expression": "worried",
           "role": "setup",
           "tag": "hook",
-          "pauseBeforeMs": 100
+          "pauseBeforeMs": 80
         },
         {
           "id": "a2",
           "speaker": "milo",
-          "line": "Eppure stanotte l'ascensore si è fermato al tredici.",
+          "line": "Eppure l'ascensore si è fermato al tredici.",
           "expression": "confused",
           "role": "escalation",
           "actions": [
@@ -204,18 +204,11 @@
         {
           "id": "b1",
           "speaker": "milo",
-          "line": "I pulsanti arrivano solo al dodici. Non ho premuto niente.",
-          "expression": "confused",
-          "role": "escalation"
-        },
-        {
-          "id": "b2",
-          "speaker": "milo",
-          "line": "Ma il tredici si è acceso da solo.",
+          "line": "Non c'è il tasto tredici. Si è acceso da solo.",
           "expression": "shocked",
           "role": "escalation",
           "punchline": true,
-          "holdAfterMs": 350,
+          "holdAfterMs": 300,
           "sfx": [
             {
               "id": "boom",
@@ -279,16 +272,9 @@
         {
           "id": "c1",
           "speaker": "milo",
-          "line": "Le porte si sono aperte su un corridoio identico al mio.",
+          "line": "Oltre le porte, il mio corridoio. Ma c'era una foto nuova.",
           "expression": "worried",
-          "role": "setup"
-        },
-        {
-          "id": "c2",
-          "speaker": "milo",
-          "line": "Stesse porte. Stessa luce. E una fotografia che non avevo mai visto.",
-          "expression": "confused",
-          "role": "escalation",
+          "role": "setup",
           "actions": [
             {
               "who": "milo",
@@ -298,7 +284,7 @@
                 "y": 0.23
               },
               "at": {
-                "word": "fotografia"
+                "word": "foto"
               }
             }
           ]
@@ -378,28 +364,20 @@
         {
           "id": "d1",
           "speaker": "milo",
-          "line": "Nella foto c'ero io. Dentro l'ascensore. Ma alle mie spalle c'era una figura.",
+          "line": "Nella foto c'ero io. E qualcuno dietro di me.",
           "expression": "shocked",
-          "role": "reveal",
+          "role": "escalation",
           "tag": "reveal",
-          "pauseBeforeMs": 250,
+          "pauseBeforeMs": 180,
           "sfx": [
             {
               "id": "thud",
               "at": {
-                "word": "figura"
+                "word": "qualcuno"
               },
-              "volume": 0.55
+              "volume": 0.5
             }
           ]
-        },
-        {
-          "id": "d2",
-          "speaker": "milo",
-          "line": "Mi sono girato. Non c'era nessuno.",
-          "expression": "worried",
-          "role": "escalation",
-          "holdAfterMs": 300
         }
       ]
     },
@@ -455,7 +433,7 @@
         {
           "id": "e1",
           "speaker": "milo",
-          "line": "Poi ho guardato lo specchio.",
+          "line": "Mi sono girato: niente. Nello specchio, invece...",
           "expression": "worried",
           "role": "escalation",
           "actions": [
@@ -466,14 +444,15 @@
                 "word": "specchio"
               }
             }
-          ]
+          ],
+          "holdAfterMs": 300
         },
         {
           "id": "e2",
           "speaker": "milo",
-          "line": "La figura era lì. Non dietro di me. Davanti a me.",
+          "line": "Era davanti a me.",
           "expression": "shocked",
-          "role": "reveal",
+          "role": "punchline",
           "punchline": true,
           "holdAfterMs": 450,
           "sfx": [
@@ -534,18 +513,9 @@
         {
           "id": "f1",
           "speaker": "milo",
-          "line": "Le porte si sono chiuse. Il display segnava quattordici.",
-          "expression": "shocked",
-          "role": "escalation",
-          "pauseBeforeMs": 200
-        },
-        {
-          "id": "f2",
-          "speaker": "milo",
-          "line": "E una voce ha sussurrato: finalmente sei arrivato.",
+          "line": "Le porte si chiusero. Quattordici. «Finalmente sei arrivato».",
           "expression": "shocked",
           "role": "punchline",
-          "tag": "reveal",
           "punchline": true,
           "delivery": "whispered",
           "holdAfterMs": 900,
