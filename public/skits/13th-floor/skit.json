@@ -69,6 +69,12 @@
       "character": "milo",
       "mark": "center",
       "expression": "worried"
+    },
+    {
+      "id": "ombra",
+      "character": "ombra",
+      "mark": "right",
+      "expression": "deadpan"
     }
   ],
   "scenes": [
@@ -410,7 +416,7 @@
         {
           "id": "milo",
           "mark": "left",
-          "pose": "turn",
+          "pose": "recoil",
           "expression": "shocked"
         },
         {
