@@ -97,10 +97,10 @@
           "id": "display12",
           "kind": "phrase",
           "at": {
-            "x": 0.52,
-            "y": 0.13,
-            "w": 0.25,
-            "h": 0.08
+            "x": 0.5,
+            "y": 0.105,
+            "w": 0.2,
+            "h": 0.055
           },
           "layer": "front",
           "hidden": false,
@@ -109,11 +109,11 @@
             "lines": [
               {
                 "text": "12",
-                "color": "paper"
+                "color": "sodium"
               }
             ],
             "align": "middle",
-            "size": 0.8
+            "size": 0.7
           }
         }
       ],
@@ -121,7 +121,7 @@
         {
           "id": "a1",
           "speaker": "milo",
-          "line": "Il palazzo ha dodici piani. Il tredicesimo non esiste.",
+          "line": "Dodici piani. Il tredicesimo non esiste.",
           "expression": "worried",
           "role": "setup",
           "tag": "hook",
@@ -130,7 +130,7 @@
         {
           "id": "a2",
           "speaker": "milo",
-          "line": "Eppure l'ascensore si è fermato al tredici.",
+          "line": "Eppure l'ascensore si ferma al tredici.",
           "expression": "confused",
           "role": "escalation",
           "actions": [
@@ -138,8 +138,8 @@
               "who": "milo",
               "do": "look",
               "to": {
-                "x": 0.52,
-                "y": 0.13
+                "x": 0.5,
+                "y": 0.105
               },
               "at": {
                 "word": "tredici"
@@ -163,7 +163,7 @@
       "set": "elevator-night",
       "transition": {
         "type": "whip",
-        "durationMs": 350
+        "durationMs": 300
       },
       "chapter": "IL PULSANTE",
       "light": "tense",
@@ -180,10 +180,10 @@
           "id": "display13",
           "kind": "phrase",
           "at": {
-            "x": 0.52,
-            "y": 0.13,
-            "w": 0.25,
-            "h": 0.08
+            "x": 0.5,
+            "y": 0.105,
+            "w": 0.2,
+            "h": 0.055
           },
           "layer": "front",
           "hidden": false,
@@ -196,7 +196,7 @@
               }
             ],
             "align": "middle",
-            "size": 0.8
+            "size": 0.7
           }
         }
       ],
@@ -204,11 +204,11 @@
         {
           "id": "b1",
           "speaker": "milo",
-          "line": "Non c'è il tasto tredici. Si è acceso da solo.",
+          "line": "Non c'è il tasto tredici. Si accende da solo.",
           "expression": "shocked",
           "role": "escalation",
           "punchline": true,
-          "holdAfterMs": 300,
+          "holdAfterMs": 250,
           "sfx": [
             {
               "id": "boom",
@@ -226,7 +226,7 @@
       "set": "corridor-night",
       "transition": {
         "type": "slide",
-        "durationMs": 500
+        "durationMs": 420
       },
       "chapter": "OLTRE LE PORTE",
       "music": "mystery",
@@ -239,40 +239,11 @@
           "expression": "worried"
         }
       ],
-      "figures": [
-        {
-          "id": "photo",
-          "kind": "phrase",
-          "at": {
-            "x": 0.53,
-            "y": 0.23,
-            "w": 0.42,
-            "h": 0.15
-          },
-          "layer": "front",
-          "hidden": false,
-          "reveal": "fade",
-          "params": {
-            "lines": [
-              {
-                "text": "FOTOGRAFIA",
-                "color": "paper"
-              },
-              {
-                "text": "TU. QUI. ORA.",
-                "color": "sodium"
-              }
-            ],
-            "align": "middle",
-            "size": 0.48
-          }
-        }
-      ],
       "beats": [
         {
           "id": "c1",
           "speaker": "milo",
-          "line": "Oltre le porte, il mio corridoio. Ma c'era una foto nuova.",
+          "line": "Le porte si aprono sul mio corridoio. Una foto è nuova.",
           "expression": "worried",
           "role": "setup",
           "actions": [
@@ -280,8 +251,8 @@
               "who": "milo",
               "do": "look",
               "to": {
-                "x": 0.53,
-                "y": 0.23
+                "x": 0.68,
+                "y": 0.28
               },
               "at": {
                 "word": "foto"
@@ -296,7 +267,7 @@
       "set": "corridor-night",
       "transition": {
         "type": "fade",
-        "durationMs": 420
+        "durationMs": 380
       },
       "chapter": "LA FOTO",
       "light": "glow",
@@ -308,63 +279,11 @@
           "expression": "shocked"
         }
       ],
-      "figures": [
-        {
-          "id": "photo-reveal",
-          "kind": "phrase",
-          "at": {
-            "x": 0.52,
-            "y": 0.24,
-            "w": 0.5,
-            "h": 0.18
-          },
-          "layer": "front",
-          "hidden": false,
-          "reveal": "fade",
-          "params": {
-            "lines": [
-              {
-                "text": "SEI TU",
-                "color": "paper"
-              },
-              {
-                "text": "MA NON SEI SOLO",
-                "color": "sodium"
-              }
-            ],
-            "align": "middle",
-            "size": 0.55
-          }
-        },
-        {
-          "id": "shadow",
-          "kind": "phrase",
-          "at": {
-            "x": 0.75,
-            "y": 0.31,
-            "w": 0.12,
-            "h": 0.08
-          },
-          "layer": "front",
-          "hidden": false,
-          "reveal": "pop",
-          "params": {
-            "lines": [
-              {
-                "text": "●",
-                "color": "sodium"
-              }
-            ],
-            "align": "middle",
-            "size": 0.7
-          }
-        }
-      ],
       "beats": [
         {
           "id": "d1",
           "speaker": "milo",
-          "line": "Nella foto c'ero io. E qualcuno dietro di me.",
+          "line": "Nella foto ci sono io. Ma qualcuno è alle mie spalle.",
           "expression": "shocked",
           "role": "escalation",
           "tag": "reveal",
@@ -386,9 +305,9 @@
       "set": "corridor-night",
       "transition": {
         "type": "whip",
-        "durationMs": 300
+        "durationMs": 280
       },
-      "chapter": "NON È ALLE SPALLE",
+      "chapter": "DAVANTI A ME",
       "light": "tense",
       "cast": [
         {
@@ -404,38 +323,14 @@
           "expression": "deadpan"
         }
       ],
-      "figures": [
-        {
-          "id": "mirror",
-          "kind": "phrase",
-          "at": {
-            "x": 0.76,
-            "y": 0.2,
-            "w": 0.32,
-            "h": 0.12
-          },
-          "layer": "front",
-          "hidden": false,
-          "reveal": "fade",
-          "params": {
-            "lines": [
-              {
-                "text": "SPECCHIO",
-                "color": "paper"
-              }
-            ],
-            "align": "middle",
-            "size": 0.5
-          }
-        }
-      ],
       "beats": [
         {
           "id": "e1",
           "speaker": "milo",
-          "line": "Mi sono girato: niente. Nello specchio, invece...",
-          "expression": "worried",
-          "role": "escalation",
+          "line": "Mi volto: niente. Nello specchio, lui è davanti a me.",
+          "expression": "shocked",
+          "role": "punchline",
+          "punchline": true,
           "actions": [
             {
               "who": "milo",
@@ -445,16 +340,7 @@
               }
             }
           ],
-          "holdAfterMs": 300
-        },
-        {
-          "id": "e2",
-          "speaker": "milo",
-          "line": "Era davanti a me.",
-          "expression": "shocked",
-          "role": "punchline",
-          "punchline": true,
-          "holdAfterMs": 450,
+          "holdAfterMs": 500,
           "sfx": [
             {
               "id": "boom",
@@ -472,7 +358,7 @@
       "set": "elevator-night",
       "transition": {
         "type": "clock-wipe",
-        "durationMs": 500
+        "durationMs": 420
       },
       "chapter": "PIANO 14",
       "light": "glow",
@@ -482,6 +368,12 @@
           "mark": "center",
           "pose": "recoil",
           "expression": "shocked"
+        },
+        {
+          "id": "ombra",
+          "mark": "right",
+          "pose": "idle",
+          "expression": "deadpan"
         }
       ],
       "figures": [
@@ -489,10 +381,10 @@
           "id": "display14",
           "kind": "phrase",
           "at": {
-            "x": 0.52,
-            "y": 0.13,
-            "w": 0.25,
-            "h": 0.08
+            "x": 0.5,
+            "y": 0.105,
+            "w": 0.2,
+            "h": 0.055
           },
           "layer": "front",
           "hidden": false,
@@ -505,7 +397,7 @@
               }
             ],
             "align": "middle",
-            "size": 0.8
+            "size": 0.7
           }
         }
       ],
@@ -513,12 +405,12 @@
         {
           "id": "f1",
           "speaker": "milo",
-          "line": "Le porte si chiusero. Quattordici. «Finalmente sei arrivato».",
+          "line": "Le porte si chiudono. Piano quattordici. «Sei arrivato».",
           "expression": "shocked",
           "role": "punchline",
           "punchline": true,
           "delivery": "whispered",
-          "holdAfterMs": 900,
+          "holdAfterMs": 1000,
           "sfx": [
             {
               "id": "crickets",
