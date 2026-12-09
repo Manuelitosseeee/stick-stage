@@ -1,7 +1,6 @@
 import React from "react";
 import { darken, lighten, mix } from "../../lib/color";
 import type { PartComponent } from "./types";
-import { SET_LINE } from "./types";
 
 /** A purpose-built lift interior: steel doors, a digital floor display, a button rail and a cold ceiling light. */
 export const ElevatorInterior: PartComponent = ({ palette: p, W, H, groundY, frame = 0 }) => {
