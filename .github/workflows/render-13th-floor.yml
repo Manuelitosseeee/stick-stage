@@ -9,6 +9,8 @@ on:
       - "src/data/sets/elevator-night.json"
       - "src/data/sets/corridor-night.json"
       - "src/data/index.ts"
+      - "src/engine/set/parts/horror.tsx"
+      - "src/engine/set/parts/registry.ts"
       - ".github/workflows/render-13th-floor.yml"
       - ".github/scripts/voice-italian.py"
   workflow_dispatch:
