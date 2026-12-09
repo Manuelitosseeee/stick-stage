@@ -3,7 +3,7 @@
   "id": "elevator-night",
   "kit": "interior",
   "palette": "night-shift",
-  "description": "An old apartment elevator at night: dark blue-green walls, metal doors, a narrow control-panel window and a hard overhead light. For the 13th-floor horror short.",
+  "description": "A purpose-built steel elevator interior at night, with sliding metal doors, a lit floor display and a vertical control panel.",
   "tags": [
     "horror",
     "elevator",
@@ -15,33 +15,10 @@
   "figureHeightPx": 700,
   "layers": [
     {
-      "part": "wall",
-      "pattern": "none"
-    },
-    {
-      "part": "door",
-      "x": 0.52,
-      "size": 1.55
-    },
-    {
-      "part": "window",
-      "x": 0.12,
-      "y": 0.25,
-      "size": 0.55,
-      "variant": "blinds"
-    },
-    {
-      "part": "clock",
-      "x": 0.88,
-      "y": 0.16,
-      "size": 0.42
+      "part": "elevator-interior"
     }
   ],
-  "foreground": [
-    {
-      "part": "floor"
-    }
-  ],
+  "foreground": [],
   "marks": {
     "left": 0.25,
     "center": 0.5,
