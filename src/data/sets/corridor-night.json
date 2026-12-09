@@ -3,7 +3,7 @@
   "id": "corridor-night",
   "kit": "interior",
   "palette": "night-shift",
-  "description": "A silent apartment corridor at night with dark walls, repeated doors, a framed photograph and a cold pool of light.",
+  "description": "A cinematic night corridor with a framed photograph, receding doors and a tall mirror.",
   "tags": [
     "horror",
     "corridor",
@@ -15,38 +15,10 @@
   "figureHeightPx": 700,
   "layers": [
     {
-      "part": "wall",
-      "pattern": "none"
-    },
-    {
-      "part": "door",
-      "x": 0.18,
-      "size": 0.9
-    },
-    {
-      "part": "door",
-      "x": 0.82,
-      "size": 0.9,
-      "flip": true
-    },
-    {
-      "part": "frame",
-      "x": 0.52,
-      "y": 0.28,
-      "size": 0.9
-    },
-    {
-      "part": "window",
-      "x": 0.92,
-      "y": 0.16,
-      "size": 0.35
+      "part": "horror-corridor"
     }
   ],
-  "foreground": [
-    {
-      "part": "floor"
-    }
-  ],
+  "foreground": [],
   "marks": {
     "left": 0.25,
     "center": 0.5,
